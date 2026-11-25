@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -58,6 +59,7 @@ export function HeaderClient({
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navRef = useRef<HTMLDivElement | null>(null);
   const panelIdBase = useId();
+  const reduceMotion = useReducedMotion();
 
   const hasMega = items.some((item) => item.children && item.children.length > 0);
 
@@ -292,14 +294,19 @@ export function HeaderClient({
         </div>
       </div>
     </header>
-      {/* Menu mobile : accordéon accessible, focus restitué à la fermeture */}
-      <div
-        id="mobile-navigation"
-        className={cn(
-          'fixed inset-x-0 bottom-0 top-[var(--header-height)] z-40 overflow-y-auto bg-bg lg:hidden',
-          mobileOpen ? 'block' : 'hidden',
-        )}
-      >
+      {/* Menu mobile : accordéon accessible, animé par Motion (le mouvement est
+          désactivé si l'utilisateur préfère réduire les animations). */}
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            id="mobile-navigation"
+            key="mobile-navigation"
+            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+            className="fixed inset-x-0 bottom-0 top-[var(--header-height)] z-40 overflow-y-auto bg-bg lg:hidden"
+          >
         <nav aria-label={labels.navigation} className="container-page flex flex-col gap-1 py-5">
           {items.map((item) => (
             <MobileGroup key={item.key} item={item} onNavigate={() => setMobileOpen(false)} />
@@ -321,8 +328,10 @@ export function HeaderClient({
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </Button>
-        </nav>
-      </div>
+          </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

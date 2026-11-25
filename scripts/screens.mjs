@@ -74,6 +74,10 @@ for (const shot of shots) {
     });
   }
   await page.waitForTimeout(shot.wait ?? 500);
+  if (shot.click) {
+    await page.locator(shot.click).first().click();
+    await page.waitForTimeout(shot.clickWait ?? 450);
+  }
   if (shot.full) await page.screenshot({ path: shot.out, fullPage: true });
   else await page.screenshot({ path: shot.out, fullPage: false });
 

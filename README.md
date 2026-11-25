@@ -168,6 +168,9 @@ secrets uniquement côté serveur, aucune donnée médicale demandée.
 - Thème : préférence système au premier chargement, choix utilisateur persistant
   **sans flash** (script inline dans `src/app/[locale]/layout.tsx`),
   `prefers-reduced-motion` respecté.
+- **Motion** : le tiroir de navigation mobile est animé avec `motion/react`
+  (`AnimatePresence`), et l'animation est désactivée si l'utilisateur préfère
+  réduire les mouvements (CDC §08).
 
 ## Captures de recette
 

@@ -100,7 +100,7 @@ réelles, et ces valeurs ne remplacent pas les données terrain.
 | AC-02 | Changement de langue conserve la page équivalente | ✅ | Sélecteur vérifié FR→EN et EN→FR sur fiches (slugs traduits) ; 12/12 contrôles ARIA |
 | AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 16 pages |
 | AC-04 | À 320, 768 et 1440 px, aucun chevauchement ni débordement | ✅ | Mesures `scrollWidth = clientWidth` à 320, 390, 768 et 1440 ; captures des 9 pages |
-| AC-05 | Menu utilisable au clavier, fermeture et restitution du focus | ✅ | Menu desktop (ouverture Entrée, fermeture Échap, focus conservé), menu mobile (ouverture/fermeture, focus, corps verrouillé), lien d'évitement |
+| AC-05 | Menu utilisable au clavier, fermeture et restitution du focus | ✅ | Menu desktop (ouverture Entrée, fermeture Échap, focus conservé), menu mobile (ouverture/fermeture, focus, corps verrouillé, animation Motion désactivée si `prefers-reduced-motion`), lien d'évitement |
 | AC-06 | Formulaire invalide : erreurs explicites, aucun envoi | ✅ | 422 serveur, 6 champs `aria-invalid` + `aria-describedby` côté client, aucun envoi |
 | AC-07 | Formulaire valide : réception de test et confirmation sans doublon | ✅ / ⚠️ | 200 + confirmation accessible testés ; **réception email réelle non testée** (aucune clé Resend sur ce poste) |
 | AC-08 | Incident serveur : message accessible et saisie conservée | ✅ (code) / ⚠️ | États échec + réessai, saisies non réinitialisées ; panne non provoquée en recette |
