@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": ".tools",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "ES2022",
+    "jsx": "react-jsx",
+    "incremental": false,
+    "isolatedModules": false,
+    "plugins": []
+  },
+  "include": [
+    "scripts/validate-content.ts",
+    "scripts/test-contact.ts",
+    "src/content/**/*.ts",
+    "src/lib/contact-schema.ts",
+    "src/lib/rate-limit.ts"
+  ]
+}

@@ -1,0 +1,100 @@
+import Image from 'next/image';
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
+import { DemoBadge } from '@/components/ui/demo-badge';
+import { Breadcrumb, type Crumb } from '@/components/ui/breadcrumb';
+
+/**
+ * En-tête commun aux pages de détail (fiche expertise, secteur, solution,
+ * étude de cas, article) : fil d'Ariane, surtitre, titre, chapô, métadonnées
+ * et visuel. Aligné sur le langage graphique des maquettes.
+ */
+export function EntryHero({
+  breadcrumb,
+  breadcrumbLabel,
+  eyebrow,
+  title,
+  lead,
+  image,
+  imageAlt,
+  meta,
+  demo = false,
+  actions,
+  className,
+}: {
+  breadcrumb: Crumb[];
+  breadcrumbLabel: string;
+  eyebrow?: string;
+  title: string;
+  lead: string;
+  image?: string;
+  imageAlt?: string;
+  meta?: { label: string; value: ReactNode }[];
+  demo?: boolean;
+  actions?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={cn('relative overflow-hidden bg-bg', className)}>
+      <div className="hero-glow absolute inset-0" aria-hidden="true" />
+      <div className="container-page relative pb-12 pt-7">
+        <Breadcrumb items={breadcrumb} label={breadcrumbLabel} />
+        <div
+          className={cn(
+            'mt-7 grid gap-10',
+            image ? 'lg:grid-cols-[1.05fr_0.95fr] lg:items-center' : 'max-w-4xl',
+          )}
+        >
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
+              {demo ? <DemoBadge /> : null}
+            </div>
+            <h1 className="display-2 mt-4 text-ink">{title}</h1>
+            <p className="lead rule-left mt-5 max-w-2xl">{lead}</p>
+            {meta && meta.length > 0 ? (
+              <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
+                {meta.map((item) => (
+                  <div key={item.label}>
+                    <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted-2">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium text-ink">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {actions ? <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div> : null}
+          </div>
+          {image ? (
+            <div className="relative overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-card)]">
+              <Image
+                src={image}
+                alt={imageAlt ?? ''}
+                width={1200}
+                height={800}
+                priority
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bandeau de tags/métadonnées compact pour les listes. */
+export function EntryTags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <Badge key={tag} tone="neutral">
+          {tag}
+        </Badge>
+      ))}
+    </div>
+  );
+}

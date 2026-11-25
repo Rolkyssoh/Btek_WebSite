@@ -1,0 +1,479 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Tokens Af-consulting — CDC v2 §07 et §08.
+   Palette : Navy / Gold / Emerald / Ivory / Slate / Terracotta enrichis d'un
+   indigo de marque (accent des maquettes validées) et d'une gamme de surfaces
+   violet-gris reprenant la teinte des 7 maquettes desktop.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  /* Palette de marque (CDC §07) */
+  --color-navy: #0a1628;
+  --color-ivory: #f8f6f0;
+  --color-gold: #d4a853;
+  --color-gold-deep: #b08d4f;
+  --color-gold-bright: #f0c173;
+  --color-emerald: #10b981;
+  --color-slate: #64748b;
+  --color-slate-deep: #475569;
+  --color-terracotta: #c65d3b;
+  --color-terracotta-deep: #a8472a;
+
+  /* Accent de marque des maquettes */
+  --color-indigo: #2b2ea8;
+  --color-indigo-deep: #22247f;
+  --color-indigo-soft: #e9e9fb;
+
+  /* Couche sémantique : seuls ces tokens sont utilisés par les composants */
+  --color-bg: #fbfafd;
+  --color-bg-alt: #f3f1f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f5fc;
+  --color-ink: #17153f;
+  --color-ink-soft: #3a3861;
+  --color-muted: #5d5a7d;
+  --color-muted-2: #8b88a6;
+  --color-brand: #2b2ea8;
+  --color-brand-strong: #22247f;
+  --color-brand-soft: #ecebfa;
+  --color-accent: #b08d4f;
+  --color-line: #e4e1ee;
+  --color-line-strong: #b9b5cf;
+  --color-success: #0f8f62;
+  --color-danger: #a8472a;
+  --color-ring: #2b2ea8;
+
+  /* Fonds sombres (bandeaux et footer des maquettes) */
+  --color-night: #17153f;
+  --color-night-2: #201e52;
+  --color-night-line: #34306a;
+
+  /* Typographie (CDC §07) — polices auto-hébergées via next/font/local */
+  --font-display: var(--font-space, 'Space Grotesk Variable'), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter, 'Inter Variable'), ui-sans-serif, system-ui, sans-serif;
+
+  /* Rayons et ombres */
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(23 21 63 / 0.04), 0 8px 24px -12px rgb(23 21 63 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(23 21 63 / 0.06), 0 18px 40px -18px rgb(23 21 63 / 0.28);
+  --shadow-hero: 0 24px 80px -40px rgb(43 46 168 / 0.45);
+}
+
+/* Thème sombre — préférence système ou choix utilisateur persistant (CDC §08).
+   Le script inline de `layout.tsx` pose `data-theme` avant le premier rendu,
+   ce qui évite tout flash. */
+[data-theme='dark'] {
+  --color-bg: #0f0e2b;
+  --color-bg-alt: #151334;
+  --color-surface: #1a1840;
+  --color-surface-2: #201e52;
+  --color-ink: #f2f0fb;
+  --color-ink-soft: #d6d2ee;
+  --color-muted: #b0acd0;
+  --color-muted-2: #8d89b3;
+  --color-brand: #8e90ff;
+  --color-brand-strong: #a9abff;
+  --color-brand-soft: #262455;
+  --color-accent: #e2bd76;
+  --color-line: #2e2b5e;
+  --color-line-strong: #4d4987;
+  --color-success: #34d399;
+  --color-danger: #f09176;
+  --color-ring: #8e90ff;
+  --color-night: #0b0a24;
+  --color-night-2: #151334;
+  --color-night-line: #34306a;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-height: 76px;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 24px);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilitaires et composants de mise en page
+   --------------------------------------------------------------------------- */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 40px;
+    }
+  }
+
+  .section {
+    padding-block: 56px;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 72px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 88px;
+    }
+  }
+
+  /* Titres */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5.4vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 768px) {
+    .lead {
+      font-size: 1.1875rem;
+    }
+  }
+
+  .body-text {
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Surtitre : petite majuscule espacée précédée d'un filet or (maquettes) */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: var(--color-gold);
+    flex: none;
+  }
+
+  .eyebrow-plain::before {
+    display: none;
+  }
+
+  /* Mot accentué en indigo dans un titre (maquettes) */
+  .accent-word {
+    color: var(--color-brand);
+  }
+
+  .accent-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .accent-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 8%;
+    bottom: -0.06em;
+    height: 0.14em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-bright) 100%);
+  }
+
+  /* Filet vertical de citation (maquettes) */
+  .rule-left {
+    border-left: 2px solid var(--color-gold);
+    padding-left: 18px;
+  }
+
+  /* Liens */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-brand);
+    transition: gap 160ms ease, color 160ms ease;
+  }
+
+  .link-arrow:hover {
+    color: var(--color-brand-strong);
+    gap: 12px;
+  }
+
+  /* Cartes */
+  .card-surface {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+  }
+
+  .card-interactive:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+    border-color: var(--color-line-strong);
+  }
+
+  /* Bandeaux sombres */
+  .band-night {
+    background-color: var(--color-night);
+    color: #f2f0fb;
+  }
+
+  .band-night h1,
+  .band-night h2,
+  .band-night h3 {
+    color: #ffffff;
+  }
+
+  .band-gradient {
+    background-image: radial-gradient(
+        120% 140% at 8% 0%,
+        rgb(43 46 168 / 0.55) 0%,
+        transparent 55%
+      ),
+      radial-gradient(100% 120% at 100% 100%, rgb(212 168 83 / 0.28) 0%, transparent 50%),
+      linear-gradient(112deg, #17153f 0%, #201e52 45%, #2a2868 100%);
+    color: #f2f0fb;
+  }
+
+  .band-gradient h1,
+  .band-gradient h2,
+  .band-gradient h3 {
+    color: #ffffff;
+  }
+
+  /* Motif géométrique discret (maquettes) */
+  .pattern-africa {
+    background-image: radial-gradient(circle at 1px 1px, rgb(212 168 83 / 0.35) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(60% 55% at 78% 18%, rgb(212 168 83 / 0.18) 0%, transparent 60%),
+      radial-gradient(55% 60% at 88% 6%, rgb(43 46 168 / 0.14) 0%, transparent 62%),
+      linear-gradient(180deg, #fbfafd 0%, #f6f4fb 100%);
+  }
+
+  [data-theme='dark'] .hero-glow {
+    background:
+      radial-gradient(60% 55% at 78% 18%, rgb(212 168 83 / 0.16) 0%, transparent 60%),
+      radial-gradient(55% 60% at 88% 6%, rgb(142 144 255 / 0.18) 0%, transparent 62%),
+      linear-gradient(180deg, #0f0e2b 0%, #151334 100%);
+  }
+
+  /* Prose des contenus MDX */
+  .prose-content {
+    color: var(--color-ink-soft);
+    font-size: 1.0125rem;
+    line-height: 1.75;
+  }
+
+  .prose-content > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 2.2em;
+    margin-bottom: 0.6em;
+    color: var(--color-ink);
+  }
+
+  .prose-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    margin-top: 1.8em;
+    margin-bottom: 0.5em;
+    color: var(--color-ink);
+  }
+
+  .prose-content ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .prose-content ul > li {
+    position: relative;
+    padding-left: 1.6em;
+    margin-top: 0.5em;
+  }
+
+  .prose-content ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.15em;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background-color: var(--color-gold);
+    transform: rotate(45deg);
+  }
+
+  .prose-content strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .prose-content a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Sommaire latéral (fiches) */
+  .toc-link {
+    display: block;
+    padding-block: 6px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  .toc-link:hover {
+    color: var(--color-ink);
+    border-color: var(--color-line-strong);
+  }
+}
+
+/* Filigrane de motifs (grandes cartes sombres des maquettes) */
+.night-pattern {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.night-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  background-image: radial-gradient(circle at 1px 1px, rgb(212 168 83 / 0.28) 1px, transparent 0);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(80% 80% at 100% 100%, black 0%, transparent 72%);
+}

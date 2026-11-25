@@ -1,0 +1,4 @@
+nodeLinker: hoisted
+ignoreScripts: true
+minimumReleaseAgeExclude:
+  - next-intl@4.16.1

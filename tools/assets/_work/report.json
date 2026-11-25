@@ -1,0 +1,289 @@
+[
+ {
+  "path": "public/images/secteurs/sante.jpg",
+  "width": 720,
+  "height": 406,
+  "bytes": 35358,
+  "quality": 86,
+  "src": 3,
+  "box": [
+   34,
+   415,
+   158,
+   485
+  ],
+  "note": "Infirmière en blouse avec tablette, couloir de soins",
+  "ratio": 1.7734
+ },
+ {
+  "path": "public/images/secteurs/commerce-distribution.jpg",
+  "width": 720,
+  "height": 404,
+  "bytes": 46569,
+  "quality": 86,
+  "src": 3,
+  "box": [
+   251,
+   415,
+   399,
+   498
+  ],
+  "note": "Commerçant devant ses rayons, tablette et HUD e-commerce",
+  "ratio": 1.7822
+ },
+ {
+  "path": "public/images/secteurs/restauration-hospitality.jpg",
+  "width": 720,
+  "height": 406,
+  "bytes": 39992,
+  "quality": 86,
+  "src": 3,
+  "box": [
+   477,
+   415,
+   610,
+   490
+  ],
+  "note": "Chef en cuisine, dressage d'une assiette, bokeh chaud",
+  "ratio": 1.7734
+ },
+ {
+  "path": "public/images/secteurs/pme-entreprises.jpg",
+  "width": 720,
+  "height": 404,
+  "bytes": 32660,
+  "quality": 86,
+  "src": 3,
+  "box": [
+   697,
+   415,
+   845,
+   498
+  ],
+  "note": "Dirigeante de PME à son poste de travail",
+  "ratio": 1.7822
+ },
+ {
+  "path": "public/images/secteurs/startups-scaleups.jpg",
+  "width": 720,
+  "height": 404,
+  "bytes": 41425,
+  "quality": 86,
+  "src": 3,
+  "box": [
+   917,
+   415,
+   1065,
+   498
+  ],
+  "note": "Fondateur de startup, fusée et écran de données en surimpression",
+  "ratio": 1.7822
+ },
+ {
+  "path": "public/images/solutions/smart-queue.jpg",
+  "width": 800,
+  "height": 501,
+  "bytes": 59801,
+  "quality": 86,
+  "src": 4,
+  "box": [
+   73,
+   512,
+   287,
+   646
+  ],
+  "note": "Borne Smart Queue dans un hall d'accueil, écran A012",
+  "ratio": 1.5968
+ },
+ {
+  "path": "public/images/solutions/invoice-manager.jpg",
+  "width": 800,
+  "height": 501,
+  "bytes": 61733,
+  "quality": 86,
+  "src": 4,
+  "box": [
+   341,
+   512,
+   555,
+   646
+  ],
+  "note": "Portable affichant le tableau de bord Invoice Manager",
+  "ratio": 1.5968
+ },
+ {
+  "path": "public/images/solutions/digital-restaurant.jpg",
+  "width": 800,
+  "height": 501,
+  "bytes": 67282,
+  "quality": 86,
+  "src": 4,
+  "box": [
+   605,
+   512,
+   819,
+   646
+  ],
+  "note": "Borne de commande Digital Restaurant en salle",
+  "ratio": 1.5968
+ },
+ {
+  "path": "public/images/solutions/smart-transcription.jpg",
+  "width": 800,
+  "height": 501,
+  "bytes": 61519,
+  "quality": 86,
+  "src": 4,
+  "box": [
+   865,
+   512,
+   1079,
+   646
+  ],
+  "note": "Poste de travail avec transcription audio et ondes",
+  "ratio": 1.5968
+ },
+ {
+  "path": "public/images/realisations/sante-digitalisation.jpg",
+  "width": 800,
+  "height": 451,
+  "bytes": 48958,
+  "quality": 86,
+  "src": 5,
+  "box": [
+   94,
+   356,
+   284,
+   463
+  ],
+  "note": "Soignante lisant une tablette dans un couloir d'hôpital, signalétique H",
+  "ratio": 1.7738
+ },
+ {
+  "path": "public/images/realisations/gestion-file-attente.jpg",
+  "width": 720,
+  "height": 406,
+  "bytes": 36884,
+  "quality": 86,
+  "src": 5,
+  "box": [
+   313,
+   385,
+   446,
+   460
+  ],
+  "note": "File d'attente de patients devant le guichet",
+  "ratio": 1.7734
+ },
+ {
+  "path": "public/images/realisations/commande-qr-restaurant.jpg",
+  "width": 800,
+  "height": 451,
+  "bytes": 51367,
+  "quality": 86,
+  "src": 5,
+  "box": [
+   575,
+   356,
+   765,
+   463
+  ],
+  "note": "Chevalet « Scannez pour commander » sur une table de restaurant",
+  "ratio": 1.7738
+ },
+ {
+  "path": "public/images/realisations/factures-entreprises.jpg",
+  "width": 800,
+  "height": 451,
+  "bytes": 46422,
+  "quality": 86,
+  "src": 5,
+  "box": [
+   834,
+   356,
+   1024,
+   463
+  ],
+  "note": "Poste de travail affichant la gestion des factures",
+  "ratio": 1.7738
+ },
+ {
+  "path": "public/images/insights/transformation-digitale.jpg",
+  "width": 640,
+  "height": 361,
+  "bytes": 25728,
+  "quality": 86,
+  "src": 1,
+  "box": [
+   467,
+   1066,
+   568,
+   1123
+  ],
+  "note": "Portrait et skyline nocturne (article transformation digitale)",
+  "ratio": 1.7729
+ },
+ {
+  "path": "public/images/insights/ia-afrique.jpg",
+  "width": 640,
+  "height": 361,
+  "bytes": 33247,
+  "quality": 86,
+  "src": 1,
+  "box": [
+   698,
+   1066,
+   799,
+   1123
+  ],
+  "note": "Carte de l'Afrique en points dorés sur fond bleu nuit",
+  "ratio": 1.7729
+ },
+ {
+  "path": "public/images/insights/cybersecurite.jpg",
+  "width": 640,
+  "height": 361,
+  "bytes": 37722,
+  "quality": 86,
+  "src": 1,
+  "box": [
+   941,
+   1066,
+   1042,
+   1123
+  ],
+  "note": "Cadenas lumineux et circuits (article cybersécurité)",
+  "ratio": 1.7729
+ },
+ {
+  "path": "public/images/apropos/founder.jpg",
+  "width": 640,
+  "height": 801,
+  "bytes": 67879,
+  "quality": 86,
+  "src": 6,
+  "box": [
+   40,
+   606,
+   207,
+   815
+  ],
+  "note": "Portrait du fondateur, regard vers l'horizon, motif graphique",
+  "ratio": 0.799
+ },
+ {
+  "path": "public/images/hero/africa-illustration.png",
+  "width": 960,
+  "height": 862,
+  "bytes": 154963,
+  "quantized": true,
+  "src": 0,
+  "box": [
+   850,
+   70,
+   1672,
+   808
+  ],
+  "note": "Illustration « Afrique connectée » (continent en trame de points sur plateforme de verre, halo orange/violet, pictogrammes flottants), fond clair détouré + bord fondu"
+ }
+]

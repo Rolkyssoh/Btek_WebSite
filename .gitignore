@@ -1,0 +1,26 @@
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Dépendances
+node_modules/
+.pnpm-store/
+
+# Environnement (aucun secret versionné)
+.env
+.env.local
+.env*.local
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+
+# Captures de recette locales
+.recette/
+
+# Outils compil�s (validation de contenu)
+.tools/

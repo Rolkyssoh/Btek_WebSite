@@ -1,0 +1,339 @@
+import type { Locale } from '@/content/schema';
+
+/**
+ * Textes de la page « À propos » (CDC §05 : mission, vision, valeurs,
+ * méthodologie, profil fondateur). Repris de la maquette desktop 06.
+ *
+ * Les éléments biographiques et les jalons de la trajectoire sont des contenus
+ * de démonstration (CDC §18 / AC-11) : ils sont signalés à l'écran et doivent
+ * être remplacés par les informations réelles avant publication.
+ */
+export type AproposCopy = {
+  meta: { title: string; description: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    lead: string;
+    secondary: { label: string };
+  };
+  axes: { icon: string; label: string; description: string }[];
+  cards: {
+    mission: { title: string; body: string };
+    vision: { title: string; body: string };
+    values: { title: string; items: string[] };
+    approach: { title: string; body: string };
+  };
+  history: {
+    eyebrow: string;
+    title: string;
+    paragraphs: string[];
+    founderLabel: string;
+    founderRole: string;
+    imageAlt: string;
+  };
+  positioning: { eyebrow: string; title: string; accent: string; body: string };
+  trajectory: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    intro: string;
+    steps: { period: string; icon: string; title: string; body: string }[];
+  };
+  reasons: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    items: { icon: string; title: string; body: string }[];
+  };
+  cta: {
+    title: string;
+    accent: string;
+    body: string;
+    label: string;
+    secondary: { label: string };
+  };
+};
+
+export const aproposCopy: Record<Locale, AproposCopy> = {
+  fr: {
+    meta: {
+      title: 'À propos d’Af-consulting : mission et valeurs',
+      description:
+        'Découvrez la mission, la vision, les valeurs et la trajectoire d’Af-consulting, cabinet de conseil et de réalisation technologique ancré en Afrique.',
+    },
+    hero: {
+      eyebrow: 'À propos d’Af-consulting',
+      title: 'Ancrés en Afrique.',
+      accent: 'Tournés vers le monde.',
+      lead: "Af-consulting est un cabinet de conseil et de réalisation technologique qui accompagne les organisations africaines et internationales dans leur transformation digitale, en combinant une expertise de haut niveau, une compréhension fine des réalités africaines et une vision résolument tournée vers l’impact global.",
+      secondary: { label: 'Découvrir nos expertises' },
+    },
+    axes: [
+      { icon: 'compass', label: 'Conseil stratégique', description: 'De la vision à la valeur' },
+      {
+        icon: 'code-2',
+        label: 'Expertise technologique',
+        description: 'Conception, développement et intégration',
+      },
+      {
+        icon: 'layers',
+        label: 'Transformation durable',
+        description: 'Performance, impact et inclusion',
+      },
+      {
+        icon: 'globe',
+        label: 'Portée internationale',
+        description: 'Des racines africaines, une ambition globale',
+      },
+    ],
+    cards: {
+      mission: {
+        title: 'Notre mission',
+        body: "Accélérer la transformation digitale des entreprises et des institutions en concevant des solutions technologiques utiles, performantes, inclusives et durables.",
+      },
+      vision: {
+        title: 'Notre vision',
+        body: "Être un acteur de référence du conseil et de la technologie en Afrique, reconnu pour notre capacité à générer un impact économique, social et technologique à grande échelle, en Afrique et au-delà.",
+      },
+      values: {
+        title: 'Nos valeurs',
+        items: [
+          'Impact : créer une valeur durable et mesurable pour nos clients et leurs écosystèmes.',
+          'Excellence : viser les plus hauts standards de qualité et de sécurité.',
+          'Partenariat : construire des relations de confiance sur le long terme.',
+          'Inclusion : un numérique accessible et bénéfique pour tous.',
+          'Intégrité : agir avec éthique et responsabilité.',
+        ],
+      },
+      approach: {
+        title: 'Notre approche',
+        body: "Une démarche intégrée, de la stratégie à la mise en œuvre, alliant conseil, conception, développement et conduite du changement, pour des solutions sur mesure, pragmatiques et orientées résultats.",
+      },
+    },
+    history: {
+      eyebrow: 'Notre histoire',
+      title: 'L’histoire d’Af-consulting',
+      paragraphs: [
+        "Af-consulting est née d’une conviction simple : l’Afrique dispose d’un potentiel immense, et la technologie est l’un des leviers les plus puissants pour le libérer.",
+        "Fondée par des experts passionnés de conseil et de numérique, l’entreprise a pour ambition de mettre une expertise de niveau international au service des défis et des opportunités du continent, tout en construisant des ponts durables avec le reste du monde.",
+      ],
+      founderLabel: 'Le fondateur',
+      founderRole: 'Fondateur & Directeur Général, Af-consulting',
+      imageAlt:
+        'Portrait du fondateur d’Af-consulting dans un cadre professionnel (photo de démonstration)',
+    },
+    positioning: {
+      eyebrow: 'Notre positionnement',
+      title: 'Ancrage africain,',
+      accent: 'vision internationale',
+      body: "Un cabinet né en Afrique, profondément ancré dans ses réalités, ses talents et ses dynamiques de croissance, et résolument ouvert sur le monde pour apporter des standards, des partenariats et des opportunités globales à nos clients et à nos écosystèmes.",
+    },
+    trajectory: {
+      eyebrow: 'Notre trajectoire',
+      title: 'Une croissance au service d’une',
+      accent: 'ambition durable',
+      intro:
+        'Les jalons d’une aventure construite pas à pas, au rythme des besoins de nos clients.',
+      steps: [
+        {
+          period: '2018',
+          icon: 'rocket',
+          title: 'La fondation',
+          body: "Création d’Af-consulting avec la volonté d’accompagner la transformation digitale en Afrique.",
+        },
+        {
+          period: '2020 – 2022',
+          icon: 'layers',
+          title: 'La consolidation',
+          body: 'Renforcement de nos expertises, élargissement de notre portefeuille clients et réalisation de projets structurants.',
+        },
+        {
+          period: '2023 – 2024',
+          icon: 'trending-up',
+          title: 'L’accélération',
+          body: 'Montée en puissance, expansion régionale et partenariats stratégiques pour un impact plus large.',
+        },
+        {
+          period: '2025 et +',
+          icon: 'target',
+          title: 'Nos ambitions',
+          body: 'Devenir un leader africain de référence, étendre notre impact à l’international et contribuer à un numérique africain souverain, compétitif et durable.',
+        },
+      ],
+    },
+    reasons: {
+      eyebrow: 'Pourquoi nous faire confiance ?',
+      title: 'Les bonnes raisons de choisir',
+      accent: 'Af-consulting',
+      items: [
+        {
+          icon: 'shield-check',
+          title: 'Une expertise éprouvée',
+          body: 'Des consultants et ingénieurs expérimentés, aux standards internationaux.',
+        },
+        {
+          icon: 'globe',
+          title: 'Une connaissance fine de l’Afrique',
+          body: 'Une compréhension profonde des enjeux, des contextes et des opportunités du continent.',
+        },
+        {
+          icon: 'rocket',
+          title: 'Un impact mesurable',
+          body: 'Des solutions concrètes, orientées résultats, performance et création de valeur durable.',
+        },
+        {
+          icon: 'building-2',
+          title: 'Un partenaire de long terme',
+          body: 'Un engagement aux côtés de nos clients, de la stratégie à l’exécution, et au-delà.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Construisons ensemble',
+      accent: 'le futur numérique de l’Afrique.',
+      body: 'Vous avez un projet de transformation, une opportunité d’innovation ou un défi technique ? Parlons-en.',
+      label: 'Discutons de votre projet',
+      secondary: { label: 'Voir nos réalisations' },
+    },
+  },
+  en: {
+    meta: {
+      title: 'About Af-consulting: mission and values',
+      description:
+        'Discover the mission, vision, values and journey of Af-consulting, a technology consulting and delivery firm rooted in Africa and built for the world.',
+    },
+    hero: {
+      eyebrow: 'About Af-consulting',
+      title: 'Rooted in Africa.',
+      accent: 'Built for the World.',
+      lead: 'Af-consulting is a technology consulting and delivery firm supporting African and international organisations through digital transformation, combining senior expertise, a deep understanding of African realities and a vision firmly focused on global impact.',
+      secondary: { label: 'Explore our expertise' },
+    },
+    axes: [
+      { icon: 'compass', label: 'Strategic consulting', description: 'From vision to value' },
+      {
+        icon: 'code-2',
+        label: 'Technology expertise',
+        description: 'Design, development and integration',
+      },
+      {
+        icon: 'layers',
+        label: 'Durable transformation',
+        description: 'Performance, impact and inclusion',
+      },
+      {
+        icon: 'globe',
+        label: 'International reach',
+        description: 'African roots, global ambition',
+      },
+    ],
+    cards: {
+      mission: {
+        title: 'Our mission',
+        body: 'Accelerate the digital transformation of companies and institutions by designing technology solutions that are useful, high-performing, inclusive and durable.',
+      },
+      vision: {
+        title: 'Our vision',
+        body: 'Be a reference player in consulting and technology in Africa, recognised for our ability to generate economic, social and technological impact at scale, in Africa and beyond.',
+      },
+      values: {
+        title: 'Our values',
+        items: [
+          'Impact: create durable, measurable value for our clients and their ecosystems.',
+          'Excellence: aim for the highest standards of quality and security.',
+          'Partnership: build trusting relationships for the long term.',
+          'Inclusion: digital technology that is accessible and beneficial to everyone.',
+          'Integrity: act with ethics and responsibility.',
+        ],
+      },
+      approach: {
+        title: 'Our approach',
+        body: 'An integrated journey from strategy to delivery, combining consulting, design, development and change management for tailored, pragmatic and results-driven solutions.',
+      },
+    },
+    history: {
+      eyebrow: 'Our story',
+      title: 'The Af-consulting story',
+      paragraphs: [
+        'Af-consulting was born from a simple conviction: Africa holds immense potential, and technology is one of the most powerful levers to unlock it.',
+        'Founded by experts passionate about consulting and technology, the firm aims to bring world-class expertise to the continent’s challenges and opportunities while building durable bridges with the rest of the world.',
+      ],
+      founderLabel: 'The founder',
+      founderRole: 'Founder & Chief Executive Officer, Af-consulting',
+      imageAlt: 'Portrait of the Af-consulting founder in a professional setting (demo photo)',
+    },
+    positioning: {
+      eyebrow: 'Our positioning',
+      title: 'African roots,',
+      accent: 'global vision',
+      body: 'A firm born in Africa, deeply rooted in its realities, talent and growth dynamics, and firmly open to the world in order to bring global standards, partnerships and opportunities to our clients and ecosystems.',
+    },
+    trajectory: {
+      eyebrow: 'Our journey',
+      title: 'Growth in service of a',
+      accent: 'durable ambition',
+      intro: 'The milestones of a journey built step by step, at the pace of our clients’ needs.',
+      steps: [
+        {
+          period: '2018',
+          icon: 'rocket',
+          title: 'The foundation',
+          body: 'Af-consulting is created with the ambition to support digital transformation in Africa.',
+        },
+        {
+          period: '2020 – 2022',
+          icon: 'layers',
+          title: 'Consolidation',
+          body: 'Expertise strengthened, client portfolio broadened and structuring projects delivered.',
+        },
+        {
+          period: '2023 – 2024',
+          icon: 'trending-up',
+          title: 'Acceleration',
+          body: 'Scale-up, regional expansion and strategic partnerships for wider impact.',
+        },
+        {
+          period: '2025 and beyond',
+          icon: 'target',
+          title: 'Our ambitions',
+          body: 'Become a leading African reference, extend our impact internationally and contribute to a sovereign, competitive and sustainable African digital economy.',
+        },
+      ],
+    },
+    reasons: {
+      eyebrow: 'Why trust us?',
+      title: 'Good reasons to choose',
+      accent: 'Af-consulting',
+      items: [
+        {
+          icon: 'shield-check',
+          title: 'Proven expertise',
+          body: 'Experienced consultants and engineers working to international standards.',
+        },
+        {
+          icon: 'globe',
+          title: 'Deep knowledge of Africa',
+          body: 'A profound understanding of the continent’s challenges, contexts and opportunities.',
+        },
+        {
+          icon: 'rocket',
+          title: 'Measurable impact',
+          body: 'Concrete solutions focused on results, performance and lasting value creation.',
+        },
+        {
+          icon: 'building-2',
+          title: 'A long-term partner',
+          body: 'Committed alongside our clients, from strategy to execution and beyond.',
+        },
+      ],
+    },
+    cta: {
+      title: 'Let’s build together',
+      accent: 'Africa’s digital future.',
+      body: 'Do you have a transformation project, an innovation opportunity or a technical challenge? Let’s talk.',
+      label: 'Let’s talk about your project',
+      secondary: { label: 'View our work' },
+    },
+  },
+};

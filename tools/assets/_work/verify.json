@@ -1,0 +1,195 @@
+{
+ "files": [
+  {
+   "path": "public/images/secteurs/sante.jpg",
+   "bytes": 35358,
+   "width": 720,
+   "height": 406,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.773,
+   "progressive": true
+  },
+  {
+   "path": "public/images/secteurs/commerce-distribution.jpg",
+   "bytes": 46569,
+   "width": 720,
+   "height": 404,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.782,
+   "progressive": true
+  },
+  {
+   "path": "public/images/secteurs/restauration-hospitality.jpg",
+   "bytes": 39992,
+   "width": 720,
+   "height": 406,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.773,
+   "progressive": true
+  },
+  {
+   "path": "public/images/secteurs/pme-entreprises.jpg",
+   "bytes": 32660,
+   "width": 720,
+   "height": 404,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.782,
+   "progressive": true
+  },
+  {
+   "path": "public/images/secteurs/startups-scaleups.jpg",
+   "bytes": 41425,
+   "width": 720,
+   "height": 404,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.782,
+   "progressive": true
+  },
+  {
+   "path": "public/images/solutions/smart-queue.jpg",
+   "bytes": 59801,
+   "width": 800,
+   "height": 501,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.597,
+   "progressive": true
+  },
+  {
+   "path": "public/images/solutions/invoice-manager.jpg",
+   "bytes": 61733,
+   "width": 800,
+   "height": 501,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.597,
+   "progressive": true
+  },
+  {
+   "path": "public/images/solutions/digital-restaurant.jpg",
+   "bytes": 67282,
+   "width": 800,
+   "height": 501,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.597,
+   "progressive": true
+  },
+  {
+   "path": "public/images/solutions/smart-transcription.jpg",
+   "bytes": 61519,
+   "width": 800,
+   "height": 501,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.597,
+   "progressive": true
+  },
+  {
+   "path": "public/images/realisations/sante-digitalisation.jpg",
+   "bytes": 48958,
+   "width": 800,
+   "height": 451,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.774,
+   "progressive": true
+  },
+  {
+   "path": "public/images/realisations/gestion-file-attente.jpg",
+   "bytes": 36884,
+   "width": 720,
+   "height": 406,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.773,
+   "progressive": true
+  },
+  {
+   "path": "public/images/realisations/commande-qr-restaurant.jpg",
+   "bytes": 51367,
+   "width": 800,
+   "height": 451,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.774,
+   "progressive": true
+  },
+  {
+   "path": "public/images/realisations/factures-entreprises.jpg",
+   "bytes": 46422,
+   "width": 800,
+   "height": 451,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.774,
+   "progressive": true
+  },
+  {
+   "path": "public/images/insights/transformation-digitale.jpg",
+   "bytes": 25728,
+   "width": 640,
+   "height": 361,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.773,
+   "progressive": true
+  },
+  {
+   "path": "public/images/insights/ia-afrique.jpg",
+   "bytes": 33247,
+   "width": 640,
+   "height": 361,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.773,
+   "progressive": true
+  },
+  {
+   "path": "public/images/insights/cybersecurite.jpg",
+   "bytes": 37722,
+   "width": 640,
+   "height": 361,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 1.773,
+   "progressive": true
+  },
+  {
+   "path": "public/images/apropos/founder.jpg",
+   "bytes": 67879,
+   "width": 640,
+   "height": 801,
+   "mode": "RGB",
+   "format": "JPEG",
+   "ratio": 0.799,
+   "progressive": true
+  },
+  {
+   "path": "public/images/hero/africa-illustration.png",
+   "bytes": 154963,
+   "width": 960,
+   "height": 862,
+   "mode": "P",
+   "format": "PNG",
+   "ratio": 1.114,
+   "has_alpha": true
+  },
+  {
+   "path": "public/images/og-default.png",
+   "bytes": 121059,
+   "width": 1200,
+   "height": 630,
+   "mode": "P",
+   "format": "PNG",
+   "ratio": 1.905,
+   "has_alpha": false
+  }
+ ],
+ "problems": []
+}

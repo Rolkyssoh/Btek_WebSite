@@ -1,0 +1,223 @@
+# Af-consulting — site vitrine
+
+Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consulting**
+(« We advise. We build. We transform. »), conforme au **cahier des charges v2**
+(`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
+**7 maquettes desktop** fournies.
+
+- **60 pages prérendues** (30 FR + 30 EN), 0 erreur de build.
+- **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
+- **next-intl** FR/EN avec segments d'URL traduits (`/fr/secteurs` ↔ `/en/industries`).
+- Contenus **MDX versionnés** dans Git, validés par Zod au build.
+- Formulaire de contact **React Hook Form + Zod**, Route Handler `POST /api/contact`.
+- SEO complet : métadonnées, canonical, `hreflang` réciproque, sitemap, robots, JSON-LD, OG.
+- Design system fidèle aux maquettes (navy / or / indigo, Space Grotesk + Inter),
+  thème clair et sombre, WCAG 2.2 AA visé.
+
+> ⚠️ **Site de démonstration** : les textes, chiffres, références clients,
+> coordonnées et statuts produits issus des maquettes sont provisoires. Chaque
+> entrée concernée porte `demo: true` et un badge « démo » s'affiche sur le site.
+> L'inventaire complet de ce qui doit être remplacé avant publication est dans
+> [`docs/CONTENUS-A-REMPLACER.md`](docs/CONTENUS-A-REMPLACER.md).
+
+## Démarrage
+
+```bash
+pnpm install
+cp .env.example .env.local   # puis renseigner les variables
+pnpm dev                     # http://localhost:3000 → redirige vers /fr
+pnpm build && pnpm start     # build de production
+```
+
+Prérequis : Node ≥ 20.9, pnpm 11.
+
+### Variables d'environnement
+
+| Variable | Rôle |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | URL publique (canonical, sitemap, OG). Défaut : `https://www.af-consulting.com` |
+| `RESEND_API_KEY` | Clé Resend. **Absente** : le formulaire fonctionne, la demande est journalisée sans données personnelles et la réponse reste un succès. |
+| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Destinataire et expéditeur des demandes. |
+| `CONTACT_RATE_LIMIT_MAX` / `CONTACT_RATE_LIMIT_WINDOW_MS` | Limitation de débit (défauts : 5 requêtes / 10 min / IP). |
+| `NEXT_PUBLIC_DEMO_CONTENT` | `1` (défaut) affiche les badges et mentions de démonstration ; passer à `0` après remplacement des contenus. |
+
+## Vérifications
+
+```bash
+pnpm check:all      # TypeScript strict + validation des contenus (Zod, parité FR/EN, références)
+pnpm test:contact   # 17 tests node:test : validation, honeypot, téléphone, rate-limit, statuts HTTP
+pnpm check:content  # validation des seuls contenus
+```
+
+Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
+**48 entrées validées**, **0 avertissement**.
+
+> Le contrôle TypeScript et la validation des contenus sont exécutés hors du
+> build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
+> d'exécution de ce poste interdit les processus enfants, que Next.js utilise
+> pour son vérificateur de types. En CI classique, retirez ces options de
+> `next.config.ts` ou lancez `pnpm check:all` avant `pnpm build`.
+
+## Structure
+
+```
+content/                     # contenus MDX versionnés (source éditoriale)
+  expertises/{fr,en}/        # 6 expertises
+  secteurs/{fr,en}/          # 5 secteurs
+  solutions/{fr,en}/         # 4 produits
+  realisations/{fr,en}/      # 4 études de cas
+  articles/{fr,en}/          # 3 articles (Insights)
+  legal/{fr,en}/             # mentions légales, confidentialité (brouillons)
+src/
+  app/[locale]/              # routes localisées (voir tableau ci-dessous)
+  app/api/contact/route.ts   # Route Handler du formulaire
+  components/
+    layout/                  # en-tête sticky + mega menus, pied de page, thème, langue
+    ui/                      # design system (Button, Badge, Section, Icon…)
+    sections/                # hero, cartes, bandeaux CTA, sections par page
+    content/                 # rendu MDX, en-tête de fiche
+  content/                   # chargement + schémas Zod + textes de page
+  features/contact/          # formulaire client + FAQ
+  i18n/                      # routage next-intl, messages d'interface
+  lib/                       # SEO, chemins, alternates, contact-schema, rate-limit
+public/images/               # visuels extraits des maquettes (voir docs/assets.md)
+docs/                        # contrat de dev, recette, contenus à remplacer, captures
+scripts/                     # validation de contenu, tests, captures d'écran
+```
+
+## Routes et internationalisation
+
+| Page | FR | EN |
+| --- | --- | --- |
+| Accueil | `/fr` | `/en` |
+| Expertises | `/fr/expertises` | `/en/expertises` |
+| Fiche expertise | `/fr/expertises/{slug}` | `/en/expertises/{slug}` |
+| Secteurs | `/fr/secteurs` | `/en/industries` |
+| Fiche secteur | `/fr/secteurs/{slug}` | `/en/industries/{slug}` |
+| Solutions | `/fr/solutions` | `/en/solutions` |
+| Réalisations | `/fr/realisations` | `/en/case-studies` |
+| Étude de cas | `/fr/realisations/{slug}` | `/en/case-studies/{slug}` |
+| Insights | `/fr/insights` | `/en/insights` |
+| À propos | `/fr/a-propos` | `/en/about` |
+| Contact | `/fr/contact` | `/en/contact` |
+| Légales | `/fr/mentions-legales`, `/fr/confidentialite` | `/en/legal-notice`, `/en/privacy` |
+
+- Les **slugs de fiches sont traduits** (ex. `/fr/secteurs/sante` ↔
+  `/en/industries/healthcare`) et reliés par `translationKey` dans le frontmatter.
+- Le sélecteur de langue pointe vers la page équivalente (vérifié sur les fiches),
+  via `src/lib/route-map.ts` (carte FR ⇄ EN) et `src/lib/alternates.ts` (client).
+- Le middleware next-intl réécrit les URLs anglaises vers les fichiers de route
+  français ; les liens sortants utilisent les URLs canoniques de chaque langue.
+
+## Contenus
+
+Chaque fiche est un fichier MDX avec frontmatter validé par Zod
+(`src/content/schema.ts`) : titre, slug, `translationKey`, `locale`, `demo`,
+`draft`, `seo`, champs structurés de la collection, puis corps Markdown.
+
+- **Validation au build** : un frontmatter invalide fait échouer le build avec le
+  fichier fautif ; `pnpm check:content` vérifie en plus la parité FR/EN, les
+  références croisées (`relatedSecteurs`, `relatedExpertises`, `sector`) et la
+  présence des images.
+- **Brouillons** : `draft: true` exclut l'entrée du site (les pages légales sont
+  en brouillon tant que l'identité légale n'est pas fournie).
+- **Démonstration** : `demo: true` affiche le badge « démo » (chiffres, cas,
+  coordonnées). Voir la procédure de bascule dans `docs/CONTENUS-A-REMPLACER.md`.
+
+## Formulaire de contact
+
+`POST /api/contact` (Route Handler, `runtime = 'nodejs'`, `Cache-Control: no-store`) :
+
+| Cas | Réponse |
+| --- | --- |
+| Envoi accepté | `200 { delivered: boolean }` |
+| JSON invalide / trop volumineux (> 24 Ko) | `400` |
+| Validation échouée | `422 { errors: { champ: message } }` |
+| Limitation de débit | `429` + `Retry-After` |
+| Fournisseur email indisponible | `503` |
+| Erreur interne | `500` |
+
+Mesures : validation Zod côté serveur (obligatoire), honeypot (réponse factice
+sans envoi), limitation de débit par IP (fenêtre glissante en mémoire, limite
+documentée pour une instance unique), aucun détail interne dans les réponses,
+secrets uniquement côté serveur, aucune donnée médicale demandée.
+
+## SEO et mesure
+
+- Métadonnées uniques par page (`buildMetadata`, `src/lib/seo.tsx`), canonical,
+  `hreflang` réciproque fr/en + `x-default` vérifiés sur les fiches.
+- `sitemap.xml` bilingue (25,9 Ko) avec alternatives de langue, `robots.txt`.
+- JSON-LD : `Organization`, `WebSite`, `BreadcrumbList`, `Article` (selon contenu réel).
+- Images AVIF/WebP via `next/image`, dimensions explicites, `priority` sur le hero.
+- Polices auto-hébergées (`next/font/local`, Space Grotesk + Inter, sous-ensembles latins).
+- `NEXT_PUBLIC_DEMO_CONTENT=1` : aucune mesure d'audience n'est active ; les
+  outils non essentiels doivent être branchés après mise en place du consentement (CDC §13).
+
+## Design system
+
+- Tokens dans `src/app/globals.css` (`@theme`) : navy `#0A1628`, or `#D4A853`,
+  indigo de marque `#2B2EA8`, émeraude, ivoire, terracotta, surfaces violet-gris
+  reprenant la teinte des maquettes. Les composants n'utilisent que la couche
+  sémantique (`bg-bg`, `text-ink`, `text-brand`, `border-line`…).
+- Composants : `Button`, `Badge`, `StatusBadge`, `Section`, `SectionHeading`,
+  `Icon` (registre Lucide), `Breadcrumb`, `DemoBadge`, `PageHero`, `EntryHero`,
+  `CtaBand`, `StatsBand`, `CheckList`, `ProcessSteps`, cartes, `MdxContent`.
+- Thème : préférence système au premier chargement, choix utilisateur persistant
+  **sans flash** (script inline dans `src/app/[locale]/layout.tsx`),
+  `prefers-reduced-motion` respecté.
+
+## Captures de recette
+
+Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
+[`docs/captures/`](docs/captures/) :
+
+| Page | Aperçu |
+| --- | --- |
+| Accueil FR | ![Accueil FR](docs/captures/accueil-fr.jpg) |
+| Accueil EN | ![Accueil EN](docs/captures/accueil-en.jpg) |
+| Expertises | ![Expertises](docs/captures/expertises-fr.jpg) |
+| Secteurs | ![Secteurs](docs/captures/secteurs-fr.jpg) |
+| Réalisations | ![Réalisations](docs/captures/realisations-fr.jpg) |
+| Contact | ![Contact](docs/captures/contact-fr.jpg) |
+
+Les captures pleine page des autres pages (solutions, à propos, insights, 404,
+mobile) sont dans le même dossier. La recette détaillée (AC-01 → AC-12) est dans
+[`docs/RECETTE.md`](docs/RECETTE.md).
+
+## Déploiement
+
+Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
+
+1. Importer le dépôt dans Vercel, framework détecté : Next.js.
+2. Variables d'environnement : celles du tableau ci-dessus (`RESEND_API_KEY`
+   requise pour l'envoi réel, `NEXT_PUBLIC_SITE_URL` avec le domaine définitif).
+3. Authentifier le domaine d'envoi chez Resend (SPF/DKIM) avant la mise en ligne.
+4. Les en-têtes de sécurité (`X-Content-Type-Options`, `Referrer-Policy`,
+   `X-Frame-Options`, `Permissions-Policy`) sont posés par `next.config.ts`.
+   Ajouter HSTS et la CSP après validation du domaine (CDC §13).
+5. Rollback : redéploiement d'une version précédente depuis Vercel.
+
+## Limites connues
+
+- **Contenus de démonstration** : chiffres, références, coordonnées, statuts
+  produits et pages légales à remplacer (voir inventaire).
+- **Visuels** : extraits des maquettes de démonstration, non libres de droits ;
+  les vignettes Insights sont des agrandissements (source faible résolution).
+  Voir `docs/assets.md`.
+- **Core Web Vitals / Lighthouse** : objectifs du CDC non mesurés sur ce poste
+  (pas de Lighthouse disponible) ; à mesurer en laboratoire et en champ après
+  déploiement.
+- **Limitation de débit** en mémoire : suffisante pour V1 mono-instance ; à
+  remplacer par un store partagé (KV/Redis) en cas de scale.
+- Le build de ce poste nécessite des droits élargis (Next.js lance des workers
+  en processus enfants) ; sur une machine standard `pnpm build` fonctionne
+  directement.
+
+## Documentation
+
+| Fichier | Contenu |
+| --- | --- |
+| [`docs/RECETTE.md`](docs/RECETTE.md) | Recette AC-01 → AC-12, preuves, limites |
+| [`docs/CONTRAT-DEV.md`](docs/CONTRAT-DEV.md) | Contrat de développement des pages internes |
+| [`docs/CONTENUS-A-REMPLACER.md`](docs/CONTENUS-A-REMPLACER.md) | Inventaire des contenus de démonstration et placeholders |
+| [`docs/assets.md`](docs/assets.md) | Provenance, découpes et licences des visuels |
