@@ -5,6 +5,7 @@ import type { Locale } from '@/content/schema';
 import type { HomeCopy } from '@/content/pages/home';
 import { Button } from '@/components/ui/button';
 import { Icon, hasIcon } from '@/components/ui/icon';
+import { HeroCredentials } from './cabinet-bands';
 
 /** Hero de l'accueil — reprise fidèle de la maquette 01. */
 export function HomeHero({ locale, copy }: { locale: Locale; copy: HomeCopy }) {
@@ -36,18 +37,11 @@ export function HomeHero({ locale, copy }: { locale: Locale; copy: HomeCopy }) {
             </Button>
             <Button asChild variant="secondary" size="lg">
               <Link href={`/${locale}${copy.hero.secondary.href}`}>
-                <span
-                  className="inline-flex size-6 items-center justify-center rounded-full bg-brand-soft text-brand"
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 0 12 12" className="size-2.5 fill-current">
-                    <path d="M2 1.2v9.6L10.4 6z" />
-                  </svg>
-                </span>
                 {copy.hero.secondary.label}
               </Link>
             </Button>
           </div>
+          <HeroCredentials items={copy.hero.credentials} />
         </div>
 
         <div className="relative z-0 mx-auto w-full max-w-[620px] lg:max-w-none">

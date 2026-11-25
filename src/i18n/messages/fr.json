@@ -14,10 +14,11 @@
     "secteurs": "Secteurs",
     "solutions": "Solutions",
     "realisations": "Réalisations",
+    "approche": "Approche",
     "apropos": "À propos",
     "insights": "Insights",
     "contact": "Contact",
-    "cta": "Discutons de votre projet",
+    "cta": "Prendre rendez-vous",
     "allExpertises": "Toutes nos expertises",
     "allSecteurs": "Tous les secteurs",
     "allSolutions": "Toutes les solutions",
@@ -95,8 +96,8 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Parlons de votre projet",
-    "intro": "Vous avez un projet de transformation digitale, d'automatisation, d'innovation ou de développement de solution ? Échangeons ensemble pour transformer vos ambitions en solutions concrètes, durables et à fort impact.",
+    "title": "Parlons de votre enjeu",
+    "intro": "Une décision à prendre, un système à moderniser, un produit à mettre en production ? Échangeons sur votre enjeu, les risques et la prochaine étape utile — sans engagement.",
     "formTitle": "Envoyez-nous votre demande",
     "formIntro": "Décrivez votre projet et nos experts vous recontacteront rapidement avec une proposition adaptée.",
     "fields": {

@@ -59,17 +59,7 @@ export function PageHero({
               ) : null}
               {secondary ? (
                 <Button asChild variant="secondary" size="lg">
-                  <Link href={secondary.href}>
-                    <span
-                      className="inline-flex size-6 items-center justify-center rounded-full bg-brand-soft text-brand"
-                      aria-hidden="true"
-                    >
-                      <svg viewBox="0 0 12 12" className="size-2.5 fill-current">
-                        <path d="M2 1.2v9.6L10.4 6z" />
-                      </svg>
-                    </span>
-                    {secondary.label}
-                  </Link>
+                  <Link href={secondary.href}>{secondary.label}</Link>
                 </Button>
               ) : null}
             </div>
@@ -93,7 +83,12 @@ export function PageHero({
 
       {highlights && highlights.length > 0 ? (
         <div className="container-page relative pb-14">
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+          <ul
+            className={cn(
+              'grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2',
+              highlights.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4',
+            )}
+          >
             {highlights.map((item) => (
               <li key={item.label} className="flex items-start gap-3 bg-surface p-5">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-gold/12 text-gold-deep">

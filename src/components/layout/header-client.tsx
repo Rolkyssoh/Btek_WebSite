@@ -141,7 +141,7 @@ export function HeaderClient({
         <nav
           ref={navRef}
           aria-label={labels.navigation}
-          className="hidden min-w-0 flex-1 items-center gap-0.5 overflow-hidden lg:flex"
+          className="hidden min-w-0 flex-1 items-center gap-0 lg:flex"
         >
           {items.map((item, index) => {
             const open = openKey === item.key;
@@ -153,7 +153,7 @@ export function HeaderClient({
                   key={item.key}
                   href={item.href}
                   className={cn(
-                    'relative whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9375rem] font-medium transition-colors hover:text-brand xl:px-3.5',
+                    'relative whitespace-nowrap rounded-md px-2 py-2 text-[0.9rem] font-medium transition-colors hover:text-brand xl:px-2.5',
                     active ? 'text-brand' : 'text-ink-soft',
                   )}
                   aria-current={active ? 'page' : undefined}
@@ -182,7 +182,7 @@ export function HeaderClient({
                 <button
                   type="button"
                   className={cn(
-                    'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9375rem] font-medium transition-colors hover:text-brand xl:px-3.5',
+                    'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[0.9rem] font-medium transition-colors hover:text-brand xl:px-2.5',
                     open || active ? 'text-brand' : 'text-ink-soft',
                   )}
                   aria-expanded={open}
@@ -262,7 +262,7 @@ export function HeaderClient({
 
           <Link
             href={insightsHref}
-            className="hidden whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9375rem] font-medium text-ink-soft transition-colors hover:text-brand 2xl:inline-flex 2xl:px-3.5"
+            className="hidden whitespace-nowrap rounded-md px-2 py-2 text-[0.9rem] font-medium text-ink-soft transition-colors hover:text-brand 2xl:inline-flex 2xl:px-2.5"
           >
             {labels.insights}
           </Link>

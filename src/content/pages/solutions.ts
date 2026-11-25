@@ -75,7 +75,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       title: 'Nos solutions',
       accent: 'numériques',
       lead: "Af-consulting conçoit et produit également des solutions numériques prêtes à l'emploi, fiables, évolutives et adaptées aux réalités africaines. Des produits concrets qui digitalisent vos opérations, améliorent l'expérience utilisateur et accélèrent la performance de vos organisations.",
-      primary: { label: 'Discutons de votre projet', href: '/contact' },
+      primary: { label: 'Demander un cadrage', href: '/contact' },
       secondary: { label: 'Voir nos réalisations', href: '/realisations' },
     },
     products: {
@@ -108,7 +108,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
         'Déploiement, formation et accompagnement',
         'Support et évolution continue',
       ],
-      cta: { label: 'Discuter de votre projet', href: '/contact' },
+      cta: { label: 'Demander un cadrage', href: '/contact' },
     },
     cta: {
       title: 'Prêt à digitaliser',
@@ -169,7 +169,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       title: 'Our digital',
       accent: 'solutions',
       lead: 'Af-consulting also designs and builds ready-to-use digital solutions: reliable, scalable and adapted to African realities. Concrete products that digitise your operations, improve the user experience and accelerate the performance of your organisation.',
-      primary: { label: "Let's talk about your project", href: '/contact' },
+      primary: { label: "Request a scoping", href: '/contact' },
       secondary: { label: 'View our case studies', href: '/case-studies' },
     },
     products: {
@@ -202,7 +202,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
         'Deployment, training and support',
         'Ongoing support and continuous improvement',
       ],
-      cta: { label: "Let's talk about your project", href: '/contact' },
+      cta: { label: "Request a scoping", href: '/contact' },
     },
     cta: {
       title: 'Ready to digitise',

@@ -5,7 +5,7 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
 
-- **60 pages prérendues** (30 FR + 30 EN), 0 erreur de build.
+- **62 pages prérendues** (31 FR + 31 EN), 0 erreur de build.
 - **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
 - **next-intl** FR/EN avec segments d'URL traduits (`/fr/secteurs` ↔ `/en/industries`).
 - Contenus **MDX versionnés** dans Git, validés par Zod au build.
@@ -13,6 +13,29 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 - SEO complet : métadonnées, canonical, `hreflang` réciproque, sitemap, robots, JSON-LD, OG.
 - Design system fidèle aux maquettes (navy / or / indigo, Space Grotesk + Inter),
   thème clair et sombre, WCAG 2.2 AA visé.
+
+## Positionnement éditorial
+
+Le site porte un positionnement de **cabinet de conseil et d'ingénierie** — à
+mi-chemin entre un cabinet de conseil (décision, risques, gouvernance) et une
+entreprise d'ingénierie logicielle de référence (architecture, production,
+transparence). Il est structuré autour de trois valeurs :
+
+- **Expertise** : six expertises, une méthode de travail explicite et des
+  livrables nommés à chaque phase.
+- **Confiance** : cinq engagements vérifiables (propriété du code et des
+  données, transparence des coûts et des délais, transfert de compétences,
+  sécurité et confidentialité, droit de sortie préparé) et une gouvernance
+  décrite (rituels, comités, décisions).
+- **Innovation** : une rubrique « point de vue » (IA responsable, ingénierie
+  frugale, produits et laboratoire) plutôt que des promesses.
+
+La promesse centrale — **de l'identification du problème à la mise en
+production** — est portée par le parcours en quatre phases de la page
+[`/fr/approche`](src/app/[locale]/approche/page.tsx) (identify → design → build →
+ship & hand over), avec les livrables attendus à chaque étape. L'ancrage
+africain et la portée internationale font l'objet d'un récit dédié sur l'accueil,
+et non d'une simple illustration.
 
 > ⚠️ **Site de démonstration** : les textes, chiffres, références clients,
 > coordonnées et statuts produits issus des maquettes sont provisoires. Chaque
@@ -53,7 +76,7 @@ powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT 
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
 **48 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
-16 pages**, LCP médian **236 ms**, **CLS 0**.
+18 pages**, LCP médian **144 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -101,6 +124,7 @@ scripts/                     # validation de contenu, tests, captures d'écran
 | Réalisations | `/fr/realisations` | `/en/case-studies` |
 | Étude de cas | `/fr/realisations/{slug}` | `/en/case-studies/{slug}` |
 | Insights | `/fr/insights` | `/en/insights` |
+| Approche | `/fr/approche` | `/en/approach` |
 | À propos | `/fr/a-propos` | `/en/about` |
 | Contact | `/fr/contact` | `/en/contact` |
 | Légales | `/fr/mentions-legales`, `/fr/confidentialite` | `/en/legal-notice`, `/en/privacy` |
@@ -184,6 +208,7 @@ Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
 | Expertises | ![Expertises](docs/captures/expertises-fr.jpg) |
 | Secteurs | ![Secteurs](docs/captures/secteurs-fr.jpg) |
 | Réalisations | ![Réalisations](docs/captures/realisations-fr.jpg) |
+| Approche | ![Approche](docs/captures/approche-fr.jpg) |
 | Contact | ![Contact](docs/captures/contact-fr.jpg) |
 
 Les captures pleine page des autres pages (solutions, à propos, insights, 404,

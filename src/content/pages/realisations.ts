@@ -89,7 +89,7 @@ export const realisationsCopy: Record<Locale, RealisationsCopy> = {
       title: 'Réalisations &',
       accent: 'études de cas',
       lead: "Découvrez des projets concrets menés aux côtés d'entreprises et d'institutions africaines : de la digitalisation des services à l'optimisation des opérations, des solutions sur mesure qui génèrent des résultats mesurables.",
-      primary: { label: 'Discutons de votre projet', href: '/contact' },
+      primary: { label: 'Demander un cadrage', href: '/contact' },
       secondary: { label: 'Voir notre approche', href: '/a-propos' },
     },
     cases: {
@@ -186,8 +186,8 @@ export const realisationsCopy: Record<Locale, RealisationsCopy> = {
     cta: {
       title: 'Et si votre projet était notre',
       accent: 'prochaine réussite ?',
-      body: "Discutons de vos enjeux et imaginons ensemble une solution technologique adaptée à vos objectifs métier.",
-      label: 'Discutons de votre projet',
+      body: "Demander un cadrage et imaginons ensemble une solution technologique adaptée à vos objectifs métier.",
+      label: 'Demander un cadrage',
       secondary: { label: 'Voir nos solutions', href: '/solutions' },
     },
   },
@@ -203,7 +203,7 @@ export const realisationsCopy: Record<Locale, RealisationsCopy> = {
       title: 'Projects &',
       accent: 'case studies',
       lead: 'Discover concrete projects delivered alongside African businesses and institutions: from service digitalisation to operational optimisation, custom solutions that generate measurable results.',
-      primary: { label: "Let's talk about your project", href: '/contact' },
+      primary: { label: "Request a scoping", href: '/contact' },
       secondary: { label: 'Discover our approach', href: '/about' },
     },
     cases: {
@@ -300,7 +300,7 @@ export const realisationsCopy: Record<Locale, RealisationsCopy> = {
       title: 'What if your project was our',
       accent: 'next success?',
       body: "Let's discuss your challenges and design a technology solution that fits your business objectives.",
-      label: "Let's talk about your project",
+      label: "Request a scoping",
       secondary: { label: 'View our solutions', href: '/solutions' },
     },
   },

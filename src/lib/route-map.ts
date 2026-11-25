@@ -18,6 +18,7 @@ const staticPairs: [string, string][] = [
   ['/secteurs', '/industries'],
   ['/solutions', '/solutions'],
   ['/realisations', '/case-studies'],
+  ['/approche', '/approach'],
   ['/a-propos', '/about'],
   ['/insights', '/insights'],
   ['/contact', '/contact'],

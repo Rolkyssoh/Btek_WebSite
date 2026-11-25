@@ -68,6 +68,11 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       href: localizedHref(locale, pagePaths.realisations),
     },
     {
+      key: 'approche',
+      label: t('approche'),
+      href: localizedHref(locale, pagePaths.approche),
+    },
+    {
       key: 'apropos',
       label: t('apropos'),
       href: localizedHref(locale, pagePaths.apropos),

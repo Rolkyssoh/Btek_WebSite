@@ -15,6 +15,7 @@ import { href as localizedHref, pagePaths } from '@/lib/page-paths';
  */
 export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'footer' });
+  const tNav = await getTranslations({ locale, namespace: 'nav' });
   const year = new Date().getFullYear();
 
 
@@ -41,6 +42,20 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <SocialLink href="https://x.com" label="X">
                 <XSocialIcon className="size-4" />
               </SocialLink>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              <Link
+                href={localizedHref(locale, pagePaths.approche)}
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                {tNav('approche')}
+              </Link>
+              <Link
+                href={localizedHref(locale, pagePaths.apropos)}
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                {tNav('apropos')}
+              </Link>
             </div>
           </div>
 

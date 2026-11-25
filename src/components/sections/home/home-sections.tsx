@@ -5,7 +5,6 @@ import type { HomeCopy } from '@/content/pages/home';
 import { collectionPath, entryPath } from '@/lib/paths';
 import { Section, Container, SectionHeading } from '@/components/ui/section';
 import { ExpertiseCard, SecteurCard, SolutionCard, CaseCard, ArticleCard } from '@/components/sections/cards';
-import { ProcessSteps } from '@/components/sections/cta-band';
 import { AllLink } from './home-hero';
 
 /** Bloc expertises en bento : une carte sombre + cinq cartes claires. */
@@ -130,25 +129,6 @@ export async function CasesSection({ locale, copy }: { locale: Locale; copy: Hom
         </div>
         <div className="mt-8">
           <AllLink href={collectionPath(locale, 'realisations')} label={copy.realisations.all} />
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-/** Bloc méthodologie : cinq étapes. */
-export function MethodSection({ copy }: { copy: HomeCopy }) {
-  return (
-    <Section>
-      <Container>
-        <SectionHeading
-          eyebrow={copy.method.eyebrow}
-          title={copy.method.title}
-          accent={copy.method.accent}
-          intro={copy.method.intro}
-        />
-        <div className="mt-12">
-          <ProcessSteps steps={copy.method.steps} />
         </div>
       </Container>
     </Section>

@@ -14,10 +14,11 @@
     "secteurs": "Industries",
     "solutions": "Solutions",
     "realisations": "Case studies",
+    "approche": "Approach",
     "apropos": "About",
     "insights": "Insights",
     "contact": "Contact",
-    "cta": "Let's talk about your project",
+    "cta": "Book a meeting",
     "allExpertises": "All our expertise",
     "allSecteurs": "All industries",
     "allSolutions": "All solutions",
@@ -95,8 +96,8 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Let's talk about your project",
-    "intro": "Do you have a digital transformation, automation, innovation or product project? Let's talk and turn your ambitions into concrete, durable, high-impact solutions.",
+    "title": "Let's discuss your challenge",
+    "intro": "A decision to make, a system to modernise, a product to ship? Let's talk about your challenge, the risks and the next useful step — no commitment.",
     "formTitle": "Send us your request",
     "formIntro": "Describe your project and our experts will get back to you quickly with a tailored proposal.",
     "fields": {

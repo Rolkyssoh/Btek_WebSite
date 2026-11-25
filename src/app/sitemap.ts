@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagePaths.secteurs,
     pagePaths.solutions,
     pagePaths.realisations,
+    pagePaths.approche,
     pagePaths.apropos,
     pagePaths.insights,
     pagePaths.contact,

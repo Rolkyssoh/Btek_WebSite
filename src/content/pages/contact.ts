@@ -112,7 +112,7 @@ export const contactPageCopy: Record<Locale, ContactPageCopy> = {
     },
     hero: {
       eyebrow: 'Contact',
-      title: 'Let’s talk about',
+      title: 'Let’s discuss',
       accent: 'your project',
       lead: 'Do you have a digital transformation, automation, innovation or product project? Let’s talk and turn your ambitions into concrete, durable, high-impact solutions.',
       primary: 'Fill in the form',
