@@ -158,7 +158,7 @@ export function FeaturedCase({
             </div>
           ) : null}
 
-          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-5">
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-5">
             <MetaItem icon="building-2" label={metaLabels.sector} value={sectorTitle} />
             <MetaItem icon="calendar-clock" label={metaLabels.duration} value={entry.data.duration} />
             <MetaItem icon="layers" label={metaLabels.team} value={entry.data.team} />
@@ -167,7 +167,7 @@ export function FeaturedCase({
               label={metaLabels.technologies}
               value={entry.data.technologies.slice(0, 3).join(' · ')}
             />
-          </dl>
+          </ul>
 
           <div className="mt-6">
             <Button asChild>
@@ -185,18 +185,18 @@ export function FeaturedCase({
 
 function MetaItem({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
-    <div className="flex items-start gap-2">
+    <li className="flex items-start gap-2">
       <Icon
         name={hasIcon(icon) ? icon : 'target'}
-        className="mt-0.5 size-4 shrink-0 text-gold-deep"
+        className="mt-0.5 size-4 shrink-0 text-gold-ink"
       />
       <div>
-        <dt className="text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-muted">
+        <span className="block text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-muted">
           {label}
-        </dt>
-        <dd className="mt-0.5 text-xs font-medium text-ink-soft">{value}</dd>
+        </span>
+        <span className="mt-0.5 block text-xs font-medium text-ink-soft">{value}</span>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -220,7 +220,7 @@ export function CaseStory({
       {blocks.map((block, index) => (
         <section key={block.title}>
           <h2 className="display-3 flex items-baseline gap-3 text-ink">
-            <span className="font-display text-sm font-semibold text-gold-deep" aria-hidden="true">
+            <span className="font-display text-sm font-semibold text-gold-ink" aria-hidden="true">
               {String(index + 1).padStart(2, '0')}
             </span>
             {block.title}

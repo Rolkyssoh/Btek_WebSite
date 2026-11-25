@@ -8,7 +8,7 @@ type BadgeTone = 'neutral' | 'brand' | 'gold' | 'success' | 'warning' | 'night';
 const toneClasses: Record<BadgeTone, string> = {
   neutral: 'bg-brand-soft text-brand-strong border-transparent',
   brand: 'bg-brand text-white border-transparent',
-  gold: 'bg-gold/15 text-gold-deep border-gold/40',
+  gold: 'bg-gold/15 text-gold-ink border-gold/40',
   success: 'bg-emerald/12 text-success border-emerald/30',
   warning: 'bg-terracotta/12 text-terracotta-deep border-terracotta/30',
   night: 'bg-white/10 text-white border-white/25',

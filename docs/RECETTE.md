@@ -39,6 +39,8 @@ de ce poste de travail.
 | Contenus validés | **48 entrées** MDX, 0 erreur, 0 avertissement |
 | Tests du formulaire | **17 / 17** |
 | Contrôles clavier/ARIA | **12 / 12** |
+| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **16 pages, 0 violation** (0 critique, 0 sérieuse) |
+| Performance de laboratoire | LCP médian **236 ms** (144–720 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
 | Captures | 14 captures de recette, **0 erreur console**, **0 requête en échec** |
 | Responsive | 320 / 390 / 768 / 1440 px : `scrollWidth = viewport`, aucun débordement horizontal |
 | Hiérarchie de titres | **1 seul `<h1>`** par page (vérifié sur chaque capture) |
@@ -55,6 +57,28 @@ de ce poste de travail.
 | Content-Type non JSON | 400 | **400** |
 | 6ᵉ envoi en 10 min | 429 + `Retry-After` | **429**, `Retry-After: 591` |
 | Panne du fournisseur email | 503 | **non testé** (nécessite une clé Resend valide) |
+
+### Audit d'accessibilité automatisé (axe-core)
+
+`powershell -File scripts/audit.ps1` injecte `axe-core` 4.10.3 dans chaque page
+et applique les règles **wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa** :
+
+- **16 pages auditées** (14 pages FR/EN + mobile 390 px + 404 localisée) ;
+- **0 violation** après correction (contrastes des tokens, listes de définitions) ;
+- mesures de performance relevées dans le même passage.
+
+| Page | LCP (ms) | CLS | TBT (ms) |
+| --- | --- | --- | --- |
+| `/fr` (1440) | 208 | 0 | 0 |
+| `/fr` (390) | 144 | 0 | 0 |
+| `/en` | 180 | 0 | 0 |
+| `/fr/contact` | 516 | 0 | 0 |
+| `/fr/realisations` | 720 | 0 | 0 |
+| médiane des 16 pages | **236** | **0** | **0** |
+
+Objectifs du CDC (§14) : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 — les mesures de
+laboratoire sont très en dessous ; l'INP n'est pas mesurable sans interactions
+réelles, et ces valeurs ne remplacent pas les données terrain.
 
 ### SEO vérifié sur les fiches
 
@@ -74,7 +98,7 @@ de ce poste de travail.
 | --- | --- | --- | --- |
 | AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 64 URLs canoniques en 200, 73 liens vérifiés, 0 cassé (crawl) |
 | AC-02 | Changement de langue conserve la page équivalente | ✅ | Sélecteur vérifié FR→EN et EN→FR sur fiches (slugs traduits) ; 12/12 contrôles ARIA |
-| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; contrastes des paires principales conformes AA — audit outillé complet à refaire (voir §5) |
+| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 16 pages |
 | AC-04 | À 320, 768 et 1440 px, aucun chevauchement ni débordement | ✅ | Mesures `scrollWidth = clientWidth` à 320, 390, 768 et 1440 ; captures des 9 pages |
 | AC-05 | Menu utilisable au clavier, fermeture et restitution du focus | ✅ | Menu desktop (ouverture Entrée, fermeture Échap, focus conservé), menu mobile (ouverture/fermeture, focus, corps verrouillé), lien d'évitement |
 | AC-06 | Formulaire invalide : erreurs explicites, aucun envoi | ✅ | 422 serveur, 6 champs `aria-invalid` + `aria-describedby` côté client, aucun envoi |
@@ -100,6 +124,8 @@ Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un 
 | Étude de cas à la une tronquée par `line-clamp` | Contenu illisible avec « … » | Clamp retiré sur le récit de l'étude à la une |
 | 404 par défaut de Next (sans en-tête ni pied de page) | AC-12/§14 : 404 non localisée | Route attrape-tout + `not-found.tsx` localisé (FR/EN), statut 404 conservé |
 | Fichier `.next` incomplet après interruption de build | Serveur de recette servant des pages sans CSS | Reconstruction propre + vérification `BUILD_ID` et des assets avant recette |
+| Tokens de texte trop clairs (`muted-2` 3,27:1, or en texte 2,7:1, blanc 35–50 % sur fond sombre 3,2–4,4:1) | 16 violations de contraste sérieuses (axe-core) | `muted-2` assombri, token `gold-ink` pour l'or en texte, `success` assombri, opacités de texte du pied de page remontées — **0 violation** |
+| Liste de définitions mal structurée (dt/dd imbriqués) et `<dl>` avec `<li>` | 2 violations sérieuses sur `/fr/realisations` | Métadonnées de l'étude à la une converties en liste (`ul`/`li`), icônes décoratives |
 
 ## 5. Points à valider hors de ce poste
 
@@ -108,9 +134,10 @@ Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un 
 2. **Core Web Vitals et Lighthouse** : objectifs du CDC (LCP ≤ 2,5 s,
    INP ≤ 200 ms, CLS ≤ 0,1, Lighthouse mobile ≥ 90) non mesurables ici
    (Lighthouse indisponible, pas de données terrain). À mesurer après déploiement.
-3. **Audit d'accessibilité outillé** (axe-core / lecteur d'écran NVDA ou
-   VoiceOver) : les contrôles automatisés couvrent clavier, ARIA de base,
-   focus et contrastes principaux, pas l'intégralité de WCAG 2.2 AA.
+3. **Audit d'accessibilité outillé** : axe-core (WCAG 2.0/2.1/2.2 A+AA) est
+   passé sur 16 pages avec 0 violation ; il reste à faire une passe manuelle
+   avec un lecteur d'écran (NVDA ou VoiceOver) — les contrôles automatisés ne
+   couvrent pas l'expérience réelle de navigation assistée.
 4. **Contenus et identité légale** : remplacer les contenus de démonstration
    (`docs/CONTENUS-A-REMPLACER.md`), publier les pages légales, fournir les
    coordonnées réelles et faire valider les formulations juridiques.
@@ -132,6 +159,8 @@ node scripts/crawl-links.mjs http://127.0.0.1:3100
 powershell -File scripts/screens.ps1 -Config .recette/config-final3.json
 # contrôles clavier/ARIA :
 powershell -File scripts/a11y.ps1
+# audit axe-core (WCAG 2.2 AA) + mesures LCP/CLS/TBT :
+powershell -File scripts/audit.ps1
 ```
 
 Les captures de documentation sont versionnées dans `docs/captures/`.

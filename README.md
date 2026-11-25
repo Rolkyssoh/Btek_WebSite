@@ -47,10 +47,13 @@ Prérequis : Node ≥ 20.9, pnpm 11.
 pnpm check:all      # TypeScript strict + validation des contenus (Zod, parité FR/EN, références)
 pnpm test:contact   # 17 tests node:test : validation, honeypot, téléphone, rate-limit, statuts HTTP
 pnpm check:content  # validation des seuls contenus
+powershell -File scripts/a11y.ps1    # 12 contrôles clavier / ARIA (nécessite Edge)
+powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT (nécessite Edge)
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
-**48 entrées validées**, **0 avertissement**.
+**48 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
+16 pages**, LCP médian **236 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -204,8 +207,9 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
 - **Visuels** : extraits des maquettes de démonstration, non libres de droits ;
   les vignettes Insights sont des agrandissements (source faible résolution).
   Voir `docs/assets.md`.
-- **Core Web Vitals / Lighthouse** : objectifs du CDC non mesurés sur ce poste
-  (pas de Lighthouse disponible) ; à mesurer en laboratoire et en champ après
+- **Core Web Vitals / Lighthouse** : mesures de laboratoire relevées (LCP médian
+  236 ms, CLS 0, TBT 0 ms sur 16 pages) ; Lighthouse n'est pas disponible sur ce
+  poste et les valeurs terrain (INP, 75ᵉ percentile) restent à mesurer après
   déploiement.
 - **Limitation de débit** en mémoire : suffisante pour V1 mono-instance ; à
   remplacer par un store partagé (KV/Redis) en cas de scale.

@@ -33,14 +33,17 @@
   --color-ink: #17153f;
   --color-ink-soft: #3a3861;
   --color-muted: #5d5a7d;
-  --color-muted-2: #8b88a6;
+  --color-muted-2: #646080;
   --color-brand: #2b2ea8;
   --color-brand-strong: #22247f;
   --color-brand-soft: #ecebfa;
   --color-accent: #b08d4f;
+  /* Or lisible en texte sur fond clair (AA : 5,9:1 sur ivoire) ;
+     l'or de marque reste réservé aux filets, icônes et fonds sombres. */
+  --color-gold-ink: #7a5c26;
   --color-line: #e4e1ee;
   --color-line-strong: #b9b5cf;
-  --color-success: #0f8f62;
+  --color-success: #0b6e4c;
   --color-danger: #a8472a;
   --color-ring: #2b2ea8;
 
@@ -77,6 +80,7 @@
   --color-brand-strong: #a9abff;
   --color-brand-soft: #262455;
   --color-accent: #e2bd76;
+  --color-gold-ink: #e2bd76;
   --color-line: #2e2b5e;
   --color-line-strong: #4d4987;
   --color-success: #34d399;

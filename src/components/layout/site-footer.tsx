@@ -71,7 +71,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           />
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
               {t('contactTitle')}
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-white/70">
@@ -91,7 +91,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 <span>
                   Abidjan, Côte d&apos;Ivoire
-                  <span className="mt-0.5 block text-xs text-white/45">
+                  <span className="mt-0.5 block text-xs text-white/70">
                     {t('verifiedNote')}
                   </span>
                 </span>
@@ -117,9 +117,9 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <Link href={localizedHref(locale, pagePaths.confidentialite)} className="transition-colors hover:text-white">
                 {t('links.privacy')}
               </Link>
-              <span className="text-white/35">{t('links.cookies')}</span>
+              <span className="text-white/70">{t('links.cookies')}</span>
             </div>
-            <p className="max-w-xl text-xs leading-relaxed text-white/40">
+            <p className="max-w-xl text-xs leading-relaxed text-white/70">
               {t('verifiedNote')}
             </p>
           </div>
@@ -147,7 +147,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">{title}</h2>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">{title}</h2>
       <ul className="mt-4 space-y-2.5 text-sm">
         {links.map((link) => (
           <li key={link.href}>

@@ -15,7 +15,7 @@ export function DemoBadge({ className, label }: { className?: string; label?: st
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/12 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gold-deep',
+        'inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/12 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gold-ink',
         className,
       )}
       title={t('badgeTitle')}
@@ -34,6 +34,6 @@ export function DemoNotice({ className }: { className?: string }) {
   const t = useTranslations('footer');
   if (!demoEnabled) return null;
   return (
-    <p className={cn('text-xs leading-relaxed text-white/55', className)}>{t('demoNotice')}</p>
+    <p className={cn('text-xs leading-relaxed text-white/70', className)}>{t('demoNotice')}</p>
   );
 }
