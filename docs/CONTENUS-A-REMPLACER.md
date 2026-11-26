@@ -247,3 +247,21 @@ Le logo (`src/components/brand/logo.tsx`, monogramme « AF » exploratoire) et l
 - [ ] `NEXT_PUBLIC_DEMO_CONTENT=0` en production et `pnpm run check:content` sans erreur.
 
 Tant que ces points ne sont pas levés, le site doit rester en mode démonstration (`NEXT_PUBLIC_DEMO_CONTENT=1`) et les pages légales en brouillon.
+
+## 9. Promesses de l'offre « Renfort d'ingénierie » à valider
+
+L'offre de mise à disposition de profils (`/fr/renfort-ingenierie` ↔
+`/en/engineering-staffing`) introduit des engagements commerciaux qui doivent
+être confirmés avant publication :
+
+- [ ] Délai annoncé « premiers profils proposés sous 5 jours ouvrés, selon
+      disponibilité » : à confirmer avec la capacité réelle de mobilisation.
+- [ ] Liste des profils (développeur senior full-stack, lead/architecte,
+      ingénieur data/IA, mobile/intégration) : vérifier que des profils
+      correspondants sont réellement disponibles.
+- [ ] Modalités commerciales (régie encadrée au jour-homme, forfait par lot,
+      équipe dédiée) : tarifs et conditions à formaliser dans le contrat type.
+- [ ] Clause de confidentialité, liste d'accès restreinte et règles de sécurité
+      applicables aux mises à disposition.
+- [ ] Positionnement « profils seniors uniquement » : à confirmer comme
+      engagement commercial, et non comme argument marketing.

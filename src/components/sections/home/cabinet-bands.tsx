@@ -183,6 +183,50 @@ export function PovBand({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
   );
 }
 
+/** Bandeau de renfort d'ingénierie : rend l'offre de profils identifiable
+ *  depuis l'accueil, sans ajouter d'item de navigation. */
+export function StaffingTeaser({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
+  return (
+    <section className="border-y border-line bg-surface">
+      <div className="container-page grid gap-8 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+        <div>
+          <span className="eyebrow">{copy.staffing.eyebrow}</span>
+          <h2 className="display-3 mt-4 text-ink">
+            {copy.staffing.title}{' '}
+            <span className="text-brand">{copy.staffing.accent}</span>
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted md:text-[0.9375rem]">
+            {copy.staffing.body}
+          </p>
+          <div className="mt-6">
+            <Button asChild variant="secondary">
+              <Link href={`/${locale}${copy.staffing.cta.href}`}>
+                {copy.staffing.cta.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+        <ul className="space-y-3">
+          {copy.staffing.points.map((point) => (
+            <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+              <span
+                className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-ink"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 10 10" className="size-3 fill-none stroke-current" strokeWidth="2">
+                  <path d="M1.6 5.2 4 7.6 8.4 2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /** Rangée de réassurance sous les appels à l'action du hero. */
 export function HeroCredentials({ items }: { items: string[] }) {
   return (

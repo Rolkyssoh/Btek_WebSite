@@ -61,10 +61,13 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 
           <FooterColumn
             title={t('expertiseTitle')}
-            links={expertises.map((entry) => ({
-              label: entry.data.title,
-              href: entryPath(locale, 'expertises', entry.data.slug),
-            }))}
+            links={[
+              ...expertises.map((entry) => ({
+                label: entry.data.title,
+                href: entryPath(locale, 'expertises', entry.data.slug),
+              })),
+              { label: tNav('renfort'), href: localizedHref(locale, pagePaths.renfort) },
+            ]}
             allLabel={t('links.realisations')}
             allHref={collectionPath(locale, 'expertises')}
           />

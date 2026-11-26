@@ -11,6 +11,7 @@ export const pagePaths = {
   secteurs: { fr: '/secteurs', en: '/industries' },
   solutions: { fr: '/solutions', en: '/solutions' },
   realisations: { fr: '/realisations', en: '/case-studies' },
+  renfort: { fr: '/renfort-ingenierie', en: '/engineering-staffing' },
   approche: { fr: '/approche', en: '/approach' },
   apropos: { fr: '/a-propos', en: '/about' },
   insights: { fr: '/insights', en: '/insights' },

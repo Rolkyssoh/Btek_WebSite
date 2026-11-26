@@ -30,17 +30,17 @@ de ce poste de travail.
 | Indicateur | Résultat |
 | --- | --- |
 | Build de production | **0 erreur**, 0 avertissement bloquant |
-| Pages HTML prérendues | **62** (31 FR + 31 EN) |
+| Pages HTML prérendues | **64** (32 FR + 32 EN) |
 | Routes rendues à la demande | 4 : listes Réalisations et Contact (filtre `?secteur=`, préremplissage `?service=`) |
-| URLs canoniques du sitemap | **66**, toutes en **200** |
-| Liens internes vérifiés | **75 URLs** parcourues : **75 × 200**, **0 lien cassé**, **0 redirection** parasite |
+| URLs canoniques du sitemap | **68**, toutes en **200** |
+| Liens internes vérifiés | **79 URLs** parcourues : **79 × 200**, **0 lien cassé**, **0 redirection** parasite |
 | JavaScript | 125 kB (First Load JS page courante), 103 kB partagé, middleware 46,6 kB |
 | Polices | auto-hébergées (Space Grotesk + Inter, sous-ensembles latins) |
 | Contenus validés | **48 entrées** MDX, 0 erreur, 0 avertissement |
 | Tests du formulaire | **17 / 17** |
-| Contrôles clavier/ARIA | **12 / 12** |
-| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **18 pages, 0 violation** (0 critique, 0 sérieuse) |
-| Performance de laboratoire | LCP médian **144 ms** (112–256 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
+| Contrôles clavier/ARIA | **13 / 13** |
+| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **20 pages, 0 violation** (0 critique, 0 sérieuse) |
+| Performance de laboratoire | LCP médian **156 ms** (100–280 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
 | Captures | 14 captures de recette, **0 erreur console**, **0 requête en échec** |
 | Responsive | 320 / 390 / 768 / 1440 px : `scrollWidth = viewport`, aucun débordement horizontal |
 | Hiérarchie de titres | **1 seul `<h1>`** par page (vérifié sur chaque capture) |
@@ -63,19 +63,20 @@ de ce poste de travail.
 `powershell -File scripts/audit.ps1` injecte `axe-core` 4.10.3 dans chaque page
 et applique les règles **wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa** :
 
-- **18 pages auditées** (accueil FR/EN et mobile, pages de contenu, page
-  Approche, 404 localisée) ;
+- **20 pages auditées** (accueil FR/EN et mobile, pages de contenu, pages
+  Approche et Renfort d'ingénierie, 404 localisée) ;
 - **0 violation** après correction (contrastes des tokens, listes de définitions) ;
 - mesures de performance relevées dans le même passage.
 
 | Page | LCP (ms) | CLS | TBT (ms) |
 | --- | --- | --- | --- |
-| `/fr` (1440) | 168 | 0 | 0 |
+| `/fr` (1440) | 196 | 0 | 0 |
 | `/fr` (390) | 172 | 0 | 0 |
-| `/en` | 176 | 0 | 0 |
-| `/fr/approche` | 156 | 0 | 0 |
-| `/fr/contact` | 144 | 0 | 0 |
-| médiane des 18 pages | **144** | **0** | **0** |
+| `/en` | 180 | 0 | 0 |
+| `/fr/approche` | 172 | 0 | 0 |
+| `/fr/renfort-ingenierie` | 136 | 0 | 0 |
+| `/fr/contact` | 208 | 0 | 0 |
+| médiane des 20 pages | **156** | **0** | **0** |
 
 Objectifs du CDC (§14) : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 — les mesures de
 laboratoire sont très en dessous ; l'INP n'est pas mesurable sans interactions
@@ -94,6 +95,7 @@ build de production, écran par écran :
 | De bout en bout | Parcours en 4 phases avec livrables explicites ; CTA « Demander un cadrage » | `/fr/approche` et bloc « parcours » de l'accueil |
 | Afrique et international | Hero (mention explicite), bandeau « Ancrés en Afrique, tournés vers le monde », page À propos | Texte présent dès le premier écran (plus seulement visuel) |
 | Ton cabinet (et non agence) | Vocabulaire décision/risque/gouvernance, CTA « Demander un cadrage », « Prendre rendez-vous » | Relecture FR/EN des pages d'accueil, approche, contact |
+| Offre de renfort identifiable | Page `/renfort-ingenierie` (cas d'usage, profils, modalités, délais, engagements, FAQ), bandeau accueil, méga-menu, menu mobile, footer, type de besoin dans le formulaire | Page en 200 FR/EN, préremplissage `?service=renfort` testé (13ᵉ contrôle clavier/ARIA), crawl sans lien mort |
 
 ### SEO vérifié sur les fiches
 
@@ -111,9 +113,9 @@ build de production, écran par écran :
 
 | ID | Critère (CDC §15) | Statut | Preuve / limite |
 | --- | --- | --- | --- |
-| AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 66 URLs canoniques en 200, 75 liens vérifiés, 0 cassé (crawl) |
+| AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 68 URLs canoniques en 200, 79 liens vérifiés, 0 cassé (crawl) |
 | AC-02 | Changement de langue conserve la page équivalente | ✅ | Sélecteur vérifié FR→EN et EN→FR sur fiches (slugs traduits) ; 12/12 contrôles ARIA |
-| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 18 pages |
+| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 20 pages |
 | AC-04 | À 320, 768 et 1440 px, aucun chevauchement ni débordement | ✅ | Mesures `scrollWidth = clientWidth` à 320, 390, 768 et 1440 ; captures des 9 pages |
 | AC-05 | Menu utilisable au clavier, fermeture et restitution du focus | ✅ | Menu desktop (ouverture Entrée, fermeture Échap, focus conservé), menu mobile (ouverture/fermeture, focus, corps verrouillé, animation Motion désactivée si `prefers-reduced-motion`), lien d'évitement |
 | AC-06 | Formulaire invalide : erreurs explicites, aucun envoi | ✅ | 422 serveur, 6 champs `aria-invalid` + `aria-describedby` côté client, aucun envoi |
@@ -156,6 +158,10 @@ Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un 
 4. **Contenus et identité légale** : remplacer les contenus de démonstration
    (`docs/CONTENUS-A-REMPLACER.md`), publier les pages légales, fournir les
    coordonnées réelles et faire valider les formulations juridiques.
+5. **Promesses de l'offre renfort** : valider avant publication le délai
+   annoncé (« premiers profils sous 5 jours ouvrés, selon disponibilité »),
+   la liste de profils réellement disponibles et les clauses de mise à
+   disposition (régie, confidentialité, sortie).
 5. **Visuels** : remplacer les découpes des maquettes par des images sous
    licence (`docs/assets.md`), en priorité les vignettes Insights (faible
    résolution à la source).

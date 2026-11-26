@@ -5,7 +5,7 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
 
-- **62 pages prérendues** (31 FR + 31 EN), 0 erreur de build.
+- **64 pages prérendues** (32 FR + 32 EN), 0 erreur de build.
 - **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
 - **next-intl** FR/EN avec segments d'URL traduits (`/fr/secteurs` ↔ `/en/industries`).
 - Contenus **MDX versionnés** dans Git, validés par Zod au build.
@@ -36,6 +36,21 @@ production** — est portée par le parcours en quatre phases de la page
 ship & hand over), avec les livrables attendus à chaque étape. L'ancrage
 africain et la portée internationale font l'objet d'un récit dédié sur l'accueil,
 et non d'une simple illustration.
+
+### Offre « Renfort d'ingénierie »
+
+Le site propose explicitement une offre de **mise à disposition de profils
+techniques** (développeurs seniors, leads, data/IA) pour une mission ou un
+programme — et non seulement des projets complets. Elle est identifiable :
+
+- page dédiée [`/fr/renfort-ingenierie`](src/app/[locale]/renfort-ingenierie/page.tsx) ↔ `/en/engineering-staffing` : cas d'usage, profils,
+  modalités (régie encadrée, forfait par lot, équipe dédiée), délais, process,
+  engagements, FAQ ;
+- bandeau « Besoin de renforcer votre équipe ? » sur l'accueil ;
+- entrée « Renfort d'ingénierie » dans le méga-menu Expertises, le menu mobile
+  et le pied de page ;
+- type de besoin « Renfort d'ingénierie (profils) » dans le formulaire de
+  contact, avec préremplissage par `?service=renfort`.
 
 > ⚠️ **Site de démonstration** : les textes, chiffres, références clients,
 > coordonnées et statuts produits issus des maquettes sont provisoires. Chaque
@@ -76,7 +91,7 @@ powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT 
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
 **48 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
-18 pages**, LCP médian **144 ms**, **CLS 0**.
+20 pages**, LCP médian **156 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -124,6 +139,7 @@ scripts/                     # validation de contenu, tests, captures d'écran
 | Réalisations | `/fr/realisations` | `/en/case-studies` |
 | Étude de cas | `/fr/realisations/{slug}` | `/en/case-studies/{slug}` |
 | Insights | `/fr/insights` | `/en/insights` |
+| Renfort d'ingénierie | `/fr/renfort-ingenierie` | `/en/engineering-staffing` |
 | Approche | `/fr/approche` | `/en/approach` |
 | À propos | `/fr/a-propos` | `/en/about` |
 | Contact | `/fr/contact` | `/en/contact` |
@@ -209,6 +225,7 @@ Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
 | Secteurs | ![Secteurs](docs/captures/secteurs-fr.jpg) |
 | Réalisations | ![Réalisations](docs/captures/realisations-fr.jpg) |
 | Approche | ![Approche](docs/captures/approche-fr.jpg) |
+| Renfort d'ingénierie | ![Renfort d'ingénierie](docs/captures/renfort-ingenierie-fr.jpg) |
 | Contact | ![Contact](docs/captures/contact-fr.jpg) |
 
 Les captures pleine page des autres pages (solutions, à propos, insights, 404,

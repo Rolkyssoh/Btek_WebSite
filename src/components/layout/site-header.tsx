@@ -27,12 +27,20 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       key: 'expertises',
       label: t('expertises'),
       href: localizedHref(locale, pagePaths.expertises),
-      children: expertises.map((entry) => ({
-        href: entryPath(locale, 'expertises', entry.data.slug),
-        label: entry.data.title,
-        summary: entry.data.summary,
-        icon: entry.data.icon,
-      })),
+      children: [
+        ...expertises.map((entry) => ({
+          href: entryPath(locale, 'expertises', entry.data.slug),
+          label: entry.data.title,
+          summary: entry.data.summary,
+          icon: entry.data.icon,
+        })),
+        {
+          href: localizedHref(locale, pagePaths.renfort),
+          label: t('renfort'),
+          summary: t('renfortSummary'),
+          icon: 'users',
+        },
+      ],
       allHref: collectionPath(locale, 'expertises'),
       allLabel: t('allExpertises'),
     },
@@ -89,10 +97,12 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
         cta: t('cta'),
         contact: t('contact'),
         insights: t('insights'),
+        renfort: t('renfort'),
         allLinks: t('menuDescription'),
       }}
       contactHref={localizedHref(locale, pagePaths.contact)}
       insightsHref={localizedHref(locale, pagePaths.insights)}
+      renfortHref={localizedHref(locale, pagePaths.renfort)}
     />
   );
 }

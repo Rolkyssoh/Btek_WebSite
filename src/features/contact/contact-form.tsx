@@ -154,13 +154,18 @@ export function ContactForm({
     if (status === 'error') errorRef.current?.focus();
   }, [status]);
 
-  const serviceOptions = [
-    { value: CONTACT_SERVICES[0], label: t('options.serviceConseil') },
-    { value: CONTACT_SERVICES[1], label: t('options.serviceDeveloppement') },
-    { value: CONTACT_SERVICES[2], label: t('options.serviceIntegration') },
-    { value: CONTACT_SERVICES[3], label: t('options.serviceAutomatisation') },
-    { value: CONTACT_SERVICES[4], label: t('options.serviceAutre') },
-  ] satisfies { value: ContactService; label: string }[];
+  const serviceLabels: Record<ContactService, string> = {
+    conseil: t('options.serviceConseil'),
+    developpement: t('options.serviceDeveloppement'),
+    integration: t('options.serviceIntegration'),
+    automatisation: t('options.serviceAutomatisation'),
+    renfort: t('options.serviceRenfort'),
+    autre: t('options.serviceAutre'),
+  };
+  const serviceOptions = CONTACT_SERVICES.map((value) => ({
+    value,
+    label: serviceLabels[value],
+  }));
 
   const budgetOptions = [
     { value: CONTACT_BUDGETS[0], label: t('options.budget1') },

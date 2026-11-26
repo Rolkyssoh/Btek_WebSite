@@ -28,6 +28,7 @@ export const CONTACT_SERVICES = [
   'developpement',
   'integration',
   'automatisation',
+  'renfort',
   'autre',
 ] as const;
 export type ContactService = (typeof CONTACT_SERVICES)[number];

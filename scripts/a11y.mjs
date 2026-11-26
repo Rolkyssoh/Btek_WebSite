@@ -84,6 +84,20 @@ await test('formulaire', async () => {
   await page.close();
 });
 
+await test('préremplissage du type de besoin', async () => {
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/fr/contact?service=renfort`, { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  const value = await page.locator('select[name="service"]').first().inputValue();
+  record(
+    'Formulaire : préremplissage « renfort » depuis l’URL',
+    value === 'renfort',
+    `select[name=service]=${value}`,
+  );
+  await page.close();
+});
+
 await test('thème', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });

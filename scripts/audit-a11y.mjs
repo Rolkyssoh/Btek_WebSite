@@ -26,6 +26,8 @@ const pages = [
   { url: '/fr/realisations', width: 1440 },
   { url: '/fr/realisations/digitalisation-etablissement-sante', width: 1440 },
   { url: '/fr/a-propos', width: 1440 },
+  { url: '/fr/renfort-ingenierie', width: 1440 },
+  { url: '/en/engineering-staffing', width: 1440 },
   { url: '/fr/approche', width: 1440 },
   { url: '/en/approach', width: 1440 },
   { url: '/fr/contact', width: 1440 },

@@ -34,6 +34,7 @@ type Labels = {
   cta: string;
   contact: string;
   insights: string;
+  renfort?: string;
   allLinks: string;
 };
 
@@ -44,6 +45,7 @@ export function HeaderClient({
   labels,
   contactHref,
   insightsHref,
+  renfortHref,
 }: {
   locale: string;
   items: NavItem[];
@@ -51,6 +53,7 @@ export function HeaderClient({
   labels: Labels;
   contactHref: string;
   insightsHref: string;
+  renfortHref?: string;
 }) {
   const pathname = usePathname() ?? `/${locale}`;
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -318,6 +321,15 @@ export function HeaderClient({
           >
             {labels.insights}
           </Link>
+          {renfortHref ? (
+            <Link
+              href={renfortHref}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-3 text-base font-medium text-brand"
+            >
+              {labels.renfort}
+            </Link>
+          ) : null}
           <div className="mt-4 flex items-center gap-3">
             <LocaleSwitcher alternates={alternates} />
             <ThemeToggle />

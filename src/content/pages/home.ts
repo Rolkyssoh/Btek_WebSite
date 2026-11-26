@@ -47,6 +47,14 @@ export type HomeCopy = {
     intro: string;
     all: string;
   };
+  staffing: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    body: string;
+    points: string[];
+    cta: { label: string; href: string };
+  };
   secteurs: {
     eyebrow: string;
     title: string;
@@ -199,6 +207,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       intro:
         'Conseil, ingénierie logicielle, données et automatisation : nous couvrons la chaîne complète, sans rupture de responsabilité.',
       all: 'Voir les six expertises',
+    },
+    staffing: {
+      eyebrow: 'Renfort d’ingénierie',
+      title: 'Besoin de renforcer',
+      accent: 'votre équipe ?',
+      body: 'Un pic de charge, une compétence manquante, un poste à couvrir : nous mettons à disposition des développeurs seniors et des leads techniques, à distance ou sur site, pour une mission ou un programme.',
+      points: [
+        'Premiers profils proposés sous 5 jours ouvrés, selon disponibilité',
+        'Régie encadrée, forfait par lot ou équipe dédiée',
+        'Mêmes engagements que sur nos projets (code, données, confidentialité)',
+      ],
+      cta: { label: 'Voir l’offre renfort', href: '/renfort-ingenierie' },
     },
     secteurs: {
       eyebrow: 'Nos secteurs',
@@ -429,6 +449,18 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       intro:
         'Consulting, software engineering, data and automation: we cover the full chain without breaking accountability.',
       all: 'See all six capabilities',
+    },
+    staffing: {
+      eyebrow: 'Engineering staffing',
+      title: 'Need to strengthen',
+      accent: 'your team?',
+      body: 'A peak in demand, a missing skill, a role to cover: we provide senior developers and tech leads, remote or on-site, for a single mission or a programme.',
+      points: [
+        'First profiles proposed within 5 business days, subject to availability',
+        'Managed staff augmentation, fixed-price workstream or dedicated team',
+        'The same commitments as on our projects (code, data, confidentiality)',
+      ],
+      cta: { label: 'See the staffing offer', href: '/engineering-staffing' },
     },
     secteurs: {
       eyebrow: 'Industries',
