@@ -5,7 +5,7 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
 
-- **64 pages prérendues** (32 FR + 32 EN), 0 erreur de build.
+- **66 pages prérendues** (33 FR + 33 EN), 0 erreur de build.
 - **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
 - **next-intl** FR/EN avec segments d'URL traduits (`/fr/secteurs` ↔ `/en/industries`).
 - Contenus **MDX versionnés** dans Git, validés par Zod au build.
@@ -21,8 +21,8 @@ mi-chemin entre un cabinet de conseil (décision, risques, gouvernance) et une
 entreprise d'ingénierie logicielle de référence (architecture, production,
 transparence). Il est structuré autour de trois valeurs :
 
-- **Expertise** : six expertises, une méthode de travail explicite et des
-  livrables nommés à chaque phase.
+- **Expertise** : sept expertises (dont la cybersécurité), une méthode de travail
+  explicite et des livrables nommés à chaque phase.
 - **Confiance** : cinq engagements vérifiables (propriété du code et des
   données, transparence des coûts et des délais, transfert de compétences,
   sécurité et confidentialité, droit de sortie préparé) et une gouvernance
@@ -37,16 +37,19 @@ ship & hand over), avec les livrables attendus à chaque étape. L'ancrage
 africain et la portée internationale font l'objet d'un récit dédié sur l'accueil,
 et non d'une simple illustration.
 
-### Offre « Renfort d'ingénierie »
+### Offre complémentaire « Renfort d'ingénierie »
 
-Le site propose explicitement une offre de **mise à disposition de profils
-techniques** (développeurs seniors, leads, data/IA) pour une mission ou un
-programme — et non seulement des projets complets. Elle est identifiable :
+En complément du conseil et de l'ingénierie de projet — qui restent le cœur de
+l'activité — le site présente une **offre secondaire de mise à disposition de
+profils techniques** (développeurs seniors, leads, data/IA) pour une mission.
+Elle est identifiable sans être mise au même niveau que le positionnement
+principal :
 
 - page dédiée [`/fr/renfort-ingenierie`](src/app/[locale]/renfort-ingenierie/page.tsx) ↔ `/en/engineering-staffing` : cas d'usage, profils,
   modalités (régie encadrée, forfait par lot, équipe dédiée), délais, process,
   engagements, FAQ ;
-- bandeau « Besoin de renforcer votre équipe ? » sur l'accueil ;
+- bandeau **compact** « Un besoin de profils pour une mission ? » sur l'accueil,
+  sous le bloc des engagements ;
 - entrée « Renfort d'ingénierie » dans le méga-menu Expertises, le menu mobile
   et le pied de page ;
 - type de besoin « Renfort d'ingénierie (profils) » dans le formulaire de
@@ -90,8 +93,8 @@ powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT 
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
-**48 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
-20 pages**, LCP médian **156 ms**, **CLS 0**.
+**50 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
+21 pages**, LCP médian **156 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -222,6 +225,7 @@ Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
 | Accueil FR | ![Accueil FR](docs/captures/accueil-fr.jpg) |
 | Accueil EN | ![Accueil EN](docs/captures/accueil-en.jpg) |
 | Expertises | ![Expertises](docs/captures/expertises-fr.jpg) |
+| Cybersécurité | ![Cybersécurité](docs/captures/cybersecurite-fr.jpg) |
 | Secteurs | ![Secteurs](docs/captures/secteurs-fr.jpg) |
 | Réalisations | ![Réalisations](docs/captures/realisations-fr.jpg) |
 | Approche | ![Approche](docs/captures/approche-fr.jpg) |

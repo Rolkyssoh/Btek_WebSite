@@ -36,8 +36,12 @@ export async function ExpertisesSection({ locale, copy }: { locale: Locale; copy
             <ExpertiseCard key={entry.data.slug} entry={entry} locale={locale} />
           ))}
           {rest[4] ? (
+            <ExpertiseCard key={rest[4].data.slug} entry={rest[4]} locale={locale} />
+          ) : null}
+          {rest[5] ? (
             <ExpertiseCard
-              entry={rest[4]}
+              key={rest[5].data.slug}
+              entry={rest[5]}
               locale={locale}
               className="sm:col-span-2 lg:col-span-2"
             />

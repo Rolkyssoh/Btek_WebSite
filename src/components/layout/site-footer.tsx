@@ -19,7 +19,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
 
 
-  const expertises = getCollection('expertises', locale).slice(0, 4);
+  const expertises = getCollection('expertises', locale).slice(0, 5);
   const secteurs = getCollection('secteurs', locale).slice(0, 5);
   const solutions = getCollection('solutions', locale).slice(0, 4);
 

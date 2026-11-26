@@ -13,6 +13,7 @@ mapping = [
     ("p-home-en.png", "accueil-en.jpg", 1200),
     ("p-home-mobile.png", "accueil-mobile-fr.jpg", 420),
     ("p-expertises-fr.png", "expertises-fr.jpg", 1100),
+    ("p-cyber-fr.png", "cybersecurite-fr.jpg", 1100),
     ("p-secteurs-fr.png", "secteurs-fr.jpg", 1100),
     ("p-solutions-fr.png", "solutions-fr.jpg", 1100),
     ("p-realisations-fr.png", "realisations-fr.jpg", 1100),

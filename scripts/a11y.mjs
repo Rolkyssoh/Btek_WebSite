@@ -17,6 +17,25 @@ function record(name, ok, detail = '') {
   results.push({ name, ok, detail });
 }
 
+
+/** Attend l'hydratation React avant toute interaction clavier/souris. */
+async function waitHydrated(page) {
+  await page
+    .waitForFunction(
+      () => {
+        const candidates = [
+          document.querySelector('nav button[aria-controls]'),
+          document.querySelector('button[aria-controls="mobile-navigation"]'),
+          document.querySelector('form'),
+        ];
+        const node = candidates.find(Boolean);
+        return Boolean(node) && Object.keys(node).some((key) => key.startsWith('__reactProps'));
+      },
+      { timeout: 10000 },
+    )
+    .catch(() => {});
+}
+
 async function test(name, fn) {
   try {
     await fn();
@@ -29,6 +48,7 @@ await test('menu desktop', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/fr`, { waitUntil: 'load' });
+  await waitHydrated(page);
   const button = page.locator('nav button[aria-controls]').first();
   await button.focus();
   await page.keyboard.press('Enter');
@@ -46,6 +66,7 @@ await test('menu mobile', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/fr`, { waitUntil: 'load' });
+  await waitHydrated(page);
   const toggle = page.locator('button[aria-controls="mobile-navigation"]');
   await toggle.click();
   const opened = await toggle.getAttribute('aria-expanded');
@@ -61,11 +82,13 @@ await test('évitement et langue', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/fr/secteurs/sante`, { waitUntil: 'load' });
+  await waitHydrated(page);
   const skipHref = await page.locator('a[href="#contenu"]').first().getAttribute('href');
   const switcherHref = await page.locator('a[hrefLang]').first().getAttribute('href');
   record("Lien d'évitement vers le contenu principal", skipHref === '#contenu', `href=${skipHref}`);
   record('Sélecteur de langue FR → page équivalente', switcherHref === '/en/industries/healthcare', `href=${switcherHref}`);
   await page.goto(`${base}/en/industries/healthcare`, { waitUntil: 'load' });
+  await waitHydrated(page);
   const backHref = await page.locator('a[hrefLang]').first().getAttribute('href');
   record('Sélecteur de langue EN → page équivalente', backHref === '/fr/secteurs/sante', `href=${backHref}`);
   await page.close();
@@ -75,6 +98,7 @@ await test('formulaire', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/fr/contact`, { waitUntil: 'load' });
+  await waitHydrated(page);
   await page.locator('form button[type="submit"]').first().click();
   await page.waitForTimeout(400);
   const invalidCount = await page.locator('form [aria-invalid="true"]').count();
@@ -88,6 +112,7 @@ await test('préremplissage du type de besoin', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/fr/contact?service=renfort`, { waitUntil: 'load' });
+  await waitHydrated(page);
   await page.waitForTimeout(500);
   const value = await page.locator('select[name="service"]').first().inputValue();
   record(
@@ -102,6 +127,7 @@ await test('thème', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/fr`, { waitUntil: 'load' });
+  await waitHydrated(page);
   const initial = await page.evaluate(() => document.documentElement.dataset.theme);
   const toggle = page.locator('button[aria-label="Changer de thème"]').first();
   await toggle.click();

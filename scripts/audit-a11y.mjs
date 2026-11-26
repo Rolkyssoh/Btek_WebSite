@@ -19,6 +19,7 @@ const pages = [
   { url: '/en', width: 1440 },
   { url: '/fr/expertises', width: 1440 },
   { url: '/fr/expertises/conseil-strategie-digitale', width: 1440 },
+  { url: '/fr/expertises/cybersecurite', width: 1440 },
   { url: '/fr/secteurs', width: 1440 },
   { url: '/fr/secteurs/sante', width: 1440 },
   { url: '/fr/solutions', width: 1440 },

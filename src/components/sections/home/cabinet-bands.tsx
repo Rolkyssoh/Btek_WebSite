@@ -183,47 +183,41 @@ export function PovBand({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
   );
 }
 
-/** Bandeau de renfort d'ingénierie : rend l'offre de profils identifiable
- *  depuis l'accueil, sans ajouter d'item de navigation. */
+/** Offre complémentaire de renfort d'ingénierie : bandeau compact et discret,
+ *  pour rester identifiable sans devenir le cœur du positionnement. */
 export function StaffingTeaser({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
   return (
-    <section className="border-y border-line bg-surface">
-      <div className="container-page grid gap-8 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
-        <div>
-          <span className="eyebrow">{copy.staffing.eyebrow}</span>
-          <h2 className="display-3 mt-4 text-ink">
-            {copy.staffing.title}{' '}
-            <span className="text-brand">{copy.staffing.accent}</span>
-          </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted md:text-[0.9375rem]">
-            {copy.staffing.body}
-          </p>
-          <div className="mt-6">
-            <Button asChild variant="secondary">
-              <Link href={`/${locale}${copy.staffing.cta.href}`}>
-                {copy.staffing.cta.label}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </Button>
+    <Section tone="alt" className="py-10 md:py-12">
+      <Container>
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div className="max-w-2xl">
+            <span className="eyebrow">{copy.staffing.eyebrow}</span>
+            <h2 className="display-3 mt-3 text-ink">
+              {copy.staffing.title}{' '}
+              <span className="text-brand">{copy.staffing.accent}</span>
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{copy.staffing.body}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted">
+              {copy.staffing.points.map((point) => (
+                <li key={point} className="flex items-center gap-1.5">
+                  <span
+                    className="inline-block size-1.5 rotate-45 bg-gold"
+                    aria-hidden="true"
+                  />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
+          <Button asChild variant="secondary" className="shrink-0">
+            <Link href={`/${locale}${copy.staffing.cta.href}`}>
+              {copy.staffing.cta.label}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
-        <ul className="space-y-3">
-          {copy.staffing.points.map((point) => (
-            <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
-              <span
-                className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-ink"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 10 10" className="size-3 fill-none stroke-current" strokeWidth="2">
-                  <path d="M1.6 5.2 4 7.6 8.4 2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              {point}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 

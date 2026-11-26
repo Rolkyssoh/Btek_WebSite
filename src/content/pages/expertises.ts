@@ -78,7 +78,7 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
     meta: {
       title: 'Expertises — conseil, ingénierie, automatisation',
       description:
-        'Six expertises complémentaires pour concevoir, construire et moderniser vos systèmes numériques : conseil stratégique, ingénierie logicielle, cloud, intégration, automatisation et IA.',
+        'Sept expertises complémentaires pour concevoir, construire, sécuriser et moderniser vos systèmes numériques : conseil stratégique, ingénierie logicielle, cloud, intégration, automatisation, IA et cybersécurité.',
     },
     breadcrumbHome: 'Accueil',
     hero: {
@@ -91,7 +91,7 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
     },
     list: {
       eyebrow: 'Notre savoir-faire',
-      title: 'Six expertises complémentaires',
+      title: 'Sept expertises complémentaires',
       accent: 'pour accélérer votre transformation',
       intro:
         'Des expertises intégrées et éprouvées pour concevoir, construire, automatiser et faire évoluer vos solutions numériques, en ligne avec vos objectifs métiers et les réalités de vos marchés.',
@@ -230,7 +230,7 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
     meta: {
       title: 'Expertise — consulting, engineering, automation',
       description:
-        'Six complementary disciplines to design, build and modernise your digital systems: digital strategy, software engineering, cloud, integration, automation and AI.',
+        'Seven complementary disciplines to design, build, secure and modernise your digital systems: digital strategy, software engineering, cloud, integration, automation, AI and cybersecurity.',
     },
     breadcrumbHome: 'Home',
     hero: {
@@ -243,7 +243,7 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
     },
     list: {
       eyebrow: 'Our know-how',
-      title: 'Six complementary disciplines',
+      title: 'Seven complementary disciplines',
       accent: 'to accelerate your transformation',
       intro:
         'Integrated, proven expertise to design, build, automate and evolve your digital solutions, aligned with your business goals and the realities of your markets.',
