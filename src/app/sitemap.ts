@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     pagePaths.home,
     pagePaths.expertises,
-    pagePaths.secteurs,
     pagePaths.solutions,
     pagePaths.realisations,
     pagePaths.renfort,
@@ -51,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const collection of COLLECTIONS) {
-    if (collection === 'legal') continue;
+    if (collection === 'legal' || collection === 'secteurs') continue;
     const segment = sectionSegments[collection];
     for (const entry of getCollection(collection, 'fr')) {
       const translation = getTranslation(entry, 'en');

@@ -81,16 +81,16 @@ await test('menu mobile', async () => {
 await test('évitement et langue', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${base}/fr/secteurs/sante`, { waitUntil: 'load' });
+  await page.goto(`${base}/fr/expertises/conseil-strategie-digitale`, { waitUntil: 'load' });
   await waitHydrated(page);
   const skipHref = await page.locator('a[href="#contenu"]').first().getAttribute('href');
   const switcherHref = await page.locator('a[hrefLang]').first().getAttribute('href');
   record("Lien d'évitement vers le contenu principal", skipHref === '#contenu', `href=${skipHref}`);
-  record('Sélecteur de langue FR → page équivalente', switcherHref === '/en/industries/healthcare', `href=${switcherHref}`);
-  await page.goto(`${base}/en/industries/healthcare`, { waitUntil: 'load' });
+  record('Sélecteur de langue FR → page équivalente', switcherHref === '/en/expertises/digital-consulting', `href=${switcherHref}`);
+  await page.goto(`${base}/en/expertises/digital-consulting`, { waitUntil: 'load' });
   await waitHydrated(page);
   const backHref = await page.locator('a[hrefLang]').first().getAttribute('href');
-  record('Sélecteur de langue EN → page équivalente', backHref === '/fr/secteurs/sante', `href=${backHref}`);
+  record('Sélecteur de langue EN → page équivalente', backHref === '/fr/expertises/conseil-strategie-digitale', `href=${backHref}`);
   await page.close();
 });
 

@@ -55,13 +55,6 @@ export type HomeCopy = {
     points: string[];
     cta: { label: string; href: string };
   };
-  secteurs: {
-    eyebrow: string;
-    title: string;
-    accent: string;
-    intro: string;
-    all: string;
-  };
   solutions: {
     eyebrow: string;
     title: string;
@@ -219,14 +212,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'Mêmes engagements que sur nos projets',
       ],
       cta: { label: 'Voir l’offre renfort', href: '/renfort-ingenierie' },
-    },
-    secteurs: {
-      eyebrow: 'Nos secteurs',
-      title: 'Une connaissance fine des',
-      accent: 'réalités sectorielles africaines.',
-      intro:
-        'Chaque secteur a ses contraintes : réglementation, connectivité, paiement, talents. Nous concevons pour ces réalités, pas contre elles.',
-      all: 'Voir tous les secteurs',
     },
     solutions: {
       eyebrow: 'Nos produits',
@@ -461,14 +446,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'The same commitments as on our projects',
       ],
       cta: { label: 'See the staffing offer', href: '/engineering-staffing' },
-    },
-    secteurs: {
-      eyebrow: 'Industries',
-      title: 'A close understanding of',
-      accent: 'African sector realities.',
-      intro:
-        'Every sector has its constraints: regulation, connectivity, payments, talent. We design for those realities, not against them.',
-      all: 'View all industries',
     },
     solutions: {
       eyebrow: 'Our products',

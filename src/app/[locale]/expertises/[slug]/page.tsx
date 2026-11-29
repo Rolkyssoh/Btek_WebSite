@@ -81,27 +81,13 @@ export default async function ExpertiseDetailPage({
     getTranslations({ locale, namespace: 'nav' }),
   ]);
 
-  const relatedSecteurs = entry.data.relatedSecteurs
-    .map((key) => getByTranslationKey('secteurs', locale, key))
-    .filter((item): item is ContentEntry<'secteurs'> => item !== undefined);
-
   const relatedRealisations = entry.data.relatedRealisations
     .map((key) => getByTranslationKey('realisations', locale, key))
     .filter((item): item is ContentEntry<'realisations'> => item !== undefined);
 
   const updated = entry.data.updatedAt ? formatDate(locale, entry.data.updatedAt) : undefined;
 
-  const meta = [
-    ...(relatedSecteurs.length > 0
-      ? [
-          {
-            label: copy.meta.secteurs,
-            value: relatedSecteurs.map((secteur) => secteur.data.title).join(' · '),
-          },
-        ]
-      : []),
-    ...(updated ? [{ label: copy.meta.updated, value: updated }] : []),
-  ];
+  const meta = [...(updated ? [{ label: copy.meta.updated, value: updated }] : [])];
 
   const breadcrumb = [
     { label: pageCopy.breadcrumbHome, href: base },
@@ -227,47 +213,6 @@ export default async function ExpertiseDetailPage({
           </div>
         </Container>
       </Section>
-
-      {relatedSecteurs.length > 0 ? (
-        <Section>
-          <Container>
-            <SectionHeading
-              eyebrow={copy.relatedSecteurs.eyebrow}
-              title={copy.relatedSecteurs.title}
-              accent={copy.relatedSecteurs.accent}
-              intro={copy.relatedSecteurs.intro}
-            />
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedSecteurs.map((secteur) => (
-                <li key={secteur.data.slug}>
-                  <Link
-                    href={entryPath(locale, 'secteurs', secteur.data.slug)}
-                    className="card-surface card-interactive group flex h-full items-start gap-4 p-5"
-                  >
-                    <span
-                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-night text-gold"
-                      aria-hidden="true"
-                    >
-                      <Icon
-                        name={hasIcon(secteur.data.icon) ? secteur.data.icon : 'building-2'}
-                        className="size-5"
-                      />
-                    </span>
-                    <span>
-                      <span className="block font-display text-base font-semibold leading-snug text-ink group-hover:text-brand">
-                        {secteur.data.title}
-                      </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted">
-                        {secteur.data.summary}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      ) : null}
 
       {relatedRealisations.length > 0 ? (
         <Section tone="alt">

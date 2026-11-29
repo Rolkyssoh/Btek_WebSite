@@ -5,9 +5,10 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
 
-- **66 pages prérendues** (33 FR + 33 EN), 0 erreur de build.
+- **56 pages prérendues** (28 FR + 28 EN), 0 erreur de build.
 - **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
-- **next-intl** FR/EN avec segments d'URL traduits (`/fr/secteurs` ↔ `/en/industries`).
+- **next-intl** FR/EN avec segments d'URL traduits et slugs de fiches traduits
+  (`/fr/expertises/conseil-strategie-digitale` ↔ `/en/expertises/digital-consulting`).
 - Contenus **MDX versionnés** dans Git, validés par Zod au build.
 - Formulaire de contact **React Hook Form + Zod**, Route Handler `POST /api/contact`.
 - SEO complet : métadonnées, canonical, `hreflang` réciproque, sitemap, robots, JSON-LD, OG.
@@ -94,7 +95,7 @@ powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT 
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
 **50 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
-21 pages**, LCP médian **156 ms**, **CLS 0**.
+19 pages**, LCP médian **132 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -107,7 +108,7 @@ Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenu
 ```
 content/                     # contenus MDX versionnés (source éditoriale)
   expertises/{fr,en}/        # 6 expertises
-  secteurs/{fr,en}/          # 5 secteurs
+  secteurs/{fr,en}/          # référentiel interne (pages retirées du site)
   solutions/{fr,en}/         # 4 produits
   realisations/{fr,en}/      # 4 études de cas
   articles/{fr,en}/          # 3 articles (Insights)
@@ -136,8 +137,6 @@ scripts/                     # validation de contenu, tests, captures d'écran
 | Accueil | `/fr` | `/en` |
 | Expertises | `/fr/expertises` | `/en/expertises` |
 | Fiche expertise | `/fr/expertises/{slug}` | `/en/expertises/{slug}` |
-| Secteurs | `/fr/secteurs` | `/en/industries` |
-| Fiche secteur | `/fr/secteurs/{slug}` | `/en/industries/{slug}` |
 | Solutions | `/fr/solutions` | `/en/solutions` |
 | Réalisations | `/fr/realisations` | `/en/case-studies` |
 | Étude de cas | `/fr/realisations/{slug}` | `/en/case-studies/{slug}` |
@@ -148,8 +147,10 @@ scripts/                     # validation de contenu, tests, captures d'écran
 | Contact | `/fr/contact` | `/en/contact` |
 | Légales | `/fr/mentions-legales`, `/fr/confidentialite` | `/en/legal-notice`, `/en/privacy` |
 
-- Les **slugs de fiches sont traduits** (ex. `/fr/secteurs/sante` ↔
-  `/en/industries/healthcare`) et reliés par `translationKey` dans le frontmatter.
+- Les **slugs de fiches sont traduits** (ex.
+  `/fr/expertises/conseil-strategie-digitale` ↔
+  `/en/expertises/digital-consulting`) et reliés par `translationKey` dans le
+  frontmatter.
 - Le sélecteur de langue pointe vers la page équivalente (vérifié sur les fiches),
   via `src/lib/route-map.ts` (carte FR ⇄ EN) et `src/lib/alternates.ts` (client).
 - Le middleware next-intl réécrit les URLs anglaises vers les fichiers de route
@@ -169,6 +170,11 @@ Chaque fiche est un fichier MDX avec frontmatter validé par Zod
   en brouillon tant que l'identité légale n'est pas fournie).
 - **Démonstration** : `demo: true` affiche le badge « démo » (chiffres, cas,
   coordonnées). Voir la procédure de bascule dans `docs/CONTENUS-A-REMPLACER.md`.
+- **Secteurs retirés du site** : la section Secteurs (pages, navigation, pied de
+  page, accueil, sitemap) a été retirée et n'est **pas indexée** ; les fichiers
+  `content/secteurs/` sont conservés comme référentiel interne pour les libellés
+  des études de cas et le champ « secteur » du formulaire. La section est laissée
+  réactivable (données et composants conservés) si la décision évolue.
 
 ## Formulaire de contact
 
@@ -226,7 +232,6 @@ Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
 | Accueil EN | ![Accueil EN](docs/captures/accueil-en.jpg) |
 | Expertises | ![Expertises](docs/captures/expertises-fr.jpg) |
 | Cybersécurité | ![Cybersécurité](docs/captures/cybersecurite-fr.jpg) |
-| Secteurs | ![Secteurs](docs/captures/secteurs-fr.jpg) |
 | Réalisations | ![Réalisations](docs/captures/realisations-fr.jpg) |
 | Approche | ![Approche](docs/captures/approche-fr.jpg) |
 | Renfort d'ingénierie | ![Renfort d'ingénierie](docs/captures/renfort-ingenierie-fr.jpg) |

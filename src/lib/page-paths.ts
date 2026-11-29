@@ -8,7 +8,6 @@ import type { Locale } from '@/content/schema';
 export const pagePaths = {
   home: { fr: '/', en: '/' },
   expertises: { fr: '/expertises', en: '/expertises' },
-  secteurs: { fr: '/secteurs', en: '/industries' },
   solutions: { fr: '/solutions', en: '/solutions' },
   realisations: { fr: '/realisations', en: '/case-studies' },
   renfort: { fr: '/renfort-ingenierie', en: '/engineering-staffing' },

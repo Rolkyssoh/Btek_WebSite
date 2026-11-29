@@ -16,8 +16,6 @@ import { StatsBand, CtaBand, ProcessSteps } from '@/components/sections/cta-band
 import {
   CaseGrid,
   FeaturedCase,
-  SectorFilter,
-  type SectorOption,
 } from '@/components/sections/realisations/realisations-sections';
 
 export async function generateMetadata({
@@ -39,10 +37,8 @@ export async function generateMetadata({
 
 export default async function RealisationsPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -55,35 +51,13 @@ export default async function RealisationsPage({
   const cases = getCollection('realisations', l).filter((entry) => entry.data.authorized);
   const secteurs = getCollection('secteurs', l);
 
-  const sectorOptions: SectorOption[] = [];
-  for (const entry of cases) {
-    if (sectorOptions.some((option) => option.key === entry.data.sector)) continue;
-    const secteur = secteurs.find(
-      (candidate) => candidate.data.translationKey === entry.data.sector,
-    );
-    sectorOptions.push({
-      key: entry.data.sector,
-      title: secteur?.data.title ?? entry.data.sector,
-    });
-  }
-
-  const { secteur } = await searchParams;
-  const requested = Array.isArray(secteur) ? secteur[0] : secteur;
-  const active = requested && sectorOptions.some((option) => option.key === requested)
-    ? requested
-    : undefined;
-  const filtered = active
-    ? cases.filter((entry) => entry.data.sector === active)
-    : cases;
-  const featured = filtered[0];
+  const featured = cases[0];
   const featuredSector = featured
-    ? (sectorOptions.find((option) => option.key === featured.data.sector)?.title ??
-      featured.data.sector)
+    ? (secteurs.find((candidate) => candidate.data.translationKey === featured.data.sector)
+        ?.data.title ?? featured.data.sector)
     : '';
 
   const allHref = collectionPath(l, 'realisations');
-  const hrefFor = (key?: string) =>
-    key ? `${allHref}?secteur=${encodeURIComponent(key)}` : allHref;
 
   return (
     <>
@@ -111,13 +85,6 @@ export default async function RealisationsPage({
               accent={copy.cases.accent}
               align="stack"
             />
-            <SectorFilter
-              hrefFor={hrefFor}
-              sectors={sectorOptions}
-              active={active}
-              label={copy.cases.filterLabel}
-              allLabel={copy.cases.allSectors}
-            />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -127,7 +94,7 @@ export default async function RealisationsPage({
           </div>
 
           <CaseGrid
-            entries={filtered}
+            entries={cases}
             locale={l}
             empty={copy.cases.empty}
             emptyCta={copy.cases.emptyCta}

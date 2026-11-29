@@ -15,7 +15,6 @@ type SectionPrefixes = Record<Exclude<CollectionName, 'legal'>, { fr: string; en
 
 const staticPairs: [string, string][] = [
   ['/expertises', '/expertises'],
-  ['/secteurs', '/industries'],
   ['/solutions', '/solutions'],
   ['/realisations', '/case-studies'],
   ['/renfort-ingenierie', '/engineering-staffing'],
@@ -50,7 +49,7 @@ export function buildAlternateMap(): AlternateMap {
   }
 
   for (const collection of COLLECTIONS) {
-    if (collection === 'legal') continue;
+    if (collection === 'legal' || collection === 'secteurs') continue;
     const prefix = sectionPrefix[collection];
     for (const entry of getCollection(collection, 'fr')) {
       const translation = getTranslation(entry, 'en');

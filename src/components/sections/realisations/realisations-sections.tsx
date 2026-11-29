@@ -15,67 +15,6 @@ import { CaseCard } from '@/components/sections/cards';
 
 type RealisationEntry = ContentEntry<'realisations'>;
 
-export type SectorOption = { key: string; title: string };
-
-/** Filtre par secteur : simple navigation par liens, sans JavaScript dédié. */
-export function SectorFilter({
-  hrefFor,
-  sectors,
-  active,
-  label,
-  allLabel,
-}: {
-  hrefFor: (key?: string) => string;
-  sectors: SectorOption[];
-  active?: string;
-  label: string;
-  allLabel: string;
-}) {
-  return (
-    <nav aria-label={label}>
-      <ul className="flex flex-wrap gap-2">
-        <li>
-          <FilterPill href={hrefFor()} active={!active}>
-            {allLabel}
-          </FilterPill>
-        </li>
-        {sectors.map((sector) => (
-          <li key={sector.key}>
-            <FilterPill href={hrefFor(sector.key)} active={active === sector.key}>
-              {sector.title}
-            </FilterPill>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-function FilterPill({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'true' : undefined}
-      className={cn(
-        'inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors',
-        active
-          ? 'border-night bg-night text-white'
-          : 'border-line bg-surface text-ink-soft hover:border-brand hover:text-brand',
-      )}
-    >
-      {children}
-    </Link>
-  );
-}
-
 /** Étude de cas à la une : grande carte de la maquette desktop-05. */
 export function FeaturedCase({
   entry,
@@ -240,7 +179,7 @@ export function CaseAside({
   cta,
 }: {
   entry: RealisationEntry;
-  sector: { title: string; href: string };
+  sector: { title: string };
   copy: RealisationsCopy['detail'];
   cta: { label: string; href: string };
 }) {
@@ -249,13 +188,9 @@ export function CaseAside({
       <div className="card-surface p-6">
         <h2 className="text-base font-semibold text-ink">{copy.sectorTitle}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{copy.sectorIntro}</p>
-        <Link
-          href={sector.href}
-          className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand"
-        >
+        <p className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand">
           {sector.title}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        </p>
       </div>
 
       <div className="card-surface p-6">

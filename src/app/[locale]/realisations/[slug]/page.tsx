@@ -76,9 +76,6 @@ export default async function RealisationDetailPage({
     (candidate) => candidate.data.translationKey === entry.data.sector,
   );
   const sectorTitle = secteur?.data.title ?? entry.data.sector;
-  const sectorHref = secteur
-    ? entryPath(l, 'secteurs', secteur.data.slug)
-    : collectionPath(l, 'secteurs');
 
   const related = getCollection('realisations', l).filter(
     (candidate) => candidate.data.authorized && candidate.data.slug !== entry.data.slug,
@@ -121,7 +118,7 @@ export default async function RealisationDetailPage({
             </div>
             <CaseAside
               entry={entry}
-              sector={{ title: sectorTitle, href: sectorHref }}
+              sector={{ title: sectorTitle }}
               copy={copy.detail}
               cta={{ label: tNav('cta'), href: contactHref }}
             />

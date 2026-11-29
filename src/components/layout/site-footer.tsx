@@ -20,13 +20,12 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 
 
   const expertises = getCollection('expertises', locale).slice(0, 5);
-  const secteurs = getCollection('secteurs', locale).slice(0, 5);
   const solutions = getCollection('solutions', locale).slice(0, 4);
 
   return (
     <footer className="band-night relative overflow-hidden">
       <div className="container-page relative pb-8 pt-14">
-        <div className="grid gap-10 lg:grid-cols-[1.25fr_0.9fr_0.9fr_0.9fr_1.05fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr_1fr_1.05fr]">
           <div>
             <Link href={localizedHref(locale, pagePaths.home)} aria-label="Af-consulting" className="inline-flex">
               <Logo variant="mono-light" />
@@ -70,14 +69,6 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             ]}
             allLabel={t('links.realisations')}
             allHref={collectionPath(locale, 'expertises')}
-          />
-
-          <FooterColumn
-            title={t('secteurTitle')}
-            links={secteurs.map((entry) => ({
-              label: entry.data.title,
-              href: entryPath(locale, 'secteurs', entry.data.slug),
-            }))}
           />
 
           <FooterColumn

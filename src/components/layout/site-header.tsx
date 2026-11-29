@@ -19,7 +19,6 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const alternates = buildAlternateMap();
 
   const expertises = getCollection('expertises', locale);
-  const secteurs = getCollection('secteurs', locale);
   const solutions = getCollection('solutions', locale);
 
   const items: NavItem[] = [
@@ -43,19 +42,6 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       ],
       allHref: collectionPath(locale, 'expertises'),
       allLabel: t('allExpertises'),
-    },
-    {
-      key: 'secteurs',
-      label: t('secteurs'),
-      href: localizedHref(locale, pagePaths.secteurs),
-      children: secteurs.map((entry) => ({
-        href: entryPath(locale, 'secteurs', entry.data.slug),
-        label: entry.data.title,
-        summary: entry.data.summary,
-        icon: entry.data.icon,
-      })),
-      allHref: collectionPath(locale, 'secteurs'),
-      allLabel: t('allSecteurs'),
     },
     {
       key: 'solutions',

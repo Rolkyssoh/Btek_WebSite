@@ -17,7 +17,6 @@ import {
 } from '@/components/sections/home/cabinet-bands';
 import {
   ExpertisesSection,
-  SecteursSection,
   SolutionsSection,
   CasesSection,
   InsightsSection,
@@ -55,7 +54,6 @@ export default async function HomePage({
       <ValueBand copy={copy} />
       <JourneyBand copy={copy} locale={locale as Locale} />
       <ExpertisesSection locale={locale as Locale} copy={copy} />
-      <SecteursSection locale={locale as Locale} copy={copy} />
       <SolutionsSection locale={locale as Locale} copy={copy} />
       <CasesSection locale={locale as Locale} copy={copy} />
       <EngagementsBand copy={copy} />
