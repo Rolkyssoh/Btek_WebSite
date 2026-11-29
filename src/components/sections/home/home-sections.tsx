@@ -4,7 +4,7 @@ import type { Locale } from '@/content/schema';
 import type { HomeCopy } from '@/content/pages/home';
 import { collectionPath, entryPath } from '@/lib/paths';
 import { Section, Container, SectionHeading } from '@/components/ui/section';
-import { ExpertiseCard, SolutionCard, CaseCard, ArticleCard } from '@/components/sections/cards';
+import { ExpertiseCard, SolutionCard, ArticleCard } from '@/components/sections/cards';
 import { AllLink } from './home-hero';
 
 /** Bloc expertises en bento : une carte sombre + cinq cartes claires. */
@@ -79,33 +79,6 @@ export async function SolutionsSection({ locale, copy }: { locale: Locale; copy:
         </div>
         <div className="mt-8">
           <AllLink href={collectionPath(locale, 'solutions')} label={copy.solutions.all} />
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-/** Bloc réalisations : trois études de cas. */
-export async function CasesSection({ locale, copy }: { locale: Locale; copy: HomeCopy }) {
-  const entries = getCollection('realisations', locale).filter((entry) => entry.data.authorized);
-  if (entries.length === 0) return null;
-
-  return (
-    <Section tone="alt">
-      <Container>
-        <SectionHeading
-          eyebrow={copy.realisations.eyebrow}
-          title={copy.realisations.title}
-          accent={copy.realisations.accent}
-          intro={copy.realisations.intro}
-        />
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {entries.slice(0, 3).map((entry) => (
-            <CaseCard key={entry.data.slug} entry={entry} locale={locale} />
-          ))}
-        </div>
-        <div className="mt-8">
-          <AllLink href={collectionPath(locale, 'realisations')} label={copy.realisations.all} />
         </div>
       </Container>
     </Section>

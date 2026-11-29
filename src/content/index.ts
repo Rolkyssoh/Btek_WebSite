@@ -142,23 +142,11 @@ export function assertContentIntegrity(): string[] {
   for (const locale of LOCALES) {
     const secteurKeys = keys('secteurs', locale);
     const expertiseKeys = keys('expertises', locale);
-    const realisationKeys = new Set(
-      getAllEntries('realisations', locale)
-        .filter((entry) => (entry.data as { authorized?: boolean }).authorized !== false)
-        .map((entry) => entry.data.translationKey),
-    );
 
     for (const entry of getCollection('expertises', locale)) {
       for (const key of entry.data.relatedSecteurs) {
         if (!secteurKeys.has(key)) {
           errors.push(`${entry.source} : relatedSecteurs « ${key} » introuvable en ${locale}.`);
-        }
-      }
-      for (const key of entry.data.relatedRealisations) {
-        if (!realisationKeys.has(key)) {
-          errors.push(
-            `${entry.source} : relatedRealisations « ${key} » introuvable ou non autorisée en ${locale}.`,
-          );
         }
       }
     }
@@ -171,11 +159,6 @@ export function assertContentIntegrity(): string[] {
       }
     }
 
-    for (const entry of getCollection('realisations', locale)) {
-      if (!secteurKeys.has(entry.data.sector)) {
-        errors.push(`${entry.source} : sector « ${entry.data.sector} » introuvable en ${locale}.`);
-      }
-    }
   }
 
   // Parité FR/EN : chaque clé de traduction existe dans les deux langues (CDC §3).

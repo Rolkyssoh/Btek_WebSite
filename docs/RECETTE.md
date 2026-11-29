@@ -30,17 +30,17 @@ de ce poste de travail.
 | Indicateur | Résultat |
 | --- | --- |
 | Build de production | **0 erreur**, 0 avertissement bloquant |
-| Pages HTML prérendues | **56** (28 FR + 28 EN) |
+| Pages HTML prérendues | **46** (23 FR + 23 EN) |
 | Routes rendues à la demande | 1 : Contact (préremplissage `?service=`) — coquille prérendue, contenu adapté à la requête ; API `POST /api/contact` dynamique |
-| URLs canoniques du sitemap | **58**, toutes en **200** |
-| Liens internes vérifiés | **63 URLs** parcourues : **63 × 200**, **0 lien cassé**, **0 redirection** parasite |
+| URLs canoniques du sitemap | **48**, toutes en **200** |
+| Liens internes vérifiés | **53 URLs** parcourues : **53 × 200**, **0 lien cassé**, **0 redirection** parasite |
 | JavaScript | 125 kB (First Load JS page courante), 103 kB partagé, middleware 46,6 kB |
 | Polices | auto-hébergées (Space Grotesk + Inter, sous-ensembles latins) |
-| Contenus validés | **50 entrées** MDX, 0 erreur, 0 avertissement |
+| Contenus validés | **42 entrées** MDX, 0 erreur, 0 avertissement |
 | Tests du formulaire | **17 / 17** |
 | Contrôles clavier/ARIA | **13 / 13** |
-| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **19 pages, 0 violation** (0 critique, 0 sérieuse) |
-| Performance de laboratoire | LCP médian **132 ms** (80–264 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
+| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **17 pages, 0 violation** (0 critique, 0 sérieuse) |
+| Performance de laboratoire | LCP médian **124 ms** (80–228 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
 | Captures | 14 captures de recette, **0 erreur console**, **0 requête en échec** |
 | Responsive | 320 / 390 / 768 / 1440 px : `scrollWidth = viewport`, aucun débordement horizontal |
 | Hiérarchie de titres | **1 seul `<h1>`** par page (vérifié sur chaque capture) |
@@ -63,20 +63,20 @@ de ce poste de travail.
 `powershell -File scripts/audit.ps1` injecte `axe-core` 4.10.3 dans chaque page
 et applique les règles **wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa** :
 
-- **19 pages auditées** (accueil FR/EN et mobile, pages de contenu dont
+- **17 pages auditées** (accueil FR/EN et mobile, pages de contenu dont
   Cybersécurité, pages Approche et Renfort d'ingénierie, 404 localisée) ;
 - **0 violation** après correction (contrastes des tokens, listes de définitions) ;
 - mesures de performance relevées dans le même passage.
 
 | Page | LCP (ms) | CLS | TBT (ms) |
 | --- | --- | --- | --- |
-| `/fr` (1440) | 196 | 0 | 0 |
-| `/fr` (390) | 172 | 0 | 0 |
-| `/en` | 180 | 0 | 0 |
-| `/fr/approche` | 172 | 0 | 0 |
-| `/fr/renfort-ingenierie` | 136 | 0 | 0 |
-| `/fr/contact` | 208 | 0 | 0 |
-| médiane des 19 pages | **132** | **0** | **0** |
+| `/fr` (1440) | 140 | 0 | 0 |
+| `/fr` (390) | 128 | 0 | 0 |
+| `/en` | 148 | 0 | 0 |
+| `/fr/approche` | 132 | 0 | 0 |
+| `/fr/renfort-ingenierie` | 120 | 0 | 0 |
+| `/fr/contact` | 164 | 0 | 0 |
+| médiane des 17 pages | **124** | **0** | **0** |
 
 Objectifs du CDC (§14) : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 — les mesures de
 laboratoire sont très en dessous ; l'INP n'est pas mesurable sans interactions
@@ -93,6 +93,7 @@ build de production, écran par écran :
 | Offre complémentaire de renfort identifiable sans être centrale | Bandeau compact sur l'accueil, page `/renfort-ingenierie`, entrée méga-menu et menu mobile, footer, type de besoin dans le formulaire | Page en 200 FR/EN, préremplissage `?service=renfort` testé, crawl sans lien mort |
 | Confiance | 5 engagements vérifiables (accueil + page Approche), gouvernance et rituels | Section « engagements » présente sur `/fr` et `/fr/approche` ; mentions contractuelles |
 | Secteurs retirés, non indexés | Aucune page ni lien secteur : navigation, pied de page, accueil et sitemap nettoyés ; les anciennes URL répondent 404 | `sitemap.xml` sans occurrence « secteur » ; crawl sans lien mort ; contenu conservé dans `content/secteurs/` pour les libellés internes et une réactivation éventuelle |
+| Réalisations retirées | Page, études de cas et contenu supprimés ; navigation, accueil, CTA et sitemap nettoyés | Anciennes URL `/fr/realisations*` et `/en/case-studies*` en 404 ; sitemap sans occurrence ; crawl sans lien mort |
 | Innovation | Rubrique « point de vue et innovation » (IA responsable, ingénierie frugale, produits), points de vue éditoriaux | Bloc `POV` sur l'accueil, 3 articles publiés |
 | De bout en bout | Parcours en 4 phases avec livrables explicites ; CTA « Demander un cadrage » | `/fr/approche` et bloc « parcours » de l'accueil |
 | Afrique et international | Hero (mention explicite), bandeau « Ancrés en Afrique, tournés vers le monde », page À propos | Texte présent dès le premier écran (plus seulement visuel) |
@@ -100,12 +101,10 @@ build de production, écran par écran :
 
 ### SEO vérifié sur les fiches
 
-- `canonical` absolu correct sur les 60 pages, y compris les fiches.
+- `canonical` absolu correct sur les 46 pages, y compris les fiches.
 - `hreflang` réciproque fr / en + `x-default` avec **slugs traduits** :
   `/fr/expertises/conseil-strategie-digitale` ⇄
-  `/en/expertises/digital-consulting`,
-  `/fr/realisations/digitalisation-etablissement-sante` ⇄
-  `/en/case-studies/healthcare-digitalisation`.
+  `/en/expertises/digital-consulting`.
 - `sitemap.xml` bilingue (25,9 Ko) avec `<xhtml:link rel="alternate">` par URL.
 - `robots.txt` avec référence au sitemap.
 - JSON-LD : `Organization`, `WebSite`, `BreadcrumbList` (listes et fiches),
@@ -115,9 +114,9 @@ build de production, écran par écran :
 
 | ID | Critère (CDC §15) | Statut | Preuve / limite |
 | --- | --- | --- | --- |
-| AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 58 URLs canoniques en 200, 63 liens vérifiés, 0 cassé (crawl) |
+| AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 48 URLs canoniques en 200, 53 liens vérifiés, 0 cassé (crawl) |
 | AC-02 | Changement de langue conserve la page équivalente | ✅ | Sélecteur vérifié FR→EN et EN→FR sur fiches (slugs traduits) ; 12/12 contrôles ARIA |
-| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 19 pages |
+| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 17 pages |
 | AC-04 | À 320, 768 et 1440 px, aucun chevauchement ni débordement | ✅ | Mesures `scrollWidth = clientWidth` à 320, 390, 768 et 1440 ; captures des 9 pages |
 | AC-05 | Menu utilisable au clavier, fermeture et restitution du focus | ✅ | Menu desktop (ouverture Entrée, fermeture Échap, focus conservé), menu mobile (ouverture/fermeture, focus, corps verrouillé, animation Motion désactivée si `prefers-reduced-motion`), lien d'évitement |
 | AC-06 | Formulaire invalide : erreurs explicites, aucun envoi | ✅ | 422 serveur, 6 champs `aria-invalid` + `aria-describedby` côté client, aucun envoi |
@@ -137,14 +136,12 @@ Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un 
 | Champs facultatifs du formulaire refusés lorsqu'ils étaient **omis** (400/422) | Toute demande sans budget/échéance échouait | Schéma Zod : `phone`, `sector`, `budget`, `timeline` réellement facultatifs + test de non-régression |
 | Sélecteur de langue depuis une page anglaise pointait vers un chemin interne (`/fr/secteurs/healthcare`) | Lien mort sur les fiches EN | Carte FR ⇄ EN complétée avec les chemins internes réécrits ; 12/12 contrôles passent |
 | Liens de l'en-tête et du pied de page construits sur les segments français | 10 redirections 307 par parcours sur le site EN | Liens basés sur les chemins localisés (`pagePaths`, `entryPath`) |
-| Liens de contenu EN vers `/en/realisations` et `/en/a-propos` | Redirections et incohérence canonique | Textes de page EN alignés sur `/case-studies` et `/about` |
+| Liens de contenu EN vers des chemins internes | Redirections et incohérence canonique | Textes de page EN alignés sur les segments localisés (`/about`, `/approach`) |
 | Tiroir de menu mobile invisible (hauteur 0) | Menu mobile inutilisable | Tiroir déplacé hors de l'en-tête (`backdrop-filter` créait un bloc conteneur pour `position: fixed`) |
 | « À propos » passait à la ligne dans l'en-tête | Navigation dégradée à 1440 px | `whitespace-nowrap` + resserrement ; « Insights » réservé aux écrans ≥ 1536 px |
-| Étude de cas à la une tronquée par `line-clamp` | Contenu illisible avec « … » | Clamp retiré sur le récit de l'étude à la une |
-| 404 par défaut de Next (sans en-tête ni pied de page) | AC-12/§14 : 404 non localisée | Route attrape-tout + `not-found.tsx` localisé (FR/EN), statut 404 conservé |
 | Fichier `.next` incomplet après interruption de build | Serveur de recette servant des pages sans CSS | Reconstruction propre + vérification `BUILD_ID` et des assets avant recette |
 | Tokens de texte trop clairs (`muted-2` 3,27:1, or en texte 2,7:1, blanc 35–50 % sur fond sombre 3,2–4,4:1) | 16 violations de contraste sérieuses (axe-core) | `muted-2` assombri, token `gold-ink` pour l'or en texte, `success` assombri, opacités de texte du pied de page remontées — **0 violation** |
-| Liste de définitions mal structurée (dt/dd imbriqués) et `<dl>` avec `<li>` | 2 violations sérieuses sur `/fr/realisations` | Métadonnées de l'étude à la une converties en liste (`ul`/`li`), icônes décoratives |
+| Liste de définitions mal structurée (dt/dd imbriqués) | 2 violations sérieuses (page depuis retirée) | Métadonnées converties en liste (`ul`/`li`), icônes décoratives |
 
 ## 5. Points à valider hors de ce poste
 

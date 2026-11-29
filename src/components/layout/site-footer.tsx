@@ -67,8 +67,6 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               })),
               { label: tNav('renfort'), href: localizedHref(locale, pagePaths.renfort) },
             ]}
-            allLabel={t('links.realisations')}
-            allHref={collectionPath(locale, 'expertises')}
           />
 
           <FooterColumn

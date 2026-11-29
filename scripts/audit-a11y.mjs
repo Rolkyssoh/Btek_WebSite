@@ -22,8 +22,6 @@ const pages = [
   { url: '/fr/expertises/cybersecurite', width: 1440 },
   { url: '/fr/solutions', width: 1440 },
   { url: '/fr/solutions/smart-queue', width: 1440 },
-  { url: '/fr/realisations', width: 1440 },
-  { url: '/fr/realisations/digitalisation-etablissement-sante', width: 1440 },
   { url: '/fr/a-propos', width: 1440 },
   { url: '/fr/renfort-ingenierie', width: 1440 },
   { url: '/en/engineering-staffing', width: 1440 },

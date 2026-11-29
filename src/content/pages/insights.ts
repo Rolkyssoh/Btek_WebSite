@@ -85,7 +85,7 @@ export const insightsCopy: Record<Locale, InsightsCopy> = {
       accent: 'ces sujets ?',
       body: "Nos experts peuvent vous aider à traduire ces analyses en décisions concrètes pour votre organisation.",
       label: 'Parlons de votre enjeu',
-      secondary: { label: 'Voir nos réalisations', href: '/realisations' },
+      secondary: { label: 'Voir nos expertises', href: '/expertises' },
     },
   },
   en: {
@@ -127,7 +127,7 @@ export const insightsCopy: Record<Locale, InsightsCopy> = {
       accent: 'these topics?',
       body: 'Our experts can help you turn this analysis into concrete decisions for your organisation.',
       label: "Request a scoping",
-      secondary: { label: 'View our case studies', href: '/case-studies' },
+      secondary: { label: 'See our expertise', href: '/expertises' },
     },
   },
 };

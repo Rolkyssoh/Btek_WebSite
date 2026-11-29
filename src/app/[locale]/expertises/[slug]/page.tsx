@@ -13,7 +13,6 @@ import { href, pagePaths } from '@/lib/page-paths';
 import { breadcrumbJsonLd, buildMetadata, JsonLdScript } from '@/lib/seo';
 import { EntryHero } from '@/components/content/entry-hero';
 import { MdxContent } from '@/components/content/mdx-content';
-import { CaseCard } from '@/components/sections/cards';
 import { CheckList, CtaBand } from '@/components/sections/cta-band';
 import { Button } from '@/components/ui/button';
 import { Icon, hasIcon } from '@/components/ui/icon';
@@ -80,10 +79,6 @@ export default async function ExpertiseDetailPage({
     getTranslations({ locale, namespace: 'a11y' }),
     getTranslations({ locale, namespace: 'nav' }),
   ]);
-
-  const relatedRealisations = entry.data.relatedRealisations
-    .map((key) => getByTranslationKey('realisations', locale, key))
-    .filter((item): item is ContentEntry<'realisations'> => item !== undefined);
 
   const updated = entry.data.updatedAt ? formatDate(locale, entry.data.updatedAt) : undefined;
 
@@ -214,29 +209,7 @@ export default async function ExpertiseDetailPage({
         </Container>
       </Section>
 
-      {relatedRealisations.length > 0 ? (
-        <Section tone="alt">
-          <Container>
-            <SectionHeading
-              eyebrow={copy.relatedRealisations.eyebrow}
-              title={copy.relatedRealisations.title}
-              accent={copy.relatedRealisations.accent}
-              intro={copy.relatedRealisations.intro}
-            />
-            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {relatedRealisations.map((realisation) => (
-                <CaseCard
-                  key={realisation.data.slug}
-                  entry={realisation}
-                  locale={locale}
-                />
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      <CtaBand
+            <CtaBand
         title={copy.cta.title}
         accent={copy.cta.accent}
         body={copy.cta.body}

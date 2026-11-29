@@ -213,7 +213,7 @@ export default async function AproposPage({
         ctaHref={href(locale as Locale, pagePaths.contact)}
         secondary={{
           label: copy.cta.secondary.label,
-          href: href(locale as Locale, pagePaths.realisations),
+          href: href(locale as Locale, pagePaths.expertises),
         }}
       />
     </>

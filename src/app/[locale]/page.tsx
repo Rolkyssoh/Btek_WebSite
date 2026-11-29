@@ -18,7 +18,6 @@ import {
 import {
   ExpertisesSection,
   SolutionsSection,
-  CasesSection,
   InsightsSection,
 } from '@/components/sections/home/home-sections';
 import { CtaBand } from '@/components/sections/cta-band';
@@ -55,7 +54,6 @@ export default async function HomePage({
       <JourneyBand copy={copy} locale={locale as Locale} />
       <ExpertisesSection locale={locale as Locale} copy={copy} />
       <SolutionsSection locale={locale as Locale} copy={copy} />
-      <CasesSection locale={locale as Locale} copy={copy} />
       <EngagementsBand copy={copy} />
       <StaffingTeaser locale={locale as Locale} copy={copy} />
       <AfricaBand copy={copy} locale={locale as Locale} />

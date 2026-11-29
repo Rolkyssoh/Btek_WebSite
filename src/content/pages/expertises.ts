@@ -68,7 +68,6 @@ export type ExpertisesCopy = {
     deliverables: SectionIntro;
     body: SectionIntro;
     relatedSecteurs: SectionIntro;
-    relatedRealisations: SectionIntro;
     cta: CtaCopy;
   };
 };
@@ -162,7 +161,7 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
       accent: 'vos ambitions digitales ?',
       body: 'Échangeons sur vos enjeux et construisons ensemble une solution sur mesure, performante et à fort impact.',
       label: 'Demander un cadrage',
-      secondary: { label: 'Voir toutes nos réalisations', href: '/realisations' },
+      secondary: { label: 'Voir notre approche', href: '/approche' },
     },
     detail: {
       eyebrow: 'Nos expertises',
@@ -210,12 +209,6 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
         accent: 'votre secteur',
         intro:
           'Les contextes sectoriels dans lesquels cette expertise est le plus souvent mobilisée.',
-      },
-      relatedRealisations: {
-        eyebrow: 'Réalisations liées',
-        title: 'Des projets',
-        accent: 'concrets',
-        intro: 'Des missions comparables, avec le contexte, la démarche et les résultats.',
       },
       cta: {
         title: 'Un enjeu qui ressemble',
@@ -314,7 +307,7 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
       accent: 'digital ambitions real?',
       body: "Let's discuss your challenges and build a tailored, high-performing solution with real impact.",
       label: "Request a scoping",
-      secondary: { label: 'View all case studies', href: '/case-studies' },
+      secondary: { label: 'How we engage', href: '/approach' },
     },
     detail: {
       eyebrow: 'Our expertise',
@@ -361,12 +354,6 @@ export const expertisesCopy: Record<Locale, ExpertisesCopy> = {
         title: 'These challenges in',
         accent: 'your industry',
         intro: 'The sector contexts where this expertise is most often mobilised.',
-      },
-      relatedRealisations: {
-        eyebrow: 'Related work',
-        title: 'Concrete',
-        accent: 'projects',
-        intro: 'Comparable engagements, with context, approach and results.',
       },
       cta: {
         title: 'A challenge that looks',

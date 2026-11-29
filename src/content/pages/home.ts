@@ -62,13 +62,6 @@ export type HomeCopy = {
     intro: string;
     all: string;
   };
-  realisations: {
-    eyebrow: string;
-    title: string;
-    accent: string;
-    intro: string;
-    all: string;
-  };
   engagements: {
     eyebrow: string;
     title: string;
@@ -220,14 +213,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       intro:
         'Des solutions métiers et des accélérateurs issus de nos projets. Ils réduisent les délais et les risques, sans enfermer votre architecture.',
       all: 'Voir toutes les solutions',
-    },
-    realisations: {
-      eyebrow: 'Nos réalisations',
-      title: 'Des projets livrés,',
-      accent: 'des résultats documentés.',
-      intro:
-        'Contexte, rôle exact, décisions et résultats : nos études de cas montrent comment nous travaillons, y compris sur les compromis.',
-      all: 'Voir toutes les études de cas',
     },
     engagements: {
       eyebrow: 'Nos engagements',
@@ -454,14 +439,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       intro:
         'Business solutions and accelerators drawn from our projects. They cut lead time and risk without locking your architecture.',
       all: 'View all solutions',
-    },
-    realisations: {
-      eyebrow: 'Our work',
-      title: 'Delivered projects,',
-      accent: 'documented results.',
-      intro:
-        'Context, exact role, decisions and outcomes: our case studies show how we work, trade-offs included.',
-      all: 'View all case studies',
     },
     engagements: {
       eyebrow: 'Our commitments',

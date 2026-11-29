@@ -194,7 +194,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       accent: 'le futur numérique de l’Afrique.',
       body: 'Vous avez un projet de transformation, une opportunité d’innovation ou un défi technique ? Parlons-en.',
       label: 'Demander un cadrage',
-      secondary: { label: 'Voir nos réalisations' },
+      secondary: { label: 'Voir nos expertises' },
     },
   },
   en: {
@@ -333,7 +333,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       accent: 'Africa’s digital future.',
       body: 'Do you have a transformation project, an innovation opportunity or a technical challenge? Let’s talk.',
       label: 'Request a scoping',
-      secondary: { label: 'View our work' },
+      secondary: { label: 'See our expertise' },
     },
   },
 };

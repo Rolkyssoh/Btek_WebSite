@@ -17,7 +17,6 @@ export const COLLECTIONS = [
   'expertises',
   'secteurs',
   'solutions',
-  'realisations',
   'articles',
   'legal',
 ] as const;
@@ -61,7 +60,6 @@ export const expertiseSchema = base.extend({
   benefits: z.array(z.string().min(3)).min(3),
   deliverables: z.array(z.string().min(3)).min(2),
   relatedSecteurs: z.array(z.string()).default([]),
-  relatedRealisations: z.array(z.string()).default([]),
 });
 
 export const secteurSchema = base.extend({
@@ -88,29 +86,6 @@ export const solutionSchema = base.extend({
   ctaLabel: z.string().min(3).default('Demander une démo'),
 });
 
-export const realisationSchema = base.extend({
-  order: z.number().int().nonnegative(),
-  sector: z.string().min(2),
-  image: z.string().startsWith('/images/'),
-  imageAlt: z.string().min(5),
-  summary: z.string().min(20).max(220),
-  /** Contexte, problématique, rôle et démarche (§5 Réalisations). */
-  context: z.string().min(40),
-  role: z.string().min(20),
-  approach: z.string().min(40),
-  result: z.string().min(20),
-  technologies: z.array(z.string().min(1)).min(2),
-  duration: z.string().min(2),
-  team: z.string().min(2),
-  /** Résultats chiffrés : obligatoirement marqués `demo: true` tant qu'ils ne
-   *  sont pas vérifiés (AC-11). */
-  results: z
-    .array(z.object({ value: z.string().min(1), label: z.string().min(3) }))
-    .default([]),
-  /** Publication soumise à l'autorisation du client (§5, §7.4). */
-  authorized: z.boolean().default(false),
-});
-
 export const articleSchema = base.extend({
   date: isoDate,
   category: z.string().min(2),
@@ -129,7 +104,6 @@ export const schemas = {
   expertises: expertiseSchema,
   secteurs: secteurSchema,
   solutions: solutionSchema,
-  realisations: realisationSchema,
   articles: articleSchema,
   legal: legalSchema,
 } satisfies Record<CollectionName, z.ZodTypeAny>;
@@ -137,7 +111,6 @@ export const schemas = {
 export type Expertise = z.infer<typeof expertiseSchema>;
 export type Secteur = z.infer<typeof secteurSchema>;
 export type Solution = z.infer<typeof solutionSchema>;
-export type Realisation = z.infer<typeof realisationSchema>;
 export type Article = z.infer<typeof articleSchema>;
 export type Legal = z.infer<typeof legalSchema>;
 
@@ -145,7 +118,6 @@ export type EntryOf<C extends CollectionName> = {
   expertises: Expertise;
   secteurs: Secteur;
   solutions: Solution;
-  realisations: Realisation;
   articles: Article;
   legal: Legal;
 }[C];

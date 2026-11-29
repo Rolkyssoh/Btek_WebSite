@@ -17,8 +17,6 @@ export const routing = defineRouting({
     '/expertises/[slug]': { fr: '/expertises/[slug]', en: '/expertises/[slug]' },
     '/solutions': '/solutions',
     '/solutions/[slug]': { fr: '/solutions/[slug]', en: '/solutions/[slug]' },
-    '/realisations': { fr: '/realisations', en: '/case-studies' },
-    '/realisations/[slug]': { fr: '/realisations/[slug]', en: '/case-studies/[slug]' },
     '/renfort-ingenierie': { fr: '/renfort-ingenierie', en: '/engineering-staffing' },
     '/approche': { fr: '/approche', en: '/approach' },
     '/a-propos': { fr: '/a-propos', en: '/about' },

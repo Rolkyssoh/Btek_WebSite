@@ -76,7 +76,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       accent: 'numériques',
       lead: "Af-consulting conçoit et produit également des solutions numériques prêtes à l'emploi, fiables, évolutives et adaptées aux réalités africaines. Des produits concrets qui digitalisent vos opérations, améliorent l'expérience utilisateur et accélèrent la performance de vos organisations.",
       primary: { label: 'Demander un cadrage', href: '/contact' },
-      secondary: { label: 'Voir nos réalisations', href: '/realisations' },
+      secondary: { label: 'Voir nos expertises', href: '/expertises' },
     },
     products: {
       eyebrow: 'Nos produits',
@@ -115,7 +115,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       accent: 'vos opérations ?',
       body: "Découvrez nos solutions, demandez une démo ou échangez avec nos experts pour identifier la meilleure approche pour votre organisation.",
       label: 'Demander une démo',
-      secondary: { label: 'Voir toutes nos réalisations', href: '/realisations' },
+      secondary: { label: 'Voir nos expertises', href: '/expertises' },
     },
     detail: {
       overviewEyebrow: 'Présentation',
@@ -170,7 +170,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       accent: 'solutions',
       lead: 'Af-consulting also designs and builds ready-to-use digital solutions: reliable, scalable and adapted to African realities. Concrete products that digitise your operations, improve the user experience and accelerate the performance of your organisation.',
       primary: { label: "Request a scoping", href: '/contact' },
-      secondary: { label: 'View our case studies', href: '/case-studies' },
+      secondary: { label: 'See our expertise', href: '/expertises' },
     },
     products: {
       eyebrow: 'Our products',
@@ -209,7 +209,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       accent: 'your operations?',
       body: 'Explore our solutions, request a demo or talk to our experts to identify the best approach for your organisation.',
       label: 'Request a demo',
-      secondary: { label: 'View all case studies', href: '/case-studies' },
+      secondary: { label: 'See our expertise', href: '/expertises' },
     },
     detail: {
       overviewEyebrow: 'Overview',

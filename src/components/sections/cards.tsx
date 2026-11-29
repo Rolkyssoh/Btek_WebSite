@@ -29,7 +29,6 @@ const cardCopy = {
 type ExpertiseEntry = ContentEntry<'expertises'>;
 type SecteurEntry = ContentEntry<'secteurs'>;
 type SolutionEntry = ContentEntry<'solutions'>;
-type RealisationEntry = ContentEntry<'realisations'>;
 type ArticleEntry = ContentEntry<'articles'>;
 
 /** Carte expertise — variante sombre « feature » (bento) ou claire. */
@@ -257,61 +256,6 @@ export function SolutionCard({
           </Link>
         </div>
       </div>
-    </article>
-  );
-}
-
-/** Carte étude de cas — résultats chiffrés marqués comme démonstration. */
-export function CaseCard({
-  entry,
-  locale,
-  className,
-}: {
-  entry: RealisationEntry;
-  locale: Locale;
-  className?: string;
-}) {
-  const href = entryPath(locale, 'realisations', entry.data.slug);
-  const labels = cardCopy[locale];
-  const secteur = getByTranslationKey('secteurs', locale, entry.data.sector);
-  const secteurLabel = secteur?.data.title ?? entry.data.sector.replace(/-/g, ' ');
-
-  return (
-    <article className={cn('card-surface card-interactive group flex flex-col overflow-hidden', className)}>
-      <Link href={href} className="flex flex-1 flex-col">
-        <div className="relative aspect-[16/9] overflow-hidden bg-bg-alt">
-          <Image
-            src={entry.data.image}
-            alt={entry.data.imageAlt}
-            fill
-            sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 90vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-white backdrop-blur">
-            {secteurLabel}
-          </span>
-        </div>
-        <div className="flex flex-1 flex-col p-5">
-          <h3 className="font-display text-base font-semibold leading-snug text-ink group-hover:text-brand">
-            {entry.data.title}
-          </h3>
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{entry.data.summary}</p>
-          {entry.data.results.length > 0 ? (
-            <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4">
-              {entry.data.results.slice(0, 2).map((result) => (
-                <div key={result.label}>
-                  <dd className="font-display text-lg font-semibold text-brand">{result.value}</dd>
-                  <dt className="text-[0.6875rem] leading-snug text-muted">{result.label}</dt>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-          <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-brand">
-            {labels.seeCase}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        </div>
-      </Link>
     </article>
   );
 }

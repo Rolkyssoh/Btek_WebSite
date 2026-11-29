@@ -16,7 +16,6 @@ type SectionPrefixes = Record<Exclude<CollectionName, 'legal'>, { fr: string; en
 const staticPairs: [string, string][] = [
   ['/expertises', '/expertises'],
   ['/solutions', '/solutions'],
-  ['/realisations', '/case-studies'],
   ['/renfort-ingenierie', '/engineering-staffing'],
   ['/approche', '/approach'],
   ['/a-propos', '/about'],
@@ -30,7 +29,6 @@ const sectionPrefix: SectionPrefixes = {
   expertises: { fr: 'expertises', en: 'expertises' },
   secteurs: { fr: 'secteurs', en: 'industries' },
   solutions: { fr: 'solutions', en: 'solutions' },
-  realisations: { fr: 'realisations', en: 'case-studies' },
   articles: { fr: 'insights', en: 'insights' },
 };
 

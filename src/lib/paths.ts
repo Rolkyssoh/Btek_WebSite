@@ -8,7 +8,6 @@ export const sectionSegments: Record<
   expertises: { fr: 'expertises', en: 'expertises' },
   secteurs: { fr: 'secteurs', en: 'industries' },
   solutions: { fr: 'solutions', en: 'solutions' },
-  realisations: { fr: 'realisations', en: 'case-studies' },
   articles: { fr: 'insights', en: 'insights' },
 };
 
