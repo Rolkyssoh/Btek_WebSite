@@ -176,6 +176,9 @@ Chaque fiche est un fichier MDX avec frontmatter validé par Zod
   leur contenu ont été supprimés (routes, liens de navigation, bloc d'accueil,
   CTA et sitemap nettoyés). Les appels à l'action renvoient désormais vers les
   expertises ou le modèle d'engagement.
+- **Section « Nos produits » retirée de l'accueil uniquement** : le bloc
+  Solutions n'est plus affiché sur la page d'accueil ; les pages
+  `/fr/solutions`, la navigation et le pied de page sont conservés.
 
 ## Formulaire de contact
 

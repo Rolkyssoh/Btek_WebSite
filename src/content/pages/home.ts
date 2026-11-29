@@ -55,13 +55,6 @@ export type HomeCopy = {
     points: string[];
     cta: { label: string; href: string };
   };
-  solutions: {
-    eyebrow: string;
-    title: string;
-    accent: string;
-    intro: string;
-    all: string;
-  };
   engagements: {
     eyebrow: string;
     title: string;
@@ -205,14 +198,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'Mêmes engagements que sur nos projets',
       ],
       cta: { label: 'Voir l’offre renfort', href: '/renfort-ingenierie' },
-    },
-    solutions: {
-      eyebrow: 'Nos produits',
-      title: 'Des produits éprouvés pour',
-      accent: 'accélérer le passage en production.',
-      intro:
-        'Des solutions métiers et des accélérateurs issus de nos projets. Ils réduisent les délais et les risques, sans enfermer votre architecture.',
-      all: 'Voir toutes les solutions',
     },
     engagements: {
       eyebrow: 'Nos engagements',
@@ -431,14 +416,6 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         'The same commitments as on our projects',
       ],
       cta: { label: 'See the staffing offer', href: '/engineering-staffing' },
-    },
-    solutions: {
-      eyebrow: 'Our products',
-      title: 'Proven products to',
-      accent: 'shorten time to production.',
-      intro:
-        'Business solutions and accelerators drawn from our projects. They cut lead time and risk without locking your architecture.',
-      all: 'View all solutions',
     },
     engagements: {
       eyebrow: 'Our commitments',
