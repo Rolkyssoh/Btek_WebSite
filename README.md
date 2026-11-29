@@ -94,8 +94,9 @@ powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT 
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
-**42 entrées validées**, **0 avertissement**, audit axe-core **0 violation sur
-17 pages**, LCP médian **124 ms**, **CLS 0**.
+**42 entrées validées**, **1 avertissement attendu** (identité légale de
+démonstration), audit axe-core **0 violation sur 17 pages**, LCP médian
+**124 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -111,7 +112,7 @@ content/                     # contenus MDX versionnés (source éditoriale)
   secteurs/{fr,en}/          # référentiel interne (pages retirées du site)
   solutions/{fr,en}/         # 4 produits
   articles/{fr,en}/          # 3 articles (Insights)
-  legal/{fr,en}/             # mentions légales, confidentialité (brouillons)
+  legal/{fr,en}/             # mentions légales, confidentialité (publiées, identité de démonstration)
 src/
   app/[locale]/              # routes localisées (voir tableau ci-dessous)
   app/api/contact/route.ts   # Route Handler du formulaire
@@ -163,8 +164,11 @@ Chaque fiche est un fichier MDX avec frontmatter validé par Zod
   fichier fautif ; `pnpm check:content` vérifie en plus la parité FR/EN, les
   références croisées (`relatedSecteurs`, `relatedExpertises`) et la
   présence des images.
-- **Brouillons** : `draft: true` exclut l'entrée du site (les pages légales sont
-  en brouillon tant que l'identité légale n'est pas fournie).
+- **Brouillons** : `draft: true` exclut l'entrée du site. Les pages légales sont
+  publiées avec l'identité de démonstration fournie (John Doe, Rabat, Vercel) :
+  elles restent marquées `demo: true` et portent une note de version de
+  démonstration jusqu'à la fourniture de l'identité juridique réelle et la
+  validation par un juriste (voir `docs/CONTENUS-A-REMPLACER.md` §3.4 et §7.2).
 - **Démonstration** : `demo: true` affiche le badge « démo » (chiffres, cas,
   coordonnées). Voir la procédure de bascule dans `docs/CONTENUS-A-REMPLACER.md`.
 - **Secteurs retirés du site** : la section Secteurs (pages, navigation, pied de
@@ -261,12 +265,15 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
 ## Limites connues
 
 - **Contenus de démonstration** : chiffres, références, coordonnées, statuts
-  produits et pages légales à remplacer (voir inventaire).
+  produits à remplacer (voir inventaire).
+- **Identité légale de démonstration** : John Doe, Rabat, `john@email.com`,
+  `0000000000`, hébergeur Vercel ; à remplacer par l'identité réelle (forme
+  juridique, RC/ICE/IF, directeur de publication, juridiction) avant publication.
 - **Visuels** : extraits des maquettes de démonstration, non libres de droits ;
   les vignettes Insights sont des agrandissements (source faible résolution).
   Voir `docs/assets.md`.
 - **Core Web Vitals / Lighthouse** : mesures de laboratoire relevées (LCP médian
-  236 ms, CLS 0, TBT 0 ms sur 16 pages) ; Lighthouse n'est pas disponible sur ce
+  124 ms, CLS 0, TBT 0 ms sur 17 pages) ; Lighthouse n'est pas disponible sur ce
   poste et les valeurs terrain (INP, 75ᵉ percentile) restent à mesurer après
   déploiement.
 - **Limitation de débit** en mémoire : suffisante pour V1 mono-instance ; à

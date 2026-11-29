@@ -36,7 +36,7 @@ de ce poste de travail.
 | Liens internes vérifiés | **53 URLs** parcourues : **53 × 200**, **0 lien cassé**, **0 redirection** parasite |
 | JavaScript | 125 kB (First Load JS page courante), 103 kB partagé, middleware 46,6 kB |
 | Polices | auto-hébergées (Space Grotesk + Inter, sous-ensembles latins) |
-| Contenus validés | **42 entrées** MDX, 0 erreur, 0 avertissement |
+| Contenus validés | **42 entrées** MDX, 0 erreur, 1 avertissement attendu (identité légale de démonstration) |
 | Tests du formulaire | **17 / 17** |
 | Contrôles clavier/ARIA | **13 / 13** |
 | Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **17 pages, 0 violation** (0 critique, 0 sérieuse) |
@@ -125,7 +125,7 @@ build de production, écran par écran :
 | AC-09 | Spam simulé : rejet ou limitation sans fuite de secrets | ✅ | Honeypot → 200 factice sans envoi ; limitation 429 + `Retry-After` ; aucune donnée sensible journalisée |
 | AC-10 | Sitemap, metadata, canonical et hreflang vérifiés | ✅ | §2 SEO : canonical, hreflang réciproque, sitemap, robots, JSON-LD |
 | AC-11 | Références et visuels approuvés ; aucun contenu fictif présenté comme réel | ✅ / ⚠️ | Badges « démo » sur chiffres, cas, coordonnées, statuts ; inventaire `CONTENUS-A-REMPLACER.md` ; **publication subordonnée au remplacement** |
-| AC-12 | HTTPS, pages légales, suivi et procédure de retour arrière validés | ⚠️ | Pages légales livrées en `noindex` tant que l'identité légale manque ; HTTPS, domaine et rollback dépendent du déploiement Vercel (procédure documentée) |
+| AC-12 | HTTPS, pages légales, suivi et procédure de retour arrière validés | ✅ / ⚠️ | Pages légales **publiées FR/EN** avec l'identité de démonstration fournie (John Doe, Rabat, Vercel, juridiction Rabat), sans `noindex`, badge « Démo » conservé ; restent à substituer l'identité réelle (RC/ICE/IF, forme juridique), l'adresse d'hébergeur confirmée et à faire valider les durées/transferts. HTTPS, domaine et rollback dépendent du déploiement Vercel (procédure documentée) |
 
 Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un élément hors périmètre (clé email, identité légale, hébergement).
 
@@ -155,8 +155,10 @@ Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un 
    avec un lecteur d'écran (NVDA ou VoiceOver) — les contrôles automatisés ne
    couvrent pas l'expérience réelle de navigation assistée.
 4. **Contenus et identité légale** : remplacer les contenus de démonstration
-   (`docs/CONTENUS-A-REMPLACER.md`), publier les pages légales, fournir les
-   coordonnées réelles et faire valider les formulations juridiques.
+   (`docs/CONTENUS-A-REMPLACER.md`) et l'identité légale de démonstration
+   (John Doe, `john@email.com`, `0000000000`, Rabat) par l'identité réelle ;
+   faire valider les formulations juridiques, les durées de conservation et les
+   transferts hors du Maroc.
 5. **Promesses de l'offre renfort** : valider avant publication le délai
    annoncé (« premiers profils sous 5 jours ouvrés, selon disponibilité »),
    la liste de profils réellement disponibles et les clauses de mise à

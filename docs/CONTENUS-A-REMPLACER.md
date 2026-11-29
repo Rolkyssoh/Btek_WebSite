@@ -5,7 +5,9 @@
 >
 > Dernière revue : **24 novembre 2026** · Périmètre : `af-consulting-next/` · Chemins relatifs à la racine du projet.
 >
-> État du contrôle de contenu : `pnpm run check:content` → **48 entrées validées, 0 erreur, 22 entrées de démonstration en FR, 4 pages légales en brouillon.**
+> État au **29 novembre 2026** : `pnpm run check:content` → **42 entrées validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée).
+>
+> Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, et les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
 
 ---
 
@@ -78,31 +80,36 @@ Action attendue, pour chaque étude : soit obtenir les autorisations et les chif
 
 Les textes ne citent **aucune statistique attribuée à une source réelle** : cette règle doit être conservée lors des modifications. Auteur et temps de lecture sont des valeurs de démonstration ; les dates et catégories reprennent les maquettes.
 
-### 3.4 Pages légales — brouillons (`content/legal/{fr,en}/`)
+### 3.4 Pages légales — publiées avec une identité de démonstration
 
-Les deux pages sont en `draft: true` : elles n'existent pas en production tant que la bascule n'est pas faite (§7). Tous les champs entre crochets doivent être fournis par le maître d'ouvrage et validés juridiquement.
+Les deux pages sont désormais **publiées** (`draft: false`) avec l'identité de
+démonstration fournie : **John Doe**, siège à **Rabat**, e-mail
+**john@email.com**, téléphone **0000000000**, directeur de la publication
+**John Doe**, hébergeur **Vercel**, juridiction **Rabat**. Elles restent marquées
+`demo: true` (badge « Démo ») et contiennent une note de version de
+démonstration.
+
+À remplacer avant mise en ligne :
 
 **Mentions légales** — `content/legal/fr/mentions-legales.mdx`, `content/legal/en/legal-notice.mdx` :
 
-- raison sociale, forme juridique, capital, adresse du siège ;
-- numéro RC, numéro ICE, numéro IF ;
-- adresse e-mail et téléphone de contact ;
-- nom et qualité du directeur de la publication ;
-- nom, adresse et téléphone de l'hébergeur ;
-- formalités CNDP applicables et mécanisme de consentement des outils non essentiels ;
-- juridiction compétente en cas de litige.
+- forme juridique définitive et références d'immatriculation (registre de commerce, ICE, identifiant fiscal) ;
+- identité réelle de l'éditeur et du directeur de la publication ;
+- adresse e-mail et téléphone définitifs (aujourd'hui `john@email.com` / `0000000000`) ;
+- adresse d'enregistrement exacte de l'hébergeur à confirmer ;
+- juridiction à confirmer avec le conseil juridique.
 
 **Politique de confidentialité** — `content/legal/fr/confidentialite.mdx`, `content/legal/en/privacy.mdx` :
 
-- identité et coordonnées du responsable du traitement ; délégué à la protection des données s'il est désigné ;
-- base légale retenue (consentement, intérêt légitime ou mesure précontractuelle) et sort des communications marketing ;
-- durées de conservation (à définir) et durée de conservation des preuves de consentement ;
-- liste nominative des sous-traitants et garanties contractuelles ;
-- transferts de données hors du Maroc et garanties associées ;
-- inventaire des cookies non essentiels, finalités, durées et retrait du consentement ;
-- analyse des formalités et obligations après validation juridique.
+- identité et coordonnées réelles du responsable du traitement ; délégué à la protection des données s'il est désigné ;
+- confirmation des bases légales retenues et du sort des communications marketing ;
+- validation des durées de conservation proposées (12 mois, 3 ans, 90 jours, 10 ans) ;
+- documentation des garanties de transfert hors du Maroc (clauses contractuelles types) ;
+- confirmation des sous-traitants réellement activés (Vercel, Resend, base PostgreSQL éventuelle) ;
+- si une mesure d'audience est ajoutée : consentement préalable et mise à jour de la page.
 
-Les pages mentionnent prudemment la loi marocaine n° 09-08 et le RGPD « le cas échéant » : ces formulations et la base légale doivent être confirmées par un juriste. Aucune durée de conservation n'est fixée à ce stade.
+Les pages mentionnent la loi marocaine n° 09-08 et le RGPD « le cas échéant » :
+ces formulations et les durées proposées doivent être confirmées par un juriste.
 
 ### 3.5 Expertises et secteurs (`content/expertises/{fr,en}/`, `content/secteurs/{fr,en}/`)
 
@@ -203,11 +210,12 @@ Le logo (`src/components/brand/logo.tsx`, monogramme « AF » exploratoire) et l
 3. Mettre à jour `updatedAt` (format AAAA-MM-JJ) à chaque modification.
 4. Remplacer les visuels aux mêmes chemins, ou modifier `image` / `imageAlt` dans le frontmatter si les fichiers changent.
 
-### 7.2 Publier les pages légales
+### 7.2 Remplacer l'identité légale de démonstration
 
-1. Compléter tous les champs entre crochets (§3.4) et faire valider les textes par un juriste.
-2. Passer `draft: false` dans les 4 fichiers de `content/legal/`.
-3. Vérifier les liens du pied de page vers `/mentions-legales` et `/confidentialite` (FR) et `/legal-notice` et `/privacy` (EN).
+1. Fournir l'identité réelle (forme juridique, RC/ICE/IF, siège, e-mail, téléphone, directeur de publication, juridiction) et remplacer les valeurs de démonstration dans les 4 fichiers de `content/legal/`.
+2. Faire valider les textes (mentions légales et confidentialité) par un juriste, y compris les durées de conservation et les transferts hors du Maroc.
+3. Passer `demo: false` sur les 4 entrées légales une fois l'identité réelle en place.
+4. Vérifier les liens du pied de page vers `/mentions-legales` et `/confidentialite` (FR) et `/legal-notice` et `/privacy` (EN).
 
 ### 7.3 Remplacer les coordonnées et l'identité
 
@@ -237,16 +245,14 @@ Le logo (`src/components/brand/logo.tsx`, monogramme « AF » exploratoire) et l
 
 ## 8. Points bloquants avant mise en ligne
 
-- [ ] Identité légale, coordonnées et hébergeur fournis ; pages légales validées et passées en `draft: false`.
-- [ ] Autorisations clients obtenues, ou études de cas fictives retirées.
-- [ ] Chiffres des études remplacés par des mesures vérifiées (ou étudiés retirés).
+- [ ] Identité légale réelle fournie (forme juridique, RC/ICE/IF, siège, contacts, directeur de publication, juridiction) et substituée à l'identité de démonstration John Doe ; textes validés par un juriste.
+- [ ] Visuels : remplacer les découpes des maquettes par des images sous licence (`docs/assets.md`) ; produit `og-default.png` déjà généré en démonstration.
 - [ ] Statuts des produits (disponible / bêta / en développement) confirmés.
 - [ ] Coordonnées de démonstration remplacées (e-mail, téléphone, adresse, réseaux) et devise des budgets harmonisée.
-- [ ] Visuels maquettes remplacés par des images sous licence ; `og-default.png` produit.
 - [ ] Nom définitif, domaine, logo et signature validés.
 - [ ] `NEXT_PUBLIC_DEMO_CONTENT=0` en production et `pnpm run check:content` sans erreur.
 
-Tant que ces points ne sont pas levés, le site doit rester en mode démonstration (`NEXT_PUBLIC_DEMO_CONTENT=1`) et les pages légales en brouillon.
+Tant que ces points ne sont pas levés, le site doit rester en mode démonstration (`NEXT_PUBLIC_DEMO_CONTENT=1`) et les pages légales conserver leur identité de démonstration et leur badge.
 
 ## 9. Promesses de l'offre « Renfort d'ingénierie » à valider
 
