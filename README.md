@@ -107,10 +107,9 @@ Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenu
 
 ```
 content/                     # contenus MDX versionnés (source éditoriale)
-  expertises/{fr,en}/        # 6 expertises
+  expertises/{fr,en}/        # 7 expertises (dont cybersécurité)
   secteurs/{fr,en}/          # référentiel interne (pages retirées du site)
   solutions/{fr,en}/         # 4 produits
-  realisations/{fr,en}/      # retiré : page et contenu supprimés
   articles/{fr,en}/          # 3 articles (Insights)
   legal/{fr,en}/             # mentions légales, confidentialité (brouillons)
 src/
