@@ -57,6 +57,11 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       allLabel: t('allSolutions'),
     },
     {
+      key: 'blog',
+      label: t('blog'),
+      href: localizedHref(locale, pagePaths.blog),
+    },
+    {
       key: 'approche',
       label: t('approche'),
       href: localizedHref(locale, pagePaths.approche),

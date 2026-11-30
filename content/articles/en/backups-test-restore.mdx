@@ -1,0 +1,44 @@
+---
+title: "Backups: the restore test that matters more than the policy"
+slug: "backups-test-restore"
+translationKey: "sauvegardes-test"
+locale: "en"
+date: "2026-04-09"
+category: "Cybersecurity"
+categoryKey: "cybersecurite"
+author: "Équipe Af-consulting"
+readingTime: 6
+image: "/images/blog/sauvegardes-test.jpg"
+imageAlt: "Server room with backup media and a restore console"
+summary: "A backup that has never been restored is not a backup: what to test, how often, and who decides."
+seo:
+  title: "Backups: the restore test that matters | Af-consulting"
+  description: "A backup that was never restored is not a backup. Frequency, isolation, retention and a realistic test scenario: what to check before the incident."
+demo: true
+draft: false
+updatedAt: "2026-11-30"
+---
+
+A backup policy proves an intention, not a capability. Until a restore has been run under realistic conditions, the backup remains an assumption written on a document. Yet the question on the day of an incident is simple: how long does it take to get a usable service back? Only a test answers it, and it is better run on a quiet day than in the middle of a crisis. Everything else, procedures and tools, exists only to make that test possible.
+
+## Three settings to fix
+
+Frequency, isolation and retention are decided together. A backup rhythm follows from how much work you accept losing, not from a technical habit. Isolation matters just as much: a copy reachable from the compromised system protects nothing. Retention, finally, must cover the time it takes to detect an incident, which is usually longer than people imagine. All three choices are written down, otherwise they drift with storage constraints.
+
+## A realistic scenario
+
+Restoring a single file proves almost nothing. A useful test simulates the loss of a server, a database or an access route, with the people actually available that day and the equipment named in the recovery plan. It runs outside peak hours, but without staging: same delays, same blockers, same interruptions. A test that succeeds under ideal conditions mainly documents the ideal conditions.
+
+## Who decides, and how fast
+
+A restore is a decision, not just a technical operation. You need to know who triggers the procedure, who accepts data loss and who informs the business teams. The acceptable recovery time is set before the test; otherwise it quietly adjusts to whatever result comes out. Without that frame, the team works fast while nobody knows whether the outcome is good enough.
+
+## Recording the result
+
+The report fits on one page: date, scope tested, actual duration, gaps found and actions agreed. Three items deserve to appear explicitly:
+
+- the measured duration, compared with the stated target;
+- the data actually recovered, and what is missing;
+- the date of the next test, entered in the calendar.
+
+A test without a report repeats itself without improving. The value of the document comes from comparison with the previous one. It is the gap between two tests that shows whether recovery capability is really improving.

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { COLLECTIONS, LOCALES, type Locale } from '@/content/schema';
 import { getCollection, getTranslation } from '@/content';
+import { BLOG_CATEGORIES } from '@/content/categories';
 import { pagePaths } from '@/lib/page-paths';
 import { sectionSegments } from '@/lib/paths';
 import { SITE_URL } from '@/lib/seo';
@@ -28,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagePaths.approche,
     pagePaths.apropos,
     pagePaths.insights,
+    pagePaths.blog,
     pagePaths.contact,
     pagePaths.mentionsLegales,
     pagePaths.confidentialite,
@@ -68,6 +70,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
           alternates: languages(paths),
         });
       }
+    }
+  }
+
+  for (const category of BLOG_CATEGORIES) {
+    const paths = {
+      fr: `/blog/categorie/${category.key}`,
+      en: `/blog/categorie/${category.key}`,
+    };
+    const latest = getCollection('articles', 'fr')
+      .filter((entry) => entry.data.categoryKey === category.key)
+      .map((entry) => entry.data.date)
+      .sort()
+      .at(-1);
+    const lastModified = latest ? new Date(latest) : new Date();
+    for (const locale of LOCALES) {
+      items.push({
+        url: absolute(locale, paths[locale]),
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: 0.6,
+        alternates: languages(paths),
+      });
     }
   }
 

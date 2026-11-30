@@ -44,6 +44,12 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm">
               <Link
+                href={localizedHref(locale, pagePaths.blog)}
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                {tNav('blog')}
+              </Link>
+              <Link
                 href={localizedHref(locale, pagePaths.approche)}
                 className="text-white/70 transition-colors hover:text-white"
               >

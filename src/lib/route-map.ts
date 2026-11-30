@@ -20,6 +20,7 @@ const staticPairs: [string, string][] = [
   ['/approche', '/approach'],
   ['/a-propos', '/about'],
   ['/insights', '/insights'],
+  ['/blog', '/blog'],
   ['/contact', '/contact'],
   ['/mentions-legales', '/legal-notice'],
   ['/confidentialite', '/privacy'],

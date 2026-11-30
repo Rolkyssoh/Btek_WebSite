@@ -5,7 +5,7 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
 
-- **46 pages prérendues** (23 FR + 23 EN), 0 erreur de build.
+- **66 pages prérendues** (33 FR + 33 EN), 0 erreur de build.
 - **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
 - **next-intl** FR/EN avec segments d'URL traduits et slugs de fiches traduits
   (`/fr/expertises/conseil-strategie-digitale` ↔ `/en/expertises/digital-consulting`).
@@ -62,6 +62,16 @@ principal :
 > L'inventaire complet de ce qui doit être remplacé avant publication est dans
 > [`docs/CONTENUS-A-REMPLACER.md`](docs/CONTENUS-A-REMPLACER.md).
 
+### Blog éditorial
+
+Le blog [`/fr/blog`](src/app/[locale]/blog/page.tsx) ↔ `/en/blog` reprend la
+structure d'un blog de contenu : article à la une, sections par thématique
+(Transformation digitale, Cybersécurité, IA & Data) avec grille de cartes,
+liens vers les pages de thématique, et colonne latérale (thématiques, encart
+« recevoir nos analyses », réseaux, articles « gros plan »). Les pages de
+thématique sont prérendues (`/fr/blog/categorie/{key}`) et les articles restent
+des contenus de démonstration (`demo: true`).
+
 ## Démarrage
 
 ```bash
@@ -89,14 +99,14 @@ Prérequis : Node ≥ 20.9, pnpm 11.
 pnpm check:all      # TypeScript strict + validation des contenus (Zod, parité FR/EN, références)
 pnpm test:contact   # 17 tests node:test : validation, honeypot, téléphone, rate-limit, statuts HTTP
 pnpm check:content  # validation des seuls contenus
-powershell -File scripts/a11y.ps1    # 12 contrôles clavier / ARIA (nécessite Edge)
+powershell -File scripts/a11y.ps1    # 13 contrôles clavier / ARIA (nécessite Edge)
 powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT (nécessite Edge)
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
-**42 entrées validées**, **1 avertissement attendu** (identité légale de
-démonstration), audit axe-core **0 violation sur 17 pages**, LCP médian
-**124 ms**, **CLS 0**.
+**54 entrées validées**, **1 avertissement attendu** (identité légale de
+démonstration), audit axe-core **0 violation sur 19 pages**, LCP médian
+**144 ms**, **CLS 0**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -111,7 +121,7 @@ content/                     # contenus MDX versionnés (source éditoriale)
   expertises/{fr,en}/        # 7 expertises (dont cybersécurité)
   secteurs/{fr,en}/          # référentiel interne (pages retirées du site)
   solutions/{fr,en}/         # 4 produits
-  articles/{fr,en}/          # 3 articles (Insights)
+  articles/{fr,en}/          # 9 articles (Insights + Blog, 3 thématiques)
   legal/{fr,en}/             # mentions légales, confidentialité (publiées, identité de démonstration)
 src/
   app/[locale]/              # routes localisées (voir tableau ci-dessous)
@@ -139,6 +149,8 @@ scripts/                     # validation de contenu, tests, captures d'écran
 | Fiche expertise | `/fr/expertises/{slug}` | `/en/expertises/{slug}` |
 | Solutions | `/fr/solutions` | `/en/solutions` |
 | Insights | `/fr/insights` | `/en/insights` |
+| Blog | `/fr/blog` | `/en/blog` |
+| Blog — thématique | `/fr/blog/categorie/{key}` | `/en/blog/categorie/{key}` |
 | Renfort d'ingénierie | `/fr/renfort-ingenierie` | `/en/engineering-staffing` |
 | Approche | `/fr/approche` | `/en/approach` |
 | À propos | `/fr/a-propos` | `/en/about` |
@@ -240,6 +252,8 @@ Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
 | Accueil EN | ![Accueil EN](docs/captures/accueil-en.jpg) |
 | Expertises | ![Expertises](docs/captures/expertises-fr.jpg) |
 | Cybersécurité | ![Cybersécurité](docs/captures/cybersecurite-fr.jpg) |
+| Blog | ![Blog](docs/captures/blog-fr.jpg) |
+| Blog — thématique | ![Blog thématique](docs/captures/blog-categorie-fr.jpg) |
 | Réalisations | retiré : page et contenu supprimés |
 | Approche | ![Approche](docs/captures/approche-fr.jpg) |
 | Renfort d'ingénierie | ![Renfort d'ingénierie](docs/captures/renfort-ingenierie-fr.jpg) |
@@ -273,7 +287,7 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
   les vignettes Insights sont des agrandissements (source faible résolution).
   Voir `docs/assets.md`.
 - **Core Web Vitals / Lighthouse** : mesures de laboratoire relevées (LCP médian
-  124 ms, CLS 0, TBT 0 ms sur 17 pages) ; Lighthouse n'est pas disponible sur ce
+  124 ms, CLS 0, TBT 0 ms sur 19 pages) ; Lighthouse n'est pas disponible sur ce
   poste et les valeurs terrain (INP, 75ᵉ percentile) restent à mesurer après
   déploiement.
 - **Limitation de débit** en mémoire : suffisante pour V1 mono-instance ; à

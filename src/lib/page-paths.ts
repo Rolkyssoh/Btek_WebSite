@@ -13,6 +13,7 @@ export const pagePaths = {
   approche: { fr: '/approche', en: '/approach' },
   apropos: { fr: '/a-propos', en: '/about' },
   insights: { fr: '/insights', en: '/insights' },
+  blog: { fr: '/blog', en: '/blog' },
   contact: { fr: '/contact', en: '/contact' },
   mentionsLegales: { fr: '/mentions-legales', en: '/legal-notice' },
   confidentialite: { fr: '/confidentialite', en: '/privacy' },

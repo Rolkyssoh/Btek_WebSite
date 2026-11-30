@@ -5,9 +5,9 @@
 >
 > Dernière revue : **24 novembre 2026** · Périmètre : `af-consulting-next/` · Chemins relatifs à la racine du projet.
 >
-> État au **29 novembre 2026** : `pnpm run check:content` → **42 entrées validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée).
+> État au **30 novembre 2026** : `pnpm run check:content` → **54 entrées validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée).
 >
-> Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, et les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
+> Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat), et une **page blog** groupée par thématique a été ajoutée avec 6 nouveaux articles de démonstration (9 articles au total). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
 
 ---
 
@@ -33,7 +33,7 @@ Le marquage par fiche (`demo: true`) reste la source de vérité : couper l'inte
 | `secteurs` | 10 (5 × 2 langues) | 10 | Publiées, marquées démo | Confirmer les secteurs cibles et l'ordre d'affichage |
 | `solutions` | 8 (4 × 2 langues) | 8 | Publiées, marquées démo | Valider statuts, fonctionnalités et modalités de démo ; ajouter des captures réelles |
 | `realisations` | 8 (4 × 2 langues) | 8 | Publiées, marquées démo, `authorized: true` | Obtenir les autorisations clients et remplacer les chiffres |
-| `articles` | 6 (3 × 2 langues) | 6 | Publiés, marqués démo | Confirmer auteur, dates et catégories ; relecture éditoriale |
+| `articles` | 18 (9 × 2 langues) | 18 | Publiés, marqués démo, 3 thématiques blog | Confirmer auteur, dates, catégories et visuels de couverture |
 | `legal` | 4 (2 × 2 langues) | 4 | **Brouillons (`draft: true`)** | Compléter l'identité légale, les durées et les sous-traitants, puis validation juridique |
 | **Total** | **48** | **22 en FR** | | |
 
@@ -79,6 +79,8 @@ Action attendue, pour chaque étude : soit obtenir les autorisations et les chif
 | Cybersécurité : 4 priorités pour les entreprises africaines en 2025 (`cybersecurite-priorites`) | `cybersecurite-priorites-entreprises-africaines.mdx` / `cybersecurity-priorities-african-businesses.mdx` | 2025-01-06 | Cybersécurité / Cybersecurity | Équipe Af-consulting / Af-consulting editorial team | 5 min | Auteur réel, date, catégorie |
 
 Les textes ne citent **aucune statistique attribuée à une source réelle** : cette règle doit être conservée lors des modifications. Auteur et temps de lecture sont des valeurs de démonstration ; les dates et catégories reprennent les maquettes.
+
+**Six articles supplémentaires** ont été ajoutés pour le blog (2 par thématique), avec `categoryKey` et couvertures générées : `cartographier-processus-avant-automatiser`, `pilotage-valeur-trois-indicateurs`, `sauvegardes-test-restauration`, `identites-acces-base-securite`, `ia-generative-cas-usage-roi`, `data-qualite-socle-ia`. Auteur, dates et catégories restent à confirmer ; les visuels de couverture sont des compositions abstraites de démonstration (`public/images/blog/`).
 
 ### 3.4 Pages légales — publiées avec une identité de démonstration
 
@@ -169,12 +171,13 @@ Tous les visuels livrés proviennent de la découpe des maquettes (`public/image
 | Dossier | Contenu actuel | Action |
 |---|---|---|
 | `public/images/solutions/` | 4 visuels produits issus des maquettes | Remplacer par des captures réelles des produits |
-| `public/images/realisations/` | 4 visuels d'études de cas | Remplacer par des photos documentaires autorisées, ou retirer si la photo suggère un client non autorisé |
+| `public/images/realisations/` | Supprimé avec la page Réalisations | — |
 | `public/images/insights/` | 3 visuels d'articles | Remplacer par des visuels sous licence |
+| `public/images/blog/` | 6 couvertures abstraites générées (démo) | Remplacer par des photos sous licence, ou valider la direction artistique |
 | `public/images/secteurs/` | 5 visuels de secteurs | Remplacer par des photos sous licence, non générées |
 | `public/images/apropos/founder.jpg` | Portrait du fondateur **(personne non réelle)** | Remplacer par la photo d'une personne réelle avec autorisation, ou retirer |
 | `public/images/hero/africa-illustration.png` | Illustration du hero | Valider la licence / la création |
-| `public/images/og-default.png` | **Fichier absent**, référencé par `src/lib/seo.tsx` | À produire avant lancement, sinon les aperçus sociaux de la page d'accueil pointent vers une image manquante |
+| `public/images/og-default.png` | Image de partage générée en démonstration | Remplacer par le visuel définitif avant lancement |
 
 ### 5.3 Marque
 

@@ -89,6 +89,8 @@ export const solutionSchema = base.extend({
 export const articleSchema = base.extend({
   date: isoDate,
   category: z.string().min(2),
+  /** Thématique stable utilisée par le blog (`BLOG_CATEGORIES`). */
+  categoryKey: z.string().min(2),
   author: z.string().min(2),
   readingTime: z.number().int().positive(),
   image: z.string().startsWith('/images/'),

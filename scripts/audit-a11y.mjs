@@ -29,6 +29,8 @@ const pages = [
   { url: '/en/approach', width: 1440 },
   { url: '/fr/contact', width: 1440 },
   { url: '/fr/insights', width: 1440 },
+  { url: '/fr/blog', width: 1440 },
+  { url: '/fr/blog/categorie/transformation-digitale', width: 1440 },
   { url: '/fr/mentions-legales', width: 1440 },
   { url: '/fr/page-inexistante', width: 1440 },
 ];

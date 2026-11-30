@@ -1,0 +1,44 @@
+---
+title: "Sauvegardes : le test qui vaut mieux que la politique"
+slug: "sauvegardes-test-restauration"
+translationKey: "sauvegardes-test"
+locale: "fr"
+date: "2026-04-09"
+category: "Cybersécurité"
+categoryKey: "cybersecurite"
+author: "Équipe Af-consulting"
+readingTime: 6
+image: "/images/blog/sauvegardes-test.jpg"
+imageAlt: "Salle serveurs avec bandes de sauvegarde et écran de restauration"
+summary: "Une sauvegarde jamais restaurée n’est pas une sauvegarde : ce qu’il faut tester, à quelle fréquence et qui décide."
+seo:
+  title: "Sauvegardes : le test qui vaut mieux que la politique | Af-consulting"
+  description: "Une sauvegarde jamais restaurée n’est pas une sauvegarde. Fréquence, isolation, rétention et scénario de test réaliste : les points à vérifier avant l’incident."
+demo: true
+draft: false
+updatedAt: "2026-11-30"
+---
+
+Une politique de sauvegarde atteste d’une intention, pas d’une capacité. Tant qu’une restauration n’a pas été réalisée dans des conditions réalistes, la sauvegarde reste une hypothèse posée sur un document. Or la question du jour de l’incident est simple : combien de temps pour retrouver un service utilisable ? Seul un test y répond, et mieux vaut le mener un jour calme qu’en pleine crise. Le reste, procédures et outils, ne sert qu’à rendre ce test possible.
+
+## Trois paramètres à fixer
+
+Fréquence, isolation et rétention se décident ensemble. Un rythme de sauvegarde se déduit de la quantité de travail que l’on accepte de perdre, pas d’une habitude technique. L’isolation compte autant : une copie accessible depuis le système compromis ne protège de rien. La rétention, enfin, doit couvrir le délai de détection d’un incident, souvent plus long qu’on ne l’imagine. Ces trois choix se justifient par écrit, sinon ils changent au gré des contraintes de stockage.
+
+## Un scénario réaliste
+
+Restaurer un fichier isolé ne prouve presque rien. Le test utile simule la perte d’un serveur, d’une base ou d’un accès, avec les personnes réellement disponibles ce jour-là et le matériel prévu au plan de reprise. Il se déroule hors des heures de pointe, mais sans mise en scène : mêmes délais, mêmes blocages, mêmes interruptions. Un test réussi dans des conditions idéales documente surtout les conditions idéales.
+
+## Qui décide, et en combien de temps
+
+Une restauration engage une décision, pas seulement une manipulation technique. Il faut savoir qui déclenche la procédure, qui accepte une perte de données et qui prévient les métiers. Le temps de reprise acceptable se fixe avant le test, sinon il s’ajuste après coup aux résultats obtenus. Sans ce cadre, l’équipe travaille vite sans que personne ne sache si le résultat suffit.
+
+## Documenter le résultat
+
+Le compte rendu tient en une page : date, périmètre testé, durée réelle, écarts constatés et actions décidées. Trois éléments méritent d’y figurer explicitement :
+
+- la durée mesurée, comparée à l’objectif annoncé ;
+- les données réellement récupérées, et celles qui manquent ;
+- la date du prochain test, inscrite au calendrier.
+
+Un test sans compte rendu se répète sans progresser. La valeur du document vient de sa comparaison avec le précédent. C’est l’écart entre deux tests qui indique si la capacité de reprise s’améliore vraiment.

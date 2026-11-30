@@ -21,6 +21,8 @@ export const routing = defineRouting({
     '/approche': { fr: '/approche', en: '/approach' },
     '/a-propos': { fr: '/a-propos', en: '/about' },
     '/insights': '/insights',
+    '/blog': '/blog',
+    '/blog/categorie/[slug]': '/blog/categorie/[slug]',
     '/insights/[slug]': { fr: '/insights/[slug]', en: '/insights/[slug]' },
     '/contact': '/contact',
     '/mentions-legales': { fr: '/mentions-legales', en: '/legal-notice' },
