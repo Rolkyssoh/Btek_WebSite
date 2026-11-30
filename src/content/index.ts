@@ -10,7 +10,6 @@ import {
   type ContentEntry,
   type Locale,
 } from './schema';
-import { BLOG_CATEGORIES } from './categories';
 
 /** Racine des contenus versionnés : `content/{collection}/{locale}/{slug}.mdx`. */
 const CONTENT_ROOT = path.join(process.cwd(), 'content');
@@ -160,16 +159,6 @@ export function assertContentIntegrity(): string[] {
       }
     }
 
-    const blogCategoryKeys = new Set<string>(
-      BLOG_CATEGORIES.map((category) => category.key),
-    );
-    for (const entry of getCollection('articles', locale)) {
-      if (!blogCategoryKeys.has(entry.data.categoryKey)) {
-        errors.push(
-          `${entry.source} : categoryKey « ${entry.data.categoryKey} » inconnue (voir BLOG_CATEGORIES).`,
-        );
-      }
-    }
 
   }
 

@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/content/schema';
-import { getCollection } from '@/content';
+import { listPublishedArticles } from '@/lib/articles';
 import { BLOG_CATEGORIES } from '@/content/categories';
 import { blogCopy } from '@/content/pages/blog';
 import { routing } from '@/i18n/routing';
@@ -42,9 +42,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
   const copy = blogCopy[l];
 
-  const articles = [...getCollection('articles', l)].sort((a, b) =>
-    b.data.date.localeCompare(a.data.date),
-  );
+  const articles = await listPublishedArticles(l);
   const featured = articles[0];
   const groups = BLOG_CATEGORIES.map((category) => ({
     key: category.key,

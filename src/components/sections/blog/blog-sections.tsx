@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import type { ContentEntry, Locale } from '@/content/schema';
+import type { Locale } from '@/content/schema';
+import type { ArticleView } from '@/lib/articles';
 import type { BlogCopy } from '@/content/pages/blog';
 import { entryPath } from '@/lib/paths';
 import { LinkedInIcon, YouTubeIcon, XSocialIcon } from '@/components/ui/social-icons';
 
-type ArticleEntry = ContentEntry<'articles'>;
+type ArticleEntry = ArticleView;
 
 /** Titre de page avec la barre d'accent verticale (référence blog). */
 export function BlogHeader({ title }: { title: string }) {
@@ -30,7 +31,7 @@ export function FeaturedPost({
   locale: Locale;
   copy: BlogCopy;
 }) {
-  const href = entryPath(locale, 'articles', entry.data.slug);
+  const href = `/${locale}/insights/${entry.data.slug}`;
 
   return (
     <section aria-label={copy.featuredLabel} className="mt-14">
@@ -73,7 +74,7 @@ export function FeaturedPost({
 /** Carte d'article du flux : image, puis titre (le lien reste accessible). */
 export function BlogCard({ entry, locale, copy }: { entry: ArticleEntry; locale: Locale; copy: BlogCopy }) {
   return (
-    <Link href={entryPath(locale, 'articles', entry.data.slug)} className="group flex flex-col">
+    <Link href={`/${locale}/insights/${entry.data.slug}`} className="group flex flex-col">
       <span className="relative block aspect-[16/10] overflow-hidden rounded-xl bg-line">
         <Image
           src={entry.data.image}
@@ -240,7 +241,7 @@ export function BlogSidebar({
           {latest.map((entry) => (
             <li key={entry.data.slug} className="border-b border-line">
               <Link
-                href={entryPath(locale, 'articles', entry.data.slug)}
+                href={`/${locale}/insights/${entry.data.slug}`}
                 className="block py-3 text-sm leading-snug text-ink-soft line-clamp-2 transition-colors hover:text-brand"
               >
                 {entry.data.title}

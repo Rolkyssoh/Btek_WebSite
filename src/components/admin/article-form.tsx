@@ -189,12 +189,15 @@ export function ArticleForm({
   saved?: boolean;
 }) {
   const [state, formAction] = useActionState<ActionState, FormData>(saveArticleAction, null);
-  const isUpdate = initial.mode === 'update';
+  // En cas d'erreur serveur, React réinitialise les champs : on les repeuple
+  // avec les valeurs renvoyées par l'action (clé de formulaire pour forcer le remontage).
+  const effective = state?.values ?? initial;
+  const isUpdate = effective.mode === 'update';
 
   return (
-    <form action={formAction} className="space-y-6">
-      <input type="hidden" name="mode" value={initial.mode} />
-      <input type="hidden" name="key" value={initial.key} />
+    <form key={state?.revision ?? 'initial'} action={formAction} className="space-y-6">
+      <input type="hidden" name="mode" value={effective.mode} />
+      <input type="hidden" name="key" value={effective.key} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -202,7 +205,7 @@ export function ArticleForm({
             {isUpdate ? 'Modification' : 'Création'}
           </p>
           <h1 className="mt-1 font-display text-2xl font-semibold text-ink">
-            {isUpdate ? initial.fr.title || initial.key : 'Nouvel article'}
+            {isUpdate ? effective.fr.title || effective.key : 'Nouvel article'}
           </h1>
         </div>
         <Link
@@ -215,7 +218,7 @@ export function ArticleForm({
 
       {saved ? (
         <p role="status" className="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">
-          Article enregistré. {initial.draft ? 'Il reste en brouillon : il n’apparaît pas sur le site public.' : 'Les pages publiques ont été revalidées.'}
+          Article enregistré. {effective.draft ? 'Il reste en brouillon : il n’apparaît pas sur le site public.' : 'Les pages publiques ont été revalidées.'}
         </p>
       ) : null}
 
@@ -232,8 +235,8 @@ export function ArticleForm({
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
         <div className="space-y-6">
-          <LocaleFieldset locale="fr" values={initial.fr} mode={initial.mode} />
-          <LocaleFieldset locale="en" values={initial.en} mode={initial.mode} />
+          <LocaleFieldset locale="fr" values={effective.fr} mode={effective.mode} />
+          <LocaleFieldset locale="en" values={effective.en} mode={effective.mode} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24">
@@ -241,7 +244,7 @@ export function ArticleForm({
             <h2 className="text-sm font-semibold text-ink">Publication</h2>
             <div className="mt-3 space-y-3">
               <label className="flex items-start gap-2 text-sm text-ink">
-                <input type="checkbox" name="draft" defaultChecked={initial.draft} className="mt-0.5 size-4" />
+                <input type="checkbox" name="draft" defaultChecked={effective.draft} className="mt-0.5 size-4" />
                 <span>
                   Brouillon
                   <span className={hintClass}>
@@ -250,7 +253,7 @@ export function ArticleForm({
                 </span>
               </label>
               <label className="flex items-start gap-2 text-sm text-ink">
-                <input type="checkbox" name="demo" defaultChecked={initial.demo} className="mt-0.5 size-4" />
+                <input type="checkbox" name="demo" defaultChecked={effective.demo} className="mt-0.5 size-4" />
                 <span>
                   Contenu de démonstration
                   <span className={hintClass}>Affiche le badge « Démo » sur l’article.</span>
@@ -266,12 +269,12 @@ export function ArticleForm({
                 label="Date"
                 name="date"
                 type="date"
-                defaultValue={initial.date}
+                defaultValue={effective.date}
                 required
               />
               <label className={labelClass}>
                 Thématique
-                <select name="categoryKey" defaultValue={initial.categoryKey} className={inputClass}>
+                <select name="categoryKey" defaultValue={effective.categoryKey} className={inputClass}>
                   {categories.map((category) => (
                     <option key={category.key} value={category.key}>
                       {category.label}
@@ -285,10 +288,10 @@ export function ArticleForm({
                 type="number"
                 min={1}
                 max={60}
-                defaultValue={initial.readingTime}
+                defaultValue={effective.readingTime}
                 required
               />
-              <Field label="Auteur" name="author" defaultValue={initial.author} required />
+              <Field label="Auteur" name="author" defaultValue={effective.author} required />
             </div>
           </div>
 
@@ -298,7 +301,7 @@ export function ArticleForm({
               <Field
                 label="Chemin de l’image"
                 name="image"
-                defaultValue={initial.image}
+                defaultValue={effective.image}
                 list="admin-blog-images"
                 required
                 hint="Image présente dans public/images/blog/."
@@ -311,7 +314,7 @@ export function ArticleForm({
               <Field
                 label="Texte alternatif"
                 name="imageAlt"
-                defaultValue={initial.imageAlt}
+                defaultValue={effective.imageAlt}
                 required
               />
             </div>

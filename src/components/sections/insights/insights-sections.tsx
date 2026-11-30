@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import type { ContentEntry, Locale } from '@/content/schema';
+import type { Locale } from '@/content/schema';
+import type { ArticleView } from '@/lib/articles';
 import type { InsightsCopy } from '@/content/pages/insights';
-import { entryPath } from '@/lib/paths';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
-type ArticleEntry = ContentEntry<'articles'>;
+type ArticleEntry = ArticleView;
 
 /** Date éditoriale longue, cohérente avec la locale de la page. */
 export function formatArticleDate(date: string, locale: Locale): string {
@@ -29,7 +29,7 @@ export function FeaturedArticle({
   locale: Locale;
   copy: InsightsCopy;
 }) {
-  const href = entryPath(locale, 'articles', entry.data.slug);
+  const href = `/${locale}/insights/${entry.data.slug}`;
 
   return (
     <article className="card-surface overflow-hidden">

@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Un article par langue : les deux lignes FR/EN partagent le même
+/// `translationKey`. Les brouillons restent dans la table (`draft = true`)
+/// et sont filtrés côté lecture publique.
+model Article {
+  id             String   @id @default(cuid())
+  translationKey String
+  locale         String
+  slug           String
+  title          String
+  summary        String
+  body           String   @db.Text
+  categoryKey    String
+  date           DateTime @db.Date
+  author         String
+  readingTime    Int
+  image          String
+  imageAlt       String
+  seoTitle       String
+  seoDescription String
+  demo           Boolean  @default(true)
+  draft          Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([translationKey, locale])
+  @@unique([locale, slug])
+  @@index([locale, draft, date])
+  @@map("articles")
+}

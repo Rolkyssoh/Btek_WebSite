@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import type { ContentEntry } from '@/content/schema';
-import type { Locale } from '@/content/schema';
+import type { ContentEntry, Locale } from '@/content/schema';
+import type { ArticleView } from '@/lib/articles';
 import { getByTranslationKey } from '@/content';
 import { entryPath } from '@/lib/paths';
 import { cn } from '@/lib/utils';
@@ -29,7 +29,7 @@ const cardCopy = {
 type ExpertiseEntry = ContentEntry<'expertises'>;
 type SecteurEntry = ContentEntry<'secteurs'>;
 type SolutionEntry = ContentEntry<'solutions'>;
-type ArticleEntry = ContentEntry<'articles'>;
+type ArticleEntry = ArticleView;
 
 /** Carte expertise — variante sombre « feature » (bento) ou claire. */
 export function ExpertiseCard({
@@ -270,7 +270,7 @@ export function ArticleCard({
   locale: Locale;
   className?: string;
 }) {
-  const href = entryPath(locale, 'articles', entry.data.slug);
+  const href = `/${locale}/insights/${entry.data.slug}`;
   const formatted = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
     day: 'numeric',
     month: 'short',

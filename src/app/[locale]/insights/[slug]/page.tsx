@@ -5,11 +5,14 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/content/schema';
-import { getCollection, getDetailParams, getEntry, getTranslation } from '@/content';
 import { insightsCopy } from '@/content/pages/insights';
+import {
+  getPublishedArticle,
+  getPublishedArticleByKey,
+  listRelatedArticles,
+} from '@/lib/articles';
 import { routing } from '@/i18n/routing';
 import { pagePaths } from '@/lib/page-paths';
-import { collectionPath } from '@/lib/paths';
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -23,11 +26,7 @@ import { ArticleCard } from '@/components/sections/cards';
 import { CtaBand } from '@/components/sections/cta-band';
 import { formatArticleDate } from '@/components/sections/insights/insights-sections';
 
-export function generateStaticParams() {
-  return getDetailParams('articles');
-}
-
-export const dynamicParams = true;
+export const dynamic = 'force-dynamic';
 
 /** Les titres éditoriaux portent déjà la marque : on évite un doublon au template. */
 function withoutBrand(title: string): string {
@@ -41,10 +40,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const l = (hasLocale(routing.locales, locale) ? locale : routing.defaultLocale) as Locale;
-  const entry = getEntry('articles', l, slug);
+  const entry = await getPublishedArticle(l, slug);
   if (!entry) return {};
 
-  const translation = getTranslation(entry, l === 'fr' ? 'en' : 'fr');
+  const translation = await getPublishedArticleByKey(
+    l === 'fr' ? 'en' : 'fr',
+    entry.data.translationKey,
+  );
   const frSlug = l === 'fr' ? entry.data.slug : (translation?.data.slug ?? entry.data.slug);
   const enSlug = l === 'en' ? entry.data.slug : (translation?.data.slug ?? entry.data.slug);
 
@@ -69,16 +71,14 @@ export default async function ArticlePage({
   const l = locale as Locale;
   setRequestLocale(l);
 
-  const entry = getEntry('articles', l, slug);
+  const entry = await getPublishedArticle(l, slug);
   if (!entry) notFound();
 
   const copy = insightsCopy[l];
   const tNav = await getTranslations({ locale: l, namespace: 'nav' });
   const tA11y = await getTranslations({ locale: l, namespace: 'a11y' });
 
-  const related = getCollection('articles', l)
-    .filter((candidate) => candidate.data.slug !== entry.data.slug)
-    .slice(0, 2);
+  const related = await listRelatedArticles(l, entry.data.slug, 2);
 
   const sectionsPath = pagePaths.insights[l];
   const detailPath = `${sectionsPath}/${entry.data.slug}`;
@@ -89,7 +89,7 @@ export default async function ArticlePage({
       <EntryHero
         breadcrumb={[
           { label: copy.breadcrumbHome, href: `/${l}` },
-          { label: tNav('insights'), href: collectionPath(l, 'articles') },
+          { label: tNav('insights'), href: `/${l}/insights` },
           { label: entry.data.title },
         ]}
         breadcrumbLabel={tA11y('breadcrumb')}
@@ -124,7 +124,7 @@ export default async function ArticlePage({
           </article>
           <div className="mx-auto mt-10 max-w-3xl border-t border-line pt-6">
             <Link
-              href={collectionPath(l, 'articles')}
+              href={`/${l}/insights`}
               className="link-arrow text-sm"
             >
               {tNav('allInsights')}

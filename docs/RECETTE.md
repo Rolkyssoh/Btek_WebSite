@@ -30,17 +30,17 @@ de ce poste de travail.
 | Indicateur | Résultat |
 | --- | --- |
 | Build de production | **0 erreur**, 0 avertissement bloquant |
-| Pages HTML prérendues | **66** (33 FR + 33 EN) |
-| Routes rendues à la demande | 1 : Contact (préremplissage `?service=`) — coquille prérendue, contenu adapté à la requête ; API `POST /api/contact` dynamique |
+| Pages HTML prérendues | **48** + 18 fiches articles dynamiques (PostgreSQL) |
+| Routes rendues à la demande | 18 fiches articles (PostgreSQL) + Contact (`?service=`) ; API `POST /api/contact` dynamique |
 | URLs canoniques du sitemap | **68**, toutes en **200** |
-| Liens internes vérifiés | **75 URLs** parcourues : **75 × 200**, **0 lien cassé**, **0 redirection** parasite |
+| Liens internes vérifiés | **76 URLs** parcourues : **76 × 200**, **0 lien cassé**, **0 redirection** parasite |
 | JavaScript | 125 kB (First Load JS page courante), 103 kB partagé, middleware 46,6 kB |
 | Polices | auto-hébergées (Space Grotesk + Inter, sous-ensembles latins) |
-| Contenus validés | **54 entrées** MDX, 0 erreur, 1 avertissement attendu (identité légale de démonstration) |
+| Contenus validés | **36 entrées** MDX (hors articles en base), 0 erreur, 1 avertissement attendu (identité légale de démonstration) |
 | Tests du formulaire | **17 / 17** |
 | Contrôles clavier/ARIA | **13 / 13** |
 | Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **20 pages, 0 violation** (0 critique, 0 sérieuse) |
-| Performance de laboratoire | LCP médian **156 ms** (48–248 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
+| Performance de laboratoire | LCP médian **136 ms** (48–176 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
 | Captures | 14 captures de recette, **0 erreur console**, **0 requête en échec** |
 | Responsive | 320 / 390 / 768 / 1440 px : `scrollWidth = viewport`, aucun débordement horizontal |
 | Hiérarchie de titres | **1 seul `<h1>`** par page (vérifié sur chaque capture) |
@@ -108,22 +108,22 @@ build de production, écran par écran :
 | --- | --- |
 | Accès protégé (redirection vers `/admin/login`) | ✅ |
 | Connexion avec le mot de passe configuré | ✅ |
-| Création d'un article bilingue (fichiers FR + EN écrits) | ✅ |
+| Création d'un article bilingue (lignes FR + EN en base) | ✅ |
 | Création par défaut en brouillon | ✅ |
 | Brouillon invisible sur le blog public | ✅ |
 | Publication : drapeau `draft` retiré, article visible sur le blog après revalidation | ✅ |
-| Suppression : fichiers FR et EN retirés, article retiré du blog | ✅ |
+| Suppression : lignes FR et EN retirées, article retiré du blog | ✅ |
 | Déconnexion : accès de nouveau protégé | ✅ |
 
 Parcours automatisé : `scripts/admin-test.ps1` → **11/11 contrôles**. L'espace
 est exclu du sitemap, interdit dans `robots.txt`, et sa page de connexion est
-auditée avec le reste du site. Limites : authentification mono-utilisateur,
-écriture disque (pas de persistance sur un hébergement en lecture seule), pas de
-téléversement de médias ni d'aperçu public des brouillons.
+auditée avec le reste du site. Les articles sont stockés dans PostgreSQL via
+Prisma (migrations versionnées). Limites : authentification mono-utilisateur, pas
+de téléversement de médias ni d'aperçu public des brouillons.
 
 ### SEO vérifié sur les fiches
 
-- `canonical` absolu correct sur les 66 pages, y compris les fiches et le blog.
+- `canonical` absolu correct sur les 48 pages prérendues et les 18 fiches articles dynamiques.
 - `hreflang` réciproque fr / en + `x-default` avec **slugs traduits** :
   `/fr/expertises/conseil-strategie-digitale` ⇄
   `/en/expertises/digital-consulting`.
@@ -136,7 +136,7 @@ téléversement de médias ni d'aperçu public des brouillons.
 
 | ID | Critère (CDC §15) | Statut | Preuve / limite |
 | --- | --- | --- | --- |
-| AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 68 URLs canoniques en 200, 75 liens vérifiés, 0 cassé (crawl) |
+| AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 68 URLs canoniques en 200, 76 liens vérifiés, 0 cassé (crawl) |
 | AC-02 | Changement de langue conserve la page équivalente | ✅ | Sélecteur vérifié FR→EN et EN→FR sur fiches (slugs traduits) ; 12/12 contrôles ARIA |
 | AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 20 pages |
 | AC-04 | À 320, 768 et 1440 px, aucun chevauchement ni débordement | ✅ | Mesures `scrollWidth = clientWidth` à 320, 390, 768 et 1440 ; captures des 9 pages |

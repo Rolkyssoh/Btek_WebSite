@@ -1,23 +1,29 @@
-// Test de bout en bout de l'espace de gestion des articles.
+// Test de bout en bout de l'espace de gestion des articles (PostgreSQL/Prisma).
 // Usage : node scripts/admin-test.mjs http://127.0.0.1:3100 9337
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
-import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
+// Charge DATABASE_URL depuis .env.local si le script est lancé hors Next.
+if (!process.env.DATABASE_URL) {
+  try {
+    const raw = fs.readFileSync('.env.local', 'utf8');
+    const match = raw.match(/^DATABASE_URL=(.+)$/m);
+    if (match) process.env.DATABASE_URL = match[1].trim().replace(/^"|"$/g, '');
+  } catch {
+    // ignore : l'erreur Prisma sera explicite
+  }
+}
+
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
+
 const base = process.argv[2] ?? 'http://127.0.0.1:3100';
 const port = Number(process.argv[3] ?? 9337);
 const password = process.env.ADMIN_PASSWORD ?? 'af-consulting';
-
-const root = process.cwd();
-const frFile = path.join(root, 'content', 'articles', 'fr', 'article-test-gestion.mdx');
-const enFile = path.join(root, 'content', 'articles', 'en', 'article-test-management.mdx');
-
-for (const file of [frFile, enFile]) {
-  if (fs.existsSync(file)) fs.rmSync(file, { force: true });
-}
+const key = 'article-test-gestion';
 
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
 const context = browser.contexts()[0] ?? (await browser.newContext());
@@ -28,6 +34,10 @@ const results = [];
 function record(name, ok, detail = '') {
   results.push({ name, ok, detail });
   console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+async function dbRows() {
+  return prisma.article.findMany({ where: { translationKey: key }, orderBy: { locale: 'asc' } });
 }
 
 const titleFr = 'Article de test pour la gestion';
@@ -42,6 +52,8 @@ const bodyEn =
   'This test content verifies the complete management flow: draft creation, publishing, then deletion of both language versions. It must not remain after the test.';
 
 try {
+  await prisma.article.deleteMany({ where: { translationKey: key } });
+
   // 1. Accès protégé
   await page.goto(`${base}/admin/articles`, { waitUntil: 'load' });
   record(
@@ -49,7 +61,6 @@ try {
     page.url().includes('/admin/login'),
     page.url(),
   );
-  await page.screenshot({ path: '.recette/admin-login.png', fullPage: true });
 
   // 2. Connexion
   await page.fill('#password', password);
@@ -58,13 +69,12 @@ try {
     page.getByRole('button', { name: 'Se connecter' }).click(),
   ]);
   record('Connexion au mot de passe configuré', page.url().endsWith('/admin/articles'));
-  await page.screenshot({ path: '.recette/admin-list.png', fullPage: true });
 
   // 3. Création d'un brouillon
   await page.getByRole('link', { name: '+ Nouvel article' }).click();
   await page.waitForURL('**/admin/articles/new');
   await page.fill('input[name="fr_title"]', titleFr);
-  await page.fill('input[name="fr_slug"]', 'article-test-gestion');
+  await page.fill('input[name="fr_slug"]', key);
   await page.fill('textarea[name="fr_summary"]', summaryFr);
   await page.fill('textarea[name="fr_body"]', bodyFr);
   await page.fill('input[name="en_title"]', titleEn);
@@ -73,37 +83,38 @@ try {
   await page.fill('textarea[name="en_body"]', bodyEn);
   await page.fill('input[name="image"]', '/images/blog/data-qualite.jpg');
   await page.fill('input[name="imageAlt"]', 'Socle de données abstrait, illustration de démonstration');
-  await page.screenshot({ path: '.recette/admin-form.png', fullPage: true });
 
   await page.getByRole('button', { name: 'Créer l’article' }).click();
   await page.waitForURL('**/admin/articles/article-test-gestion**', { timeout: 15000 });
   record('Création : redirection vers la fiche', page.url().includes('/admin/articles/article-test-gestion'));
+
+  const created = await dbRows();
   record(
-    'Création : fichiers FR et EN écrits',
-    fs.existsSync(frFile) && fs.existsSync(enFile),
-    `${fs.existsSync(frFile)} / ${fs.existsSync(enFile)}`,
+    'Création : deux lignes FR et EN en base',
+    created.length === 2 && created.some((row) => row.locale === 'fr') && created.some((row) => row.locale === 'en'),
+    `${created.length} ligne(s)`,
   );
-  const frRaw = fs.existsSync(frFile) ? fs.readFileSync(frFile, 'utf8') : '';
-  record('Création : enregistré en brouillon', frRaw.includes('draft: true'));
+  record('Création : enregistré en brouillon', created.every((row) => row.draft));
 
   // 4. Un brouillon n'apparaît pas sur le blog
   await page.goto(`${base}/fr/blog`, { waitUntil: 'load' });
   record('Brouillon invisible sur le blog', !(await page.content()).includes(titleFr));
 
   // 5. Publication depuis la fiche
-  await page.goto(`${base}/admin/articles/article-test-gestion`, { waitUntil: 'load' });
+  await page.goto(`${base}/admin/articles/${key}`, { waitUntil: 'load' });
   await page.uncheck('input[name="draft"]');
   await page.getByRole('button', { name: 'Enregistrer' }).click();
-  await page.waitForURL('**/admin/articles/article-test-gestion**', { timeout: 15000 });
+  await page.waitForURL(`**/admin/articles/${key}**`, { timeout: 15000 });
   await page.waitForTimeout(1200);
-  const publishedRaw = fs.readFileSync(frFile, 'utf8');
-  record('Publication : drapeau draft retiré', publishedRaw.includes('draft: false'));
 
-  await page.goto(`${base}/fr/blog`, { waitUntil: 'load' });
-  let publishedVisible = (await page.content()).includes(titleFr);
-  if (!publishedVisible) {
-    await page.reload({ waitUntil: 'load' });
+  const published = await dbRows();
+  record('Publication : drapeau draft retiré en base', published.every((row) => !row.draft));
+
+  let publishedVisible = false;
+  for (let attempt = 0; attempt < 3 && !publishedVisible; attempt += 1) {
+    await page.goto(`${base}/fr/blog`, { waitUntil: 'load' });
     publishedVisible = (await page.content()).includes(titleFr);
+    if (!publishedVisible) await page.waitForTimeout(800);
   }
   record('Publication : article visible sur le blog', publishedVisible);
 
@@ -113,11 +124,7 @@ try {
   const row = page.locator('tr', { hasText: titleFr });
   await row.getByRole('button', { name: 'Supprimer' }).click();
   await page.waitForURL('**/admin/articles?deleted=1**', { timeout: 15000 });
-  record(
-    'Suppression : fichiers FR et EN retirés',
-    !fs.existsSync(frFile) && !fs.existsSync(enFile),
-    `${!fs.existsSync(frFile)} / ${!fs.existsSync(enFile)}`,
-  );
+  record('Suppression : lignes FR et EN retirées de la base', (await dbRows()).length === 0);
   await page.goto(`${base}/fr/blog`, { waitUntil: 'load' });
   record('Suppression : article retiré du blog', !(await page.content()).includes(titleFr));
 
@@ -130,9 +137,8 @@ try {
 } catch (error) {
   record('Exception pendant le parcours', false, error.message.split('\n')[0]);
 } finally {
-  for (const file of [frFile, enFile]) {
-    if (fs.existsSync(file)) fs.rmSync(file, { force: true });
-  }
+  await prisma.article.deleteMany({ where: { translationKey: key } });
+  await prisma.$disconnect();
   await page.close();
 }
 

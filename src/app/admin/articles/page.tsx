@@ -43,7 +43,7 @@ export default async function AdminArticlesPage({
 }) {
   await requireAdmin();
   const { deleted } = await searchParams;
-  const pairs = listArticlePairs();
+  const pairs = await listArticlePairs();
   const published = pairs.filter((pair) => pairStatus(pair).label === 'Publié').length;
   const drafts = pairs.filter((pair) => pairStatus(pair).label === 'Brouillon').length;
 

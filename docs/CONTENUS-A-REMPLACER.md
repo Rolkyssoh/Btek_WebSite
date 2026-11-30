@@ -5,7 +5,7 @@
 >
 > Dernière revue : **24 novembre 2026** · Périmètre : `af-consulting-next/` · Chemins relatifs à la racine du projet.
 >
-> État au **30 novembre 2026** : `pnpm run check:content` → **54 entrées validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée).
+> État au **30 novembre 2026** : `pnpm run check:content` → **36 entrées fichier validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée). Les **articles sont en base PostgreSQL** (18 lignes) et se gèrent via `/admin` ; leurs fixtures de démonstration restent dans `prisma/seed/articles/`.
 >
 > Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat), une **page blog** groupée par thématique a été ajoutée avec 6 nouveaux articles de démonstration (9 articles au total), et un **espace de gestion `/admin`** permet de créer, modifier, publier et supprimer les articles (brouillons compris). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
 
@@ -70,13 +70,15 @@ Autres éléments à valider dans ces fiches : technologies annoncées (Laravel,
 
 Action attendue, pour chaque étude : soit obtenir les autorisations et les chiffres vérifiés d'un projet réel, soit retirer l'étude (`draft: true` ou suppression). Les corps de fiches indiquent déjà que les chiffres relèvent d'un scénario de démonstration : cette mention devra être retirée en même temps que les chiffres seront remplacés.
 
-### 3.3 Articles (`content/articles/{fr,en}/`)
+### 3.3 Articles (PostgreSQL, gérés via `/admin`)
 
 | Article (`translationKey`) | Fichiers FR / EN | Date | Catégorie | Auteur | Lecture | À confirmer |
 |---|---|---|---|---|---|---|
 | 5 leviers pour réussir sa transformation digitale en Afrique (`5-leviers-transformation-digitale`) | `5-leviers-transformation-digitale-afrique.mdx` / `five-levers-digital-transformation-africa.mdx` | 2025-01-16 | Transformation digitale / Digital transformation | Équipe Af-consulting / Af-consulting editorial team | 5 min | Auteur réel, date, catégorie |
 | IA en Afrique : opportunités concrètes et facteurs de succès (`ia-afrique-opportunites`) | `ia-afrique-opportunites.mdx` / `ai-africa-opportunities.mdx` | 2025-01-09 | IA & Data / AI & Data | Équipe Af-consulting / Af-consulting editorial team | 7 min | Auteur réel, date, catégorie |
 | Cybersécurité : 4 priorités pour les entreprises africaines en 2025 (`cybersecurite-priorites`) | `cybersecurite-priorites-entreprises-africaines.mdx` / `cybersecurity-priorities-african-businesses.mdx` | 2025-01-06 | Cybersécurité / Cybersecurity | Équipe Af-consulting / Af-consulting editorial team | 5 min | Auteur réel, date, catégorie |
+
+Les articles ne sont plus chargés depuis `content/` : ils vivent en base PostgreSQL (une ligne par langue) et sont édités dans `/admin`. Les fichiers listés ci-dessous sont conservés comme **fixtures de démonstration** dans `prisma/seed/articles/{fr,en}/` et servent au seed initial (`pnpm db:seed`).
 
 Les textes ne citent **aucune statistique attribuée à une source réelle** : cette règle doit être conservée lors des modifications. Auteur et temps de lecture sont des valeurs de démonstration ; les dates et catégories reprennent les maquettes.
 

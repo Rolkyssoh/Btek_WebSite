@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/content/schema';
-import { getCollection } from '@/content';
+import { listPublishedArticles } from '@/lib/articles';
 import { insightsCopy } from '@/content/pages/insights';
 import { routing } from '@/i18n/routing';
 import { pagePaths } from '@/lib/page-paths';
@@ -44,9 +44,7 @@ export default async function InsightsPage({
   const copy = insightsCopy[l];
   const tNav = await getTranslations({ locale: l, namespace: 'nav' });
 
-  const articles = [...getCollection('articles', l)].sort((a, b) =>
-    b.data.date.localeCompare(a.data.date),
-  );
+  const articles = await listPublishedArticles(l);
   const [featured, ...rest] = articles;
 
   return (

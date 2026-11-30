@@ -8,7 +8,6 @@ export const sectionSegments: Record<
   expertises: { fr: 'expertises', en: 'expertises' },
   secteurs: { fr: 'secteurs', en: 'industries' },
   solutions: { fr: 'solutions', en: 'solutions' },
-  articles: { fr: 'insights', en: 'insights' },
 };
 
 export function collectionPath(locale: Locale, collection: Exclude<CollectionName, 'legal'>): string {

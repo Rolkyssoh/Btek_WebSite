@@ -17,7 +17,6 @@ export const COLLECTIONS = [
   'expertises',
   'secteurs',
   'solutions',
-  'articles',
   'legal',
 ] as const;
 export type CollectionName = (typeof COLLECTIONS)[number];
@@ -86,18 +85,6 @@ export const solutionSchema = base.extend({
   ctaLabel: z.string().min(3).default('Demander une démo'),
 });
 
-export const articleSchema = base.extend({
-  date: isoDate,
-  category: z.string().min(2),
-  /** Thématique stable utilisée par le blog (`BLOG_CATEGORIES`). */
-  categoryKey: z.string().min(2),
-  author: z.string().min(2),
-  readingTime: z.number().int().positive(),
-  image: z.string().startsWith('/images/'),
-  imageAlt: z.string().min(5),
-  summary: z.string().min(20).max(220),
-});
-
 export const legalSchema = base.extend({
   order: z.number().int().nonnegative().default(0),
 });
@@ -106,21 +93,18 @@ export const schemas = {
   expertises: expertiseSchema,
   secteurs: secteurSchema,
   solutions: solutionSchema,
-  articles: articleSchema,
   legal: legalSchema,
 } satisfies Record<CollectionName, z.ZodTypeAny>;
 
 export type Expertise = z.infer<typeof expertiseSchema>;
 export type Secteur = z.infer<typeof secteurSchema>;
 export type Solution = z.infer<typeof solutionSchema>;
-export type Article = z.infer<typeof articleSchema>;
 export type Legal = z.infer<typeof legalSchema>;
 
 export type EntryOf<C extends CollectionName> = {
   expertises: Expertise;
   secteurs: Secteur;
   solutions: Solution;
-  articles: Article;
   legal: Legal;
 }[C];
 

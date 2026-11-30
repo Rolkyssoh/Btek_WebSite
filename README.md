@@ -5,7 +5,7 @@ Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consul
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
 
-- **66 pages prérendues** (33 FR + 33 EN), 0 erreur de build.
+- **48 pages prérendues** + **18 fiches articles** rendues à la demande (PostgreSQL), 0 erreur de build.
 - **Next.js 15.5 App Router**, TypeScript strict, SSG par défaut, Server Components.
 - **next-intl** FR/EN avec segments d'URL traduits et slugs de fiches traduits
   (`/fr/expertises/conseil-strategie-digitale` ↔ `/en/expertises/digital-consulting`).
@@ -86,18 +86,44 @@ Un espace réservé à l'équipe éditoriale permet de gérer les articles du bl
 
 Accès : `http://localhost:3000/admin` (redirige vers `/admin/login`). Authentification par mot de passe unique (`ADMIN_PASSWORD`), session signée de 8 h. `/admin` est exclu du sitemap et interdit dans `robots.txt`.
 
-> **Stockage** : les articles sont écrits dans `content/articles/{fr,en}/*.mdx`, donc l'espace de gestion exige un système de fichiers **inscriptible** (poste local, serveur Node avec disque persistant). Sur Vercel, le système de fichiers est en lecture seule : pour une mise en production éditoriale, remplacer l'écriture disque par une base de données, des commits GitHub (API) ou un CMS headless. L'authentification mono-utilisateur convient à une démonstration ; pour plusieurs éditeurs, brancher un fournisseur d'identité (Auth.js/OIDC).
+> **Stockage** : les articles sont stockés dans **PostgreSQL** via **Prisma** (modèle `Article`, une ligne par langue, `translationKey` partagé, `draft` pour les brouillons). Les migrations sont versionnées dans `prisma/migrations/` ; les 18 articles de démonstration peuvent être réimportés depuis `prisma/seed/articles/` (`pnpm db:seed`). L'espace de gestion nécessite donc une base accessible **au build et à l'exécution**. L'authentification mono-utilisateur convient à une démonstration ; pour plusieurs éditeurs, brancher un fournisseur d'identité (Auth.js/OIDC).
+
+### Base de données (PostgreSQL / Prisma)
+
+```
+prisma/
+  schema.prisma              # modèle Article + index (locale, draft, date)
+  migrations/                # historisation SQL
+  seed/articles/{fr,en}/     # fixtures MDX de démonstration (import initial)
+src/lib/prisma.ts            # client Prisma partagé
+src/lib/articles.ts          # lecture publique (brouillons exclus)
+src/lib/admin/articles.ts    # lecture/écriture de l'espace de gestion
+```
+
+Commandes :
+
+```bash
+pnpm db:migrate   # applique les migrations (production)
+pnpm db:seed      # importe les fixtures dans la base
+pnpm db:studio    # explorateur Prisma
+```
+
+Les fiches articles sont rendues **à la demande** (les brouillons et publications sont revalidés immédiatement par l'admin) ; le reste du site reste prérendu. Le build a besoin de `DATABASE_URL` pour les pages qui listent les articles (blog, insights, accueil, sitemap).
+
+> Sur ce poste de démonstration, un PostgreSQL portable tourne sur `127.0.0.1:5433` (binaires dans `D:\DeepSeek_Harness\pg`, donnée dans `pg\data`). Le relancer si nécessaire : `pg\pgsql\bin\postgres.exe -D pg\data -p 5433`. En production, utiliser un PostgreSQL managé (Neon, Supabase, RDS…) et `pnpm db:migrate`.
 
 ## Démarrage
 
 ```bash
 pnpm install
 cp .env.example .env.local   # puis renseigner les variables
+pnpm db:migrate              # crée le schéma dans PostgreSQL
+pnpm db:seed                 # importe les articles de démonstration
 pnpm dev                     # http://localhost:3000 → redirige vers /fr
 pnpm build && pnpm start     # build de production
 ```
 
-Prérequis : Node ≥ 20.9, pnpm 11.
+Prérequis : Node ≥ 20.9, pnpm 11, **PostgreSQL** accessible via `DATABASE_URL`.
 
 ### Variables d'environnement
 
@@ -108,6 +134,7 @@ Prérequis : Node ≥ 20.9, pnpm 11.
 | `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Destinataire et expéditeur des demandes. |
 | `CONTACT_RATE_LIMIT_MAX` / `CONTACT_RATE_LIMIT_WINDOW_MS` | Limitation de débit (défauts : 5 requêtes / 10 min / IP). |
 | `NEXT_PUBLIC_DEMO_CONTENT` | `1` (défaut) affiche les badges et mentions de démonstration ; passer à `0` après remplacement des contenus. |
+| `DATABASE_URL` | Connexion PostgreSQL utilisée par Prisma (build, pages articles, espace de gestion). |
 | `ADMIN_PASSWORD` | Mot de passe de l'espace `/admin`. Sans valeur, la connexion indique que l'espace n'est pas configuré. |
 | `ADMIN_SESSION_SECRET` | Secret de signature du cookie de session (recommandé, 32 octets aléatoires). |
 | `ADMIN_COOKIE_SECURE` | `1` en production HTTPS (cookie `Secure`). `0` en local. |
@@ -124,9 +151,7 @@ powershell -File scripts/admin-test.ps1  # parcours de gestion : connexion, cré
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
-**54 entrées validées**, **1 avertissement attendu** (identité légale de
-démonstration), audit axe-core **0 violation sur 20 pages**, LCP médian
-**156 ms**, **CLS 0**, parcours de gestion **11/11**.
+**36 entrées de contenu fichier** validées (les articles sont en base), **1 avertissement attendu** (identité légale de démonstration), audit axe-core **0 violation sur 20 pages**, LCP médian **136 ms**, **CLS 0**, parcours de gestion **11/11**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -137,11 +162,14 @@ démonstration), audit axe-core **0 violation sur 20 pages**, LCP médian
 ## Structure
 
 ```
-content/                     # contenus MDX versionnés (source éditoriale)
+prisma/                      # schéma, migrations et fixtures de la base articles
+  schema.prisma              # modèle Article (FR/EN, brouillons)
+  migrations/                # migrations SQL versionnées
+  seed/articles/{fr,en}/     # 18 fixtures MDX de démonstration (import initial)
+content/                     # contenus MDX versionnés (expertises, solutions, legal)
   expertises/{fr,en}/        # 7 expertises (dont cybersécurité)
   secteurs/{fr,en}/          # référentiel interne (pages retirées du site)
   solutions/{fr,en}/         # 4 produits
-  articles/{fr,en}/          # 9 articles (Insights + Blog, 3 thématiques)
   legal/{fr,en}/             # mentions légales, confidentialité (publiées, identité de démonstration)
 src/
   app/[locale]/              # routes localisées (voir tableau ci-dessous)
@@ -303,10 +331,9 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
 
 - **Contenus de démonstration** : chiffres, références, coordonnées, statuts
   produits à remplacer (voir inventaire).
-- **Espace de gestion** : écriture des articles sur le disque local, donc
-  inutilisable tel quel sur un hébergement au système de fichiers en lecture
-  seule (Vercel) ; authentification mono-utilisateur, sans médias téléversés ni
-  aperçu brouillon côté public (voir section `/admin`).
+- **Espace de gestion** : authentification mono-utilisateur, pas de téléversement
+  de médias ni d'aperçu public des brouillons ; la base doit être accessible au
+  build et à l'exécution (voir section `/admin`).
 - **Identité légale de démonstration** : John Doe, Rabat, `john@email.com`,
   `0000000000`, hébergeur Vercel ; à remplacer par l'identité réelle (forme
   juridique, RC/ICE/IF, directeur de publication, juridiction) avant publication.
@@ -314,7 +341,7 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
   les vignettes Insights sont des agrandissements (source faible résolution).
   Voir `docs/assets.md`.
 - **Core Web Vitals / Lighthouse** : mesures de laboratoire relevées (LCP médian
-  156 ms, CLS 0, TBT 0 ms sur 20 pages) ; Lighthouse n'est pas disponible sur ce
+  136 ms, CLS 0, TBT 0 ms sur 20 pages) ; Lighthouse n'est pas disponible sur ce
   poste et les valeurs terrain (INP, 75ᵉ percentile) restent à mesurer après
   déploiement.
 - **Limitation de débit** en mémoire : suffisante pour V1 mono-instance ; à

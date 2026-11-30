@@ -1,5 +1,6 @@
 import { COLLECTIONS, type CollectionName } from '@/content/schema';
 import { getCollection, getTranslation } from '@/content';
+import { publishedArticlePathPairs } from './articles';
 import type { AlternateMap } from './alternates';
 
 export type { AlternateMap } from './alternates';
@@ -30,10 +31,9 @@ const sectionPrefix: SectionPrefixes = {
   expertises: { fr: 'expertises', en: 'expertises' },
   secteurs: { fr: 'secteurs', en: 'industries' },
   solutions: { fr: 'solutions', en: 'solutions' },
-  articles: { fr: 'insights', en: 'insights' },
 };
 
-export function buildAlternateMap(): AlternateMap {
+export async function buildAlternateMap(): Promise<AlternateMap> {
   const map: AlternateMap = { '/fr': '/en', '/en': '/fr' };
 
   for (const [fr, en] of staticPairs) {
@@ -60,6 +60,11 @@ export function buildAlternateMap(): AlternateMap {
         map[`/en/${prefix.fr}/${translation.data.slug}`] = `/fr/${prefix.fr}/${entry.data.slug}`;
       }
     }
+  }
+
+  for (const pair of await publishedArticlePathPairs()) {
+    map[`/fr/insights/${pair.fr.slug}`] = `/en/insights/${pair.en.slug}`;
+    map[`/en/insights/${pair.en.slug}`] = `/fr/insights/${pair.fr.slug}`;
   }
 
   return map;

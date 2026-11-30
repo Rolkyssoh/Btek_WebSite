@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getCollection } from '@/content';
+import { listPublishedArticles } from '@/lib/articles';
 import type { Locale } from '@/content/schema';
 import type { HomeCopy } from '@/content/pages/home';
 import { collectionPath, entryPath } from '@/lib/paths';
@@ -57,7 +58,7 @@ export async function ExpertisesSection({ locale, copy }: { locale: Locale; copy
 
 /** Bloc insights : trois articles récents (P1). */
 export async function InsightsSection({ locale, copy }: { locale: Locale; copy: HomeCopy }) {
-  const entries = getCollection('articles', locale).slice(0, 3);
+  const entries = (await listPublishedArticles(locale)).slice(0, 3);
   if (entries.length === 0) return null;
 
   return (
@@ -75,7 +76,7 @@ export async function InsightsSection({ locale, copy }: { locale: Locale; copy: 
           ))}
         </div>
         <div className="mt-8">
-          <AllLink href={collectionPath(locale, 'articles')} label={copy.insights.all} />
+          <AllLink href={`/${locale}/insights`} label={copy.insights.all} />
         </div>
       </Container>
     </Section>

@@ -23,7 +23,7 @@ export default async function EditArticlePage({
   await requireAdmin();
 
   const { key } = await params;
-  const pair = findArticlePair(decodeURIComponent(key));
+  const pair = await findArticlePair(decodeURIComponent(key));
   if (!pair) notFound();
 
   const { saved } = await searchParams;

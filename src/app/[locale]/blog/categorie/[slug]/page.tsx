@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import type { Locale } from '@/content/schema';
-import { getCollection } from '@/content';
+import { listPublishedArticlesByCategory } from '@/lib/articles';
 import { BLOG_CATEGORIES, blogCategory, blogCategoryDescription } from '@/content/categories';
 import { blogCopy } from '@/content/pages/blog';
 import { routing } from '@/i18n/routing';
@@ -57,9 +57,7 @@ export default async function BlogCategoryPage({
   setRequestLocale(l);
 
   const copy = blogCopy[l];
-  const articles = [...getCollection('articles', l)]
-    .filter((entry) => entry.data.categoryKey === slug)
-    .sort((a, b) => b.data.date.localeCompare(a.data.date));
+  const articles = await listPublishedArticlesByCategory(l, slug);
   const description = blogCategoryDescription(slug, l);
 
   return (

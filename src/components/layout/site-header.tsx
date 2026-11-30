@@ -16,7 +16,7 @@ import { HeaderClient, type NavItem } from './header-client';
  */
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'nav' });
-  const alternates = buildAlternateMap();
+  const alternates = await buildAlternateMap();
 
   const expertises = getCollection('expertises', locale);
   const solutions = getCollection('solutions', locale);

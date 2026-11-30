@@ -1,27 +1,38 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import matter from 'gray-matter';
+import { z } from 'zod';
 import { BLOG_CATEGORIES } from '@/content/categories';
-import { schemas, type Locale } from '@/content/schema';
+import type { Locale } from '@/content/schema';
+import { prisma } from '@/lib/prisma';
 
 /**
- * Accès disque à la collection `articles` pour l'espace de gestion.
+ * Accès base de données aux articles pour l'espace de gestion.
  *
- * Contrairement au chargeur public (`src/content`), ces fonctions lisent aussi
- * les brouillons et n'échouent pas sur un contenu partiellement rempli : elles
- * servent à l'édition. Tout enregistrement repasse par le schéma Zod officiel,
- * donc un article validé ici reste valide au build.
+ * Les fonctions publiques (`src/lib/articles.ts`) ne renvoient que les articles
+ * publiés ; ici on lit aussi les brouillons et on écrit. Toute écriture est
+ * validée (Zod + règles maison) avant d'être envoyée dans une transaction.
  */
 
-const ARTICLES_ROOT = path.join(process.cwd(), 'content', 'articles');
-const PUBLIC_ROOT = path.join(process.cwd(), 'public');
 const LOCALES: Locale[] = ['fr', 'en'];
+const PUBLIC_ROOT = path.join(process.cwd(), 'public');
 
 export type AdminArticleEntry = {
   locale: Locale;
   slug: string;
-  file: string;
-  data: Record<string, unknown>;
+  data: {
+    title: string;
+    summary: string;
+    seo: { title: string; description: string };
+    date: string;
+    categoryKey: string;
+    author: string;
+    readingTime: number;
+    image: string;
+    imageAlt: string;
+    draft: boolean;
+    demo: boolean;
+    translationKey: string;
+  };
   body: string;
 };
 
@@ -56,54 +67,99 @@ export type ArticleInput = {
   en: LocaleFields;
 };
 
-export type SaveResult =
-  | { ok: true; key: string }
-  | { ok: false; errors: string[] };
+export type SaveResult = { ok: true; key: string } | { ok: false; errors: string[] };
 
-function readEntries(locale: Locale): AdminArticleEntry[] {
-  const dir = path.join(ARTICLES_ROOT, locale);
-  if (!fs.existsSync(dir)) return [];
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date attendue au format AAAA-MM-JJ');
+const categoryEnum = z.enum(
+  BLOG_CATEGORIES.map((category) => category.key) as [string, ...string[]],
+);
 
-  return fs
-    .readdirSync(dir)
-    .filter((name) => name.endsWith('.mdx') || name.endsWith('.md'))
-    .sort()
-    .map((file) => {
-      const absolute = path.join(dir, file);
-      const raw = fs.readFileSync(absolute, 'utf8');
-      const { data, content } = matter(raw);
-      return {
-        locale,
-        slug: file.replace(/\.mdx?$/, ''),
-        file: absolute,
-        data,
-        body: content.trim(),
-      };
-    });
+const articleSchema = z.object({
+  title: z.string().min(3, 'titre trop court'),
+  slug: z
+    .string()
+    .min(2)
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug en minuscules séparées par des tirets'),
+  translationKey: z.string().min(2),
+  locale: z.enum(['fr', 'en']),
+  date: isoDate,
+  category: z.string().min(2),
+  categoryKey: categoryEnum,
+  author: z.string().min(2),
+  readingTime: z.number().int().min(1).max(60),
+  image: z.string().startsWith('/images/'),
+  imageAlt: z.string().min(5),
+  summary: z.string().min(20).max(220),
+  seo: z.object({ title: z.string().min(10).max(70), description: z.string().min(50).max(170) }),
+  demo: z.boolean(),
+  draft: z.boolean(),
+});
+
+function toEntry(row: {
+  locale: string;
+  slug: string;
+  title: string;
+  summary: string;
+  body: string;
+  seoTitle: string;
+  seoDescription: string;
+  date: Date;
+  categoryKey: string;
+  author: string;
+  readingTime: number;
+  image: string;
+  imageAlt: string;
+  draft: boolean;
+  demo: boolean;
+  translationKey: string;
+}): AdminArticleEntry {
+  return {
+    locale: row.locale as Locale,
+    slug: row.slug,
+    data: {
+      title: row.title,
+      summary: row.summary,
+      seo: { title: row.seoTitle, description: row.seoDescription },
+      date: row.date.toISOString().slice(0, 10),
+      categoryKey: row.categoryKey,
+      author: row.author,
+      readingTime: row.readingTime,
+      image: row.image,
+      imageAlt: row.imageAlt,
+      draft: row.draft,
+      demo: row.demo,
+      translationKey: row.translationKey,
+    },
+    body: row.body,
+  };
 }
 
-export function listArticlePairs(): ArticlePair[] {
+export async function listArticlePairs(): Promise<ArticlePair[]> {
+  const rows = await prisma.article.findMany({ orderBy: { date: 'desc' } });
   const pairs = new Map<string, ArticlePair>();
 
-  for (const locale of LOCALES) {
-    for (const entry of readEntries(locale)) {
-      const key =
-        typeof entry.data.translationKey === 'string' ? entry.data.translationKey : entry.slug;
-      const pair = pairs.get(key) ?? { key };
-      pair[locale] = entry;
-      pairs.set(key, pair);
-    }
+  for (const row of rows) {
+    const pair = pairs.get(row.translationKey) ?? { key: row.translationKey };
+    pair[row.locale as Locale] = toEntry(row);
+    pairs.set(row.translationKey, pair);
   }
 
   return [...pairs.values()].sort((a, b) => {
-    const dateA = String(a.fr?.data.date ?? a.en?.data.date ?? '');
-    const dateB = String(b.fr?.data.date ?? b.en?.data.date ?? '');
+    const dateA = a.fr?.data.date ?? a.en?.data.date ?? '';
+    const dateB = b.fr?.data.date ?? b.en?.data.date ?? '';
     return dateB.localeCompare(dateA) || a.key.localeCompare(b.key);
   });
 }
 
-export function findArticlePair(key: string): ArticlePair | undefined {
-  return listArticlePairs().find((pair) => pair.key === key);
+export async function findArticlePair(key: string): Promise<ArticlePair | undefined> {
+  const rows = await prisma.article.findMany({ where: { translationKey: key } });
+  if (rows.length === 0) return undefined;
+
+  const pair: ArticlePair = { key };
+  for (const row of rows) {
+    pair[row.locale as Locale] = toEntry(row);
+  }
+  return pair;
 }
 
 export function categoryLabel(key: string, locale: Locale): string {
@@ -115,26 +171,7 @@ export function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function hasFile(locale: Locale, slug: string): boolean {
-  return (
-    fs.existsSync(path.join(ARTICLES_ROOT, locale, `${slug}.mdx`)) ||
-    fs.existsSync(path.join(ARTICLES_ROOT, locale, `${slug}.md`))
-  );
-}
-
-function titleFromFile(entry: AdminArticleEntry | undefined): string {
-  return typeof entry?.data.title === 'string' ? entry.data.title : '';
-}
-
-function clean(value: unknown): string {
-  return typeof value === 'string' ? value.trim() : '';
-}
-
-function asString(value: unknown): string {
-  return typeof value === 'string' ? value : '';
-}
-
-function buildFrontmatter(
+function buildValues(
   input: ArticleInput,
   locale: Locale,
   slug: string,
@@ -142,27 +179,28 @@ function buildFrontmatter(
   seo: { title: string; description: string },
 ) {
   return {
-    title: fields.title,
-    slug,
     translationKey: input.key,
     locale,
-    date: input.date,
-    category: categoryLabel(input.categoryKey, locale),
+    slug,
+    title: fields.title.trim(),
+    summary: fields.summary.trim(),
+    body: fields.body.trim(),
     categoryKey: input.categoryKey,
-    author: input.author,
+    date: new Date(`${input.date}T00:00:00.000Z`),
+    author: input.author.trim(),
     readingTime: input.readingTime,
-    image: input.image,
-    imageAlt: input.imageAlt,
-    summary: fields.summary,
-    seo,
+    image: input.image.trim(),
+    imageAlt: input.imageAlt.trim(),
+    seoTitle: seo.title,
+    seoDescription: seo.description,
     demo: input.demo,
     draft: input.draft,
-    updatedAt: todayIso(),
   };
 }
 
-export function saveArticle(input: ArticleInput): SaveResult {
+export async function saveArticle(input: ArticleInput): Promise<SaveResult> {
   const errors: string[] = [];
+  const existing = input.mode === 'update' ? await findArticlePair(input.key) : undefined;
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.key)) {
     errors.push('Identifiant : minuscules, chiffres et tirets uniquement.');
@@ -181,27 +219,20 @@ export function saveArticle(input: ArticleInput): SaveResult {
   if (!BLOG_CATEGORIES.some((category) => category.key === input.categoryKey)) {
     errors.push('Thématique inconnue.');
   }
-  if (input.author.length < 2) errors.push('Auteur requis.');
+  if (input.author.trim().length < 2) errors.push('Auteur requis.');
 
-  const existing = input.mode === 'update' ? findArticlePair(input.key) : undefined;
   if (input.mode === 'create') {
-    if (listArticlePairs().some((pair) => pair.key === input.key)) {
+    const duplicateKey = await prisma.article.count({ where: { translationKey: input.key } });
+    if (duplicateKey > 0) {
       errors.push(`Un article avec l'identifiant « ${input.key} » existe déjà.`);
     }
-  }
-  if (input.mode === 'create' && hasFile('fr', slugFor(input, 'fr'))) {
-    errors.push(`Un fichier FR existe déjà pour ce slug : ${slugFor(input, 'fr')}.mdx`);
-  }
-  if (input.mode === 'create' && hasFile('en', slugFor(input, 'en'))) {
-    errors.push(`Un fichier EN existe déjà pour ce slug : ${slugFor(input, 'en')}.mdx`);
-  }
-  if (input.mode === 'update' && !existing) {
-    errors.push('Article introuvable : il a peut-être été supprimé ou renommé.');
+  } else if (!existing) {
+    errors.push('Article introuvable : il a peut-être été supprimé.');
   }
 
-  const localePayloads = LOCALES.map((locale) => {
+  const payloads = LOCALES.map((locale) => {
     const fields = input[locale];
-    const slug = existing?.[locale]?.slug ?? slugFor(input, locale);
+    const slug = existing?.[locale]?.slug ?? (locale === 'fr' ? input.frSlug : input.enSlug).trim();
 
     const title = fields.title.trim();
     const summary = fields.summary.trim();
@@ -219,72 +250,68 @@ export function saveArticle(input: ArticleInput): SaveResult {
       errors.push(`${locale.toUpperCase()} · Description SEO : au moins 50 caractères.`);
     }
 
-    const frontmatter = buildFrontmatter(input, locale, slug, { ...fields, title, summary, body }, {
+    const values = buildValues(input, locale, slug, { ...fields, title, summary, body }, {
       title: seoTitle,
       description: seoDescription,
     });
-
-    const parsed = schemas.articles.safeParse(frontmatter);
+    const parsed = articleSchema.safeParse({
+      ...values,
+      // `values.date` est converti en Date pour Prisma : on valide la chaîne.
+      date: input.date,
+      locale,
+      category: categoryLabel(input.categoryKey, locale),
+      seo: { title: seoTitle, description: seoDescription },
+    });
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         errors.push(`${locale.toUpperCase()} · ${issue.path.join('.') || 'champ'} : ${issue.message}`);
       }
     }
 
-    return { locale, slug, fields, seoTitle, seoDescription, body, frontmatter };
+    return { locale, values, slug };
   });
+
+  if (input.mode === 'create') {
+    for (const payload of payloads) {
+      const duplicateSlug = await prisma.article.count({
+        where: { locale: payload.locale, slug: payload.slug },
+      });
+      if (duplicateSlug > 0) {
+        errors.push(
+          `${payload.locale.toUpperCase()} · Le slug « ${payload.slug} » est déjà utilisé par un autre article.`,
+        );
+      }
+    }
+  }
 
   if (errors.length > 0) return { ok: false, errors };
 
-  for (const payload of localePayloads) {
-    const dir = path.join(ARTICLES_ROOT, payload.locale);
-    fs.mkdirSync(dir, { recursive: true });
-
-    const target = path.join(dir, `${payload.slug}.mdx`);
-    const raw = matter.stringify(`${payload.body}\n`, payload.frontmatter);
-    const tmp = `${target}.tmp`;
-    fs.writeFileSync(tmp, raw, 'utf8');
-    fs.renameSync(tmp, target);
-  }
+  await prisma.$transaction(async (tx) => {
+    for (const payload of payloads) {
+      await tx.article.upsert({
+        where: {
+          translationKey_locale: { translationKey: input.key, locale: payload.locale },
+        },
+        create: payload.values,
+        update: payload.values,
+      });
+    }
+  });
 
   return { ok: true, key: input.key };
 }
 
-function slugFor(input: ArticleInput, locale: Locale): string {
-  const provided = locale === 'fr' ? input.frSlug.trim() : input.enSlug.trim();
-  if (provided) return provided;
-
-  const value = input[locale].title
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 70);
-  return value || input.key;
-}
-
-export function deleteArticle(key: string): boolean {
-  const pair = findArticlePair(key);
-  if (!pair) return false;
-
-  for (const locale of LOCALES) {
-    const entry = pair[locale];
-    if (entry && fs.existsSync(entry.file)) {
-      fs.rmSync(entry.file, { force: true });
-    }
-  }
-  return true;
+export async function deleteArticle(key: string): Promise<boolean> {
+  const result = await prisma.article.deleteMany({ where: { translationKey: key } });
+  return result.count > 0;
 }
 
 export function articleFields(entry: AdminArticleEntry | undefined): LocaleFields {
   return {
-    title: titleFromFile(entry),
-    summary: asString(entry?.data.summary),
-    seoTitle: asString((entry?.data.seo as { title?: unknown } | undefined)?.title),
-    seoDescription: asString(
-      (entry?.data.seo as { description?: unknown } | undefined)?.description,
-    ),
+    title: entry?.data.title ?? '',
+    summary: entry?.data.summary ?? '',
+    seoTitle: entry?.data.seo?.title ?? '',
+    seoDescription: entry?.data.seo?.description ?? '',
     body: entry?.body ?? '',
   };
 }
@@ -292,15 +319,13 @@ export function articleFields(entry: AdminArticleEntry | undefined): LocaleField
 export function entryMeta(entry: AdminArticleEntry | undefined) {
   return {
     slug: entry?.slug ?? '',
-    date: asString(entry?.data.date),
-    author: asString(entry?.data.author) || 'Équipe Af-consulting',
-    readingTime: Number(entry?.data.readingTime ?? 5),
-    image: asString(entry?.data.image),
-    imageAlt: asString(entry?.data.imageAlt),
-    categoryKey: asString(entry?.data.categoryKey),
+    date: entry?.data.date ?? '',
+    author: entry?.data.author || 'Équipe Af-consulting',
+    readingTime: entry?.data.readingTime ?? 5,
+    image: entry?.data.image ?? '',
+    imageAlt: entry?.data.imageAlt ?? '',
+    categoryKey: entry?.data.categoryKey ?? '',
     draft: entry?.data.draft === true,
     demo: entry?.data.demo !== false,
   };
 }
-
-export { clean };
