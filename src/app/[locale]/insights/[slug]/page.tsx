@@ -27,7 +27,7 @@ export function generateStaticParams() {
   return getDetailParams('articles');
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 /** Les titres éditoriaux portent déjà la marque : on évite un doublon au template. */
 function withoutBrand(title: string): string {

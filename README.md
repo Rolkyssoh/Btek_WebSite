@@ -72,6 +72,22 @@ liens vers les pages de thématique, et colonne latérale (thématiques, encart
 thématique sont prérendues (`/fr/blog/categorie/{key}`) et les articles restent
 des contenus de démonstration (`demo: true`).
 
+### Espace de gestion des articles (`/admin`)
+
+Un espace réservé à l'équipe éditoriale permet de gérer les articles du blog :
+
+- **liste** des articles avec statut (publié / brouillon / incomplet), langues, thématique et date ;
+- **création** d'un article bilingue (FR + EN) : titre, slug, résumé, titres/descriptions SEO, corps Markdown, image, texte alternatif, thématique, date, temps de lecture ;
+- **modification** des mêmes champs (le slug reste figé après création) ;
+- **brouillon** : un article en brouillon n'apparaît ni sur le blog, ni dans les insights, ni dans le sitemap ;
+- **publication / dépublication** par simple case à cocher ;
+- **suppression** avec confirmation, qui retire les versions FR et EN ;
+- validation Zod côté serveur et revalidation des pages publiques après chaque enregistrement.
+
+Accès : `http://localhost:3000/admin` (redirige vers `/admin/login`). Authentification par mot de passe unique (`ADMIN_PASSWORD`), session signée de 8 h. `/admin` est exclu du sitemap et interdit dans `robots.txt`.
+
+> **Stockage** : les articles sont écrits dans `content/articles/{fr,en}/*.mdx`, donc l'espace de gestion exige un système de fichiers **inscriptible** (poste local, serveur Node avec disque persistant). Sur Vercel, le système de fichiers est en lecture seule : pour une mise en production éditoriale, remplacer l'écriture disque par une base de données, des commits GitHub (API) ou un CMS headless. L'authentification mono-utilisateur convient à une démonstration ; pour plusieurs éditeurs, brancher un fournisseur d'identité (Auth.js/OIDC).
+
 ## Démarrage
 
 ```bash
@@ -92,6 +108,9 @@ Prérequis : Node ≥ 20.9, pnpm 11.
 | `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Destinataire et expéditeur des demandes. |
 | `CONTACT_RATE_LIMIT_MAX` / `CONTACT_RATE_LIMIT_WINDOW_MS` | Limitation de débit (défauts : 5 requêtes / 10 min / IP). |
 | `NEXT_PUBLIC_DEMO_CONTENT` | `1` (défaut) affiche les badges et mentions de démonstration ; passer à `0` après remplacement des contenus. |
+| `ADMIN_PASSWORD` | Mot de passe de l'espace `/admin`. Sans valeur, la connexion indique que l'espace n'est pas configuré. |
+| `ADMIN_SESSION_SECRET` | Secret de signature du cookie de session (recommandé, 32 octets aléatoires). |
+| `ADMIN_COOKIE_SECURE` | `1` en production HTTPS (cookie `Secure`). `0` en local. |
 
 ## Vérifications
 
@@ -101,12 +120,13 @@ pnpm test:contact   # 17 tests node:test : validation, honeypot, téléphone, ra
 pnpm check:content  # validation des seuls contenus
 powershell -File scripts/a11y.ps1    # 13 contrôles clavier / ARIA (nécessite Edge)
 powershell -File scripts/audit.ps1   # audit axe-core WCAG 2.2 AA + LCP/CLS/TBT (nécessite Edge)
+powershell -File scripts/admin-test.ps1  # parcours de gestion : connexion, création brouillon, publication, suppression (11 contrôles)
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
 **54 entrées validées**, **1 avertissement attendu** (identité légale de
-démonstration), audit axe-core **0 violation sur 19 pages**, LCP médian
-**144 ms**, **CLS 0**.
+démonstration), audit axe-core **0 violation sur 20 pages**, LCP médian
+**156 ms**, **CLS 0**, parcours de gestion **11/11**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -125,6 +145,7 @@ content/                     # contenus MDX versionnés (source éditoriale)
   legal/{fr,en}/             # mentions légales, confidentialité (publiées, identité de démonstration)
 src/
   app/[locale]/              # routes localisées (voir tableau ci-dessous)
+  app/admin/                 # espace de gestion des articles (hors localisation)
   app/api/contact/route.ts   # Route Handler du formulaire
   components/
     layout/                  # en-tête sticky + mega menus, pied de page, thème, langue
@@ -151,6 +172,7 @@ scripts/                     # validation de contenu, tests, captures d'écran
 | Insights | `/fr/insights` | `/en/insights` |
 | Blog | `/fr/blog` | `/en/blog` |
 | Blog — thématique | `/fr/blog/categorie/{key}` | `/en/blog/categorie/{key}` |
+| Gestion des articles (interne) | `/admin` (non localisé, exclu du sitemap et de l'indexation) | `/admin` |
 | Renfort d'ingénierie | `/fr/renfort-ingenierie` | `/en/engineering-staffing` |
 | Approche | `/fr/approche` | `/en/approach` |
 | À propos | `/fr/a-propos` | `/en/about` |
@@ -254,6 +276,7 @@ Captures 1440 px (et mobile 390 px) générées sur le build de production, dans
 | Cybersécurité | ![Cybersécurité](docs/captures/cybersecurite-fr.jpg) |
 | Blog | ![Blog](docs/captures/blog-fr.jpg) |
 | Blog — thématique | ![Blog thématique](docs/captures/blog-categorie-fr.jpg) |
+| Espace de gestion | ![Espace de gestion](docs/captures/admin-articles.jpg) |
 | Réalisations | retiré : page et contenu supprimés |
 | Approche | ![Approche](docs/captures/approche-fr.jpg) |
 | Renfort d'ingénierie | ![Renfort d'ingénierie](docs/captures/renfort-ingenierie-fr.jpg) |
@@ -280,6 +303,10 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
 
 - **Contenus de démonstration** : chiffres, références, coordonnées, statuts
   produits à remplacer (voir inventaire).
+- **Espace de gestion** : écriture des articles sur le disque local, donc
+  inutilisable tel quel sur un hébergement au système de fichiers en lecture
+  seule (Vercel) ; authentification mono-utilisateur, sans médias téléversés ni
+  aperçu brouillon côté public (voir section `/admin`).
 - **Identité légale de démonstration** : John Doe, Rabat, `john@email.com`,
   `0000000000`, hébergeur Vercel ; à remplacer par l'identité réelle (forme
   juridique, RC/ICE/IF, directeur de publication, juridiction) avant publication.
@@ -287,7 +314,7 @@ Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
   les vignettes Insights sont des agrandissements (source faible résolution).
   Voir `docs/assets.md`.
 - **Core Web Vitals / Lighthouse** : mesures de laboratoire relevées (LCP médian
-  124 ms, CLS 0, TBT 0 ms sur 19 pages) ; Lighthouse n'est pas disponible sur ce
+  156 ms, CLS 0, TBT 0 ms sur 20 pages) ; Lighthouse n'est pas disponible sur ce
   poste et les valeurs terrain (INP, 75ᵉ percentile) restent à mesurer après
   déploiement.
 - **Limitation de débit** en mémoire : suffisante pour V1 mono-instance ; à

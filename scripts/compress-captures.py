@@ -22,6 +22,7 @@ mapping = [
     ("p-insights-fr.png", "insights-fr.jpg", 1100),
     ("p-blog-fr.png", "blog-fr.jpg", 1100),
     ("p-blog-category-fr.png", "blog-categorie-fr.jpg", 1100),
+    ("p-admin-list.png", "admin-articles.jpg", 1100),
 ]
 
 total = 0

@@ -31,6 +31,7 @@ const pages = [
   { url: '/fr/insights', width: 1440 },
   { url: '/fr/blog', width: 1440 },
   { url: '/fr/blog/categorie/transformation-digitale', width: 1440 },
+  { url: '/admin/login', width: 1440 },
   { url: '/fr/mentions-legales', width: 1440 },
   { url: '/fr/page-inexistante', width: 1440 },
 ];

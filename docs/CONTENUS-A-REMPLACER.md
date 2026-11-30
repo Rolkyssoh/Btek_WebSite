@@ -7,7 +7,7 @@
 >
 > État au **30 novembre 2026** : `pnpm run check:content` → **54 entrées validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée).
 >
-> Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat), et une **page blog** groupée par thématique a été ajoutée avec 6 nouveaux articles de démonstration (9 articles au total). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
+> Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat), une **page blog** groupée par thématique a été ajoutée avec 6 nouveaux articles de démonstration (9 articles au total), et un **espace de gestion `/admin`** permet de créer, modifier, publier et supprimer les articles (brouillons compris). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
 
 ---
 

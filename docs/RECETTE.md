@@ -39,8 +39,8 @@ de ce poste de travail.
 | Contenus validés | **54 entrées** MDX, 0 erreur, 1 avertissement attendu (identité légale de démonstration) |
 | Tests du formulaire | **17 / 17** |
 | Contrôles clavier/ARIA | **13 / 13** |
-| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **19 pages, 0 violation** (0 critique, 0 sérieuse) |
-| Performance de laboratoire | LCP médian **144 ms** (108–192 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
+| Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **20 pages, 0 violation** (0 critique, 0 sérieuse) |
+| Performance de laboratoire | LCP médian **156 ms** (48–248 ms), **CLS 0**, **TBT 0 ms**, ressources ≤ 272 Ko |
 | Captures | 14 captures de recette, **0 erreur console**, **0 requête en échec** |
 | Responsive | 320 / 390 / 768 / 1440 px : `scrollWidth = viewport`, aucun débordement horizontal |
 | Hiérarchie de titres | **1 seul `<h1>`** par page (vérifié sur chaque capture) |
@@ -63,21 +63,22 @@ de ce poste de travail.
 `powershell -File scripts/audit.ps1` injecte `axe-core` 4.10.3 dans chaque page
 et applique les règles **wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa** :
 
-- **19 pages auditées** (accueil FR/EN et mobile, blog et page de thématique, pages de contenu dont
+- **20 pages auditées** (accueil FR/EN et mobile, blog et page de thématique, connexion `/admin`, pages de contenu dont
   Cybersécurité, pages Approche et Renfort d'ingénierie, 404 localisée) ;
 - **0 violation** après correction (contrastes des tokens, listes de définitions) ;
 - mesures de performance relevées dans le même passage.
 
 | Page | LCP (ms) | CLS | TBT (ms) |
 | --- | --- | --- | --- |
-| `/fr` (1440) | 148 | 0 | 0 |
-| `/fr` (390) | 148 | 0 | 0 |
-| `/en` | 160 | 0 | 0 |
-| `/fr/blog` | 128 | 0 | 0 |
-| `/fr/approche` | 192 | 0 | 0 |
+| `/fr` (1440) | 248 | 0 | 0 |
+| `/fr` (390) | 144 | 0 | 0 |
+| `/en` | 184 | 0 | 0 |
+| `/fr/blog` | 112 | 0 | 0 |
+| `/fr/approche` | 148 | 0 | 0 |
 | `/fr/renfort-ingenierie` | 132 | 0 | 0 |
-| `/fr/contact` | 184 | 0 | 0 |
-| médiane des 19 pages | **144** | **0** | **0** |
+| `/fr/contact` | 168 | 0 | 0 |
+| `/admin/login` | 48 | 0 | 0 |
+| médiane des 20 pages | **156** | **0** | **0** |
 
 Objectifs du CDC (§14) : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 — les mesures de
 laboratoire sont très en dessous ; l'INP n'est pas mesurable sans interactions
@@ -101,6 +102,25 @@ build de production, écran par écran :
 | Afrique et international | Hero (mention explicite), bandeau « Ancrés en Afrique, tournés vers le monde », page À propos | Texte présent dès le premier écran (plus seulement visuel) |
 | Ton cabinet (et non agence) | Vocabulaire décision/risque/gouvernance, CTA « Demander un cadrage », « Prendre rendez-vous » | Relecture FR/EN des pages d'accueil, approche, contact |
 
+### Espace de gestion des articles
+
+| Contrôle | Résultat |
+| --- | --- |
+| Accès protégé (redirection vers `/admin/login`) | ✅ |
+| Connexion avec le mot de passe configuré | ✅ |
+| Création d'un article bilingue (fichiers FR + EN écrits) | ✅ |
+| Création par défaut en brouillon | ✅ |
+| Brouillon invisible sur le blog public | ✅ |
+| Publication : drapeau `draft` retiré, article visible sur le blog après revalidation | ✅ |
+| Suppression : fichiers FR et EN retirés, article retiré du blog | ✅ |
+| Déconnexion : accès de nouveau protégé | ✅ |
+
+Parcours automatisé : `scripts/admin-test.ps1` → **11/11 contrôles**. L'espace
+est exclu du sitemap, interdit dans `robots.txt`, et sa page de connexion est
+auditée avec le reste du site. Limites : authentification mono-utilisateur,
+écriture disque (pas de persistance sur un hébergement en lecture seule), pas de
+téléversement de médias ni d'aperçu public des brouillons.
+
 ### SEO vérifié sur les fiches
 
 - `canonical` absolu correct sur les 66 pages, y compris les fiches et le blog.
@@ -118,7 +138,7 @@ build de production, écran par écran :
 | --- | --- | --- | --- |
 | AC-01 | Toutes les routes P0 existent en FR et EN, sans liens cassés | ✅ | 68 URLs canoniques en 200, 75 liens vérifiés, 0 cassé (crawl) |
 | AC-02 | Changement de langue conserve la page équivalente | ✅ | Sélecteur vérifié FR→EN et EN→FR sur fiches (slugs traduits) ; 12/12 contrôles ARIA |
-| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 19 pages |
+| AC-03 | Thème persiste et ne compromet pas le contraste | ✅ | Bascule + persistance après rechargement (localStorage, sans flash) ; thème sombre capturé ; **audit axe-core : 0 violation de contraste** sur 20 pages |
 | AC-04 | À 320, 768 et 1440 px, aucun chevauchement ni débordement | ✅ | Mesures `scrollWidth = clientWidth` à 320, 390, 768 et 1440 ; captures des 9 pages |
 | AC-05 | Menu utilisable au clavier, fermeture et restitution du focus | ✅ | Menu desktop (ouverture Entrée, fermeture Échap, focus conservé), menu mobile (ouverture/fermeture, focus, corps verrouillé, animation Motion désactivée si `prefers-reduced-motion`), lien d'évitement |
 | AC-06 | Formulaire invalide : erreurs explicites, aucun envoi | ✅ | 422 serveur, 6 champs `aria-invalid` + `aria-describedby` côté client, aucun envoi |
