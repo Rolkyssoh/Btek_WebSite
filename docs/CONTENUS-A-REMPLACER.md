@@ -1,7 +1,7 @@
 # Contenus à remplacer avant publication
 
 > Inventaire opérationnel des contenus de démonstration, placeholders et données à obtenir
-> avant la mise en ligne du site Af-consulting (CDC §18, critères AC-11 et AC-12).
+> avant la mise en ligne du site BANTU-TEK (CDC §18, critères AC-11 et AC-12).
 >
 > Dernière revue : **24 novembre 2026** · Périmètre : `af-consulting-next/` · Chemins relatifs à la racine du projet.
 >
@@ -74,9 +74,9 @@ Action attendue, pour chaque étude : soit obtenir les autorisations et les chif
 
 | Article (`translationKey`) | Fichiers FR / EN | Date | Catégorie | Auteur | Lecture | À confirmer |
 |---|---|---|---|---|---|---|
-| 5 leviers pour réussir sa transformation digitale en Afrique (`5-leviers-transformation-digitale`) | `5-leviers-transformation-digitale-afrique.mdx` / `five-levers-digital-transformation-africa.mdx` | 2025-01-16 | Transformation digitale / Digital transformation | Équipe Af-consulting / Af-consulting editorial team | 5 min | Auteur réel, date, catégorie |
-| IA en Afrique : opportunités concrètes et facteurs de succès (`ia-afrique-opportunites`) | `ia-afrique-opportunites.mdx` / `ai-africa-opportunities.mdx` | 2025-01-09 | IA & Data / AI & Data | Équipe Af-consulting / Af-consulting editorial team | 7 min | Auteur réel, date, catégorie |
-| Cybersécurité : 4 priorités pour les entreprises africaines en 2025 (`cybersecurite-priorites`) | `cybersecurite-priorites-entreprises-africaines.mdx` / `cybersecurity-priorities-african-businesses.mdx` | 2025-01-06 | Cybersécurité / Cybersecurity | Équipe Af-consulting / Af-consulting editorial team | 5 min | Auteur réel, date, catégorie |
+| 5 leviers pour réussir sa transformation digitale en Afrique (`5-leviers-transformation-digitale`) | `5-leviers-transformation-digitale-afrique.mdx` / `five-levers-digital-transformation-africa.mdx` | 2025-01-16 | Transformation digitale / Digital transformation | Équipe BANTU-TEK / BANTU-TEK editorial team | 5 min | Auteur réel, date, catégorie |
+| IA en Afrique : opportunités concrètes et facteurs de succès (`ia-afrique-opportunites`) | `ia-afrique-opportunites.mdx` / `ai-africa-opportunities.mdx` | 2025-01-09 | IA & Data / AI & Data | Équipe BANTU-TEK / BANTU-TEK editorial team | 7 min | Auteur réel, date, catégorie |
+| Cybersécurité : 4 priorités pour les entreprises africaines en 2025 (`cybersecurite-priorites`) | `cybersecurite-priorites-entreprises-africaines.mdx` / `cybersecurity-priorities-african-businesses.mdx` | 2025-01-06 | Cybersécurité / Cybersecurity | Équipe BANTU-TEK / BANTU-TEK editorial team | 5 min | Auteur réel, date, catégorie |
 
 Les articles ne sont plus chargés depuis `content/` : ils vivent en base PostgreSQL (une ligne par langue) et sont édités dans `/admin`. Les fichiers listés ci-dessous sont conservés comme **fixtures de démonstration** dans `prisma/seed/articles/{fr,en}/` et servent au seed initial (`pnpm db:seed`).
 
@@ -142,7 +142,7 @@ Aucun chiffre n'est codé en dur dans ces textes (pas de compteur « projets ré
 
 | Donnée | Valeur actuelle | Emplacement | Action |
 |---|---|---|---|
-| E-mail de contact | `contact@af-consulting.com` | `src/components/layout/site-footer.tsx` (bloc contact) ; `.env.example` → `CONTACT_TO_EMAIL` ; `CONTACT_FROM_EMAIL=site@af-consulting.com` | Remplacer par l'adresse réelle et authentifier le domaine d'envoi |
+| E-mail de contact | `contact@bantu-tek.com` | `src/components/layout/site-footer.tsx` (bloc contact) ; `.env.example` → `CONTACT_TO_EMAIL` ; `CONTACT_FROM_EMAIL=site@bantu-tek.com` | Remplacer par l'adresse réelle et authentifier le domaine d'envoi |
 | Téléphone | `+225 27 22 00 00 00` (`tel:+2252722000000`) | `src/components/layout/site-footer.tsx` | Remplacer par le numéro réel |
 | Adresse / siège | `Abidjan, Côte d'Ivoire` | `src/components/layout/site-footer.tsx` ; messages : `contact.address` (« Siège (Afrique de l'Ouest) »), `contact.addressLine`, `contact.addressNote` | Confirmer l'adresse du siège (et le pays) |
 | Réseaux sociaux | `https://www.linkedin.com`, `https://www.youtube.com`, `https://x.com` (racines de plateformes) | `src/components/layout/site-footer.tsx` (bloc « SocialLink ») | Remplacer par les profils réels ou retirer les icônes |
@@ -150,7 +150,7 @@ Aucun chiffre n'est codé en dur dans ces textes (pas de compteur « projets ré
 | Téléphone d'exemple (formulaire) | `+212 6 12 34 56 78` | messages : `contact.fields.phonePlaceholder`, `formErrors.phoneInvalid` | Remplacer par un format d'exemple neutre ou réel |
 | Fourchettes de budget | FR en MAD (ex. « Moins de 50 000 MAD ») / EN en euros (« Under €5,000 ») | messages : `contact.options.budget1` à `budget4` | **Incohérence à trancher** : une seule devise et des montants cohérents dans les deux langues |
 | Positionnement géographique | Footer : Abidjan ; FAQ : « Nous intervenons en priorité au Maroc et en Afrique francophone » | `site-footer.tsx` ; messages : `contact.faq.q2` / `a2` ; `brand.description` | Harmoniser avec la cible réelle (CDC §02 : Maroc et Afrique francophone en priorité) |
-| URL publique du site | `NEXT_PUBLIC_SITE_URL=https://www.af-consulting.com` | `.env.example` ; utilisée par `src/lib/seo.tsx` (canonical, hreflang, sitemap, Open Graph) | Remplacer par le domaine définitif ; aucun fichier `.env.local` n'existe aujourd'hui |
+| URL publique du site | `NEXT_PUBLIC_SITE_URL=https://www.bantu-tek.com` | `.env.example` ; utilisée par `src/lib/seo.tsx` (canonical, hreflang, sitemap, Open Graph) | Remplacer par le domaine définitif ; aucun fichier `.env.local` n'existe aujourd'hui |
 | Notes affichées | `footer.verifiedNote`, `footer.demoNotice`, `contact.demoFields`, `legal.placeholderNotice` | messages | Ces mentions disparaissent avec `NEXT_PUBLIC_DEMO_CONTENT=0` (sauf `legal.placeholderNotice`, liée aux pages légales) |
 
 ---
@@ -195,9 +195,9 @@ Le logo (`src/components/brand/logo.tsx`, monogramme « AF » exploratoire) et l
 
 | Élément | Valeur actuelle (provisoire) | Emplacement | Action |
 |---|---|---|---|
-| Nom de marque | `Af-consulting` — nom provisoire selon le CDC §01 | `src/i18n/messages/*` → `brand.name`, `meta.siteName` ; `src/components/brand/logo.tsx` ; copyright du footer ; titres SEO des 48 fiches MDX ; noms d'auteur des articles | Arrêter le nom définitif, vérifier sa disponibilité juridique et le domaine, puis mettre à jour ces occurrences |
-| Domaine | `https://www.af-consulting.com` | `.env.example` → `NEXT_PUBLIC_SITE_URL` | Remplacer par le domaine définitif |
-| Adresses e-mail | `contact@af-consulting.com`, `site@af-consulting.com` | `.env.example`, `site-footer.tsx` | Remplacer par les adresses réelles du domaine définitif |
+| Nom de marque | `BANTU-TEK` — nom provisoire selon le CDC §01 | `src/i18n/messages/*` → `brand.name`, `meta.siteName` ; `src/components/brand/logo.tsx` ; copyright du footer ; titres SEO des 48 fiches MDX ; noms d'auteur des articles | Arrêter le nom définitif, vérifier sa disponibilité juridique et le domaine, puis mettre à jour ces occurrences |
+| Domaine | `https://www.bantu-tek.com` | `.env.example` → `NEXT_PUBLIC_SITE_URL` | Remplacer par le domaine définitif |
+| Adresses e-mail | `contact@bantu-tek.com`, `site@bantu-tek.com` | `.env.example`, `site-footer.tsx` | Remplacer par les adresses réelles du domaine définitif |
 | Logo / favicon | Monogramme « AF » exploratoire, `src/app/icon.svg` | `src/components/brand/logo.tsx`, `src/app/icon.svg` | Livrer le logo définitif |
 | Signature | `Technology. Strategy. Impact.` | `src/i18n/messages/*` → `brand.tagline` ; titre de site dans `src/app/[locale]/layout.tsx` | Valider la signature |
 | Signature longue FR / EN | « Nous conseillons. Nous construisons. Nous transformons. » / « We advise. We build. We transform. » | `src/content/pages/home.ts` (hero) | Valider ou remplacer dans les deux langues |

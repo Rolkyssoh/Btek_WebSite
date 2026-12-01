@@ -45,7 +45,7 @@ async function main() {
         readingTime: data.readingTime,
         image: data.image,
         imageAlt: data.imageAlt,
-        seoTitle: data.seo?.title ?? `${data.title} | Af-consulting`,
+        seoTitle: data.seo?.title ?? `${data.title} | BANTU-TEK`,
         seoDescription: data.seo?.description ?? data.summary,
         demo: data.demo !== false,
         draft: data.draft === true,

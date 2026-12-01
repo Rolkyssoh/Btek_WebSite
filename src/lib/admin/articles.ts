@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { BLOG_CATEGORIES } from '@/content/categories';
 import type { Locale } from '@/content/schema';
 import { prisma } from '@/lib/prisma';
+import { rebrandLegacyText } from '@/lib/brand';
 
 /**
  * Accès base de données aux articles pour l'espace de gestion.
@@ -117,12 +118,15 @@ function toEntry(row: {
     locale: row.locale as Locale,
     slug: row.slug,
     data: {
-      title: row.title,
-      summary: row.summary,
-      seo: { title: row.seoTitle, description: row.seoDescription },
+      title: rebrandLegacyText(row.title),
+      summary: rebrandLegacyText(row.summary),
+      seo: {
+        title: rebrandLegacyText(row.seoTitle),
+        description: rebrandLegacyText(row.seoDescription),
+      },
       date: row.date.toISOString().slice(0, 10),
       categoryKey: row.categoryKey,
-      author: row.author,
+      author: rebrandLegacyText(row.author),
       readingTime: row.readingTime,
       image: row.image,
       imageAlt: row.imageAlt,
@@ -130,7 +134,7 @@ function toEntry(row: {
       demo: row.demo,
       translationKey: row.translationKey,
     },
-    body: row.body,
+    body: rebrandLegacyText(row.body),
   };
 }
 
@@ -237,7 +241,7 @@ export async function saveArticle(input: ArticleInput): Promise<SaveResult> {
     const title = fields.title.trim();
     const summary = fields.summary.trim();
     const body = fields.body.trim();
-    const seoTitle = (fields.seoTitle.trim() || `${title} | Af-consulting`).slice(0, 70);
+    const seoTitle = (fields.seoTitle.trim() || `${title} | BANTU-TEK`).slice(0, 70);
     const seoDescription = (fields.seoDescription.trim() || summary).slice(0, 170);
 
     if (title.length < 3) errors.push(`${locale.toUpperCase()} · Titre : au moins 3 caractères.`);
@@ -320,7 +324,7 @@ export function entryMeta(entry: AdminArticleEntry | undefined) {
   return {
     slug: entry?.slug ?? '',
     date: entry?.data.date ?? '',
-    author: entry?.data.author || 'Équipe Af-consulting',
+    author: entry?.data.author || 'Équipe BANTU-TEK',
     readingTime: entry?.data.readingTime ?? 5,
     image: entry?.data.image ?? '',
     imageAlt: entry?.data.imageAlt ?? '',

@@ -21,12 +21,12 @@ const LEGAL_COPY: Record<Locale, { title: string; description: string }> = {
   fr: {
     title: 'Politique de confidentialité',
     description:
-      'Données collectées, finalités, durées de conservation, sous-traitants et droits des personnes : la politique de confidentialité du site Af-consulting.',
+      'Données collectées, finalités, durées de conservation, sous-traitants et droits des personnes : la politique de confidentialité du site BANTU-TEK.',
   },
   en: {
     title: 'Privacy policy',
     description:
-      'Data collected, purposes, retention periods, processors and individual rights: the Af-consulting privacy policy.',
+      'Data collected, purposes, retention periods, processors and individual rights: the BANTU-TEK privacy policy.',
   },
 };
 
@@ -48,10 +48,10 @@ function formatUpdatedAt(value: string | undefined, locale: Locale): string | un
   });
 }
 
-/** Le gabarit racine ajoute déjà « | Af-consulting » au titre. */
+/** Le gabarit racine ajoute déjà « | BANTU-TEK » au titre. */
 function metadataTitle(entryTitle: string | undefined, fallback: string): string {
   if (!entryTitle) return fallback;
-  return entryTitle.replace(/\s*\|\s*Af-consulting\s*$/i, '').trim() || fallback;
+  return entryTitle.replace(/\s*\|\s*BANTU-TEK\s*$/i, '').trim() || fallback;
 }
 
 export async function generateMetadata({

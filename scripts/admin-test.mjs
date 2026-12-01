@@ -22,7 +22,7 @@ const prisma = new PrismaClient();
 
 const base = process.argv[2] ?? 'http://127.0.0.1:3100';
 const port = Number(process.argv[3] ?? 9337);
-const password = process.env.ADMIN_PASSWORD ?? 'af-consulting';
+const password = process.env.ADMIN_PASSWORD ?? 'bantu-tek';
 const key = 'article-test-gestion';
 
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);

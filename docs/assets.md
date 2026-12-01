@@ -1,6 +1,6 @@
 # Assets visuels — extraction depuis les maquettes
 
-Bibliothèque d'images du site vitrine Af-consulting. Tous les visuels sont **extraits des 7
+Bibliothèque d'images du site vitrine BANTU-TEK. Tous les visuels sont **extraits des 7
 maquettes desktop de démonstration** fournies par le client, puis recadrés, montés en
 résolution et documentés ici.
 
@@ -105,7 +105,7 @@ visuels d'articles en haute résolution (AC-11).
 
 | Fichier | Maquette source | Zone de découpe | Dimensions | Poids | Ratio | Usage |
 | --- | --- | --- | --- | --- | --- | --- |
-| `apropos/founder.jpg` | mockup 06 | `(40, 606, 207, 815)` | 640 × 801 | 66 Ko | 4:5 | Portrait du fondateur, section « L'histoire d'Af-consulting » |
+| `apropos/founder.jpg` | mockup 06 | `(40, 606, 207, 815)` | 640 × 801 | 66 Ko | 4:5 | Portrait du fondateur, section « L'histoire d'BANTU-TEK » |
 
 Recadrage portrait 4:5 dans la photo pleine hauteur de la maquette 06, avec de l'air au-dessus de
 la tête ; la découpe évite la zone de fond de page en haut à gauche.

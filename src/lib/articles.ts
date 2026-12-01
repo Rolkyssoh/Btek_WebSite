@@ -1,5 +1,6 @@
 import type { Article as PrismaArticle } from '@prisma/client';
 import { BLOG_CATEGORIES, blogCategoryLabel } from '@/content/categories';
+import { rebrandLegacyText } from './brand';
 import type { Locale } from '@/content/schema';
 import { prisma } from './prisma';
 
@@ -45,21 +46,24 @@ export function toArticleView(row: PrismaArticle): ArticleView {
     collection: 'articles',
     locale,
     source: `db:article:${row.id}`,
-    body: row.body,
+    body: rebrandLegacyText(row.body),
     data: {
-      title: row.title,
+      title: rebrandLegacyText(row.title),
       slug: row.slug,
       translationKey: row.translationKey,
       locale,
       date: row.date.toISOString().slice(0, 10),
       category: blogCategoryLabel(row.categoryKey, locale),
       categoryKey: row.categoryKey,
-      author: row.author,
+      author: rebrandLegacyText(row.author),
       readingTime: row.readingTime,
       image: row.image,
       imageAlt: row.imageAlt,
-      summary: row.summary,
-      seo: { title: row.seoTitle, description: row.seoDescription },
+      summary: rebrandLegacyText(row.summary),
+      seo: {
+        title: rebrandLegacyText(row.seoTitle),
+        description: rebrandLegacyText(row.seoDescription),
+      },
       demo: row.demo,
       draft: row.draft,
       updatedAt: row.updatedAt.toISOString().slice(0, 10),

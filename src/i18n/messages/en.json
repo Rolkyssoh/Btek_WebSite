@@ -1,12 +1,12 @@
 {
   "brand": {
-    "name": "Af-consulting",
+    "name": "BANTU-TEK",
     "tagline": "Technology. Strategy. Impact.",
     "description": "Technology consulting and delivery firm: digital strategy, software engineering, automation and digital products."
   },
   "meta": {
-    "siteName": "Af-consulting",
-    "defaultDescription": "Af-consulting helps African organisations transform: strategic consulting, software engineering, automation and digital products. Rooted in Africa, built for the world."
+    "siteName": "BANTU-TEK",
+    "defaultDescription": "BANTU-TEK helps African organisations transform: strategic consulting, software engineering, automation and digital products. Rooted in Africa, built for the world."
   },
   "nav": {
     "label": "Main navigation",
@@ -87,7 +87,7 @@
       "privacy": "Privacy",
       "cookies": "Cookies"
     },
-    "copyright": "© {year} Af-consulting. All rights reserved.",
+    "copyright": "© {year} BANTU-TEK. All rights reserved.",
     "demoNotice": "Demo site: content, figures and contact details are provisional and must be replaced before publication.",
     "newsletter": {
       "title": "Stay informed",
@@ -125,7 +125,7 @@
       "messagePlaceholder": "Describe your need, goals, context and anything useful…",
       "privacy": "I have read the privacy policy and agree that my data may be used to process my request.",
       "privacyLink": "Privacy policy",
-      "marketing": "I would like to receive news from Af-consulting (optional)."
+      "marketing": "I would like to receive news from BANTU-TEK (optional)."
     },
     "options": {
       "serviceConseil": "Consulting and strategy",

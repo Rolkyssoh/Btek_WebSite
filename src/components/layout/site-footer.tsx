@@ -27,7 +27,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
       <div className="container-page relative pb-8 pt-14">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr_1fr_1.05fr]">
           <div>
-            <Link href={localizedHref(locale, pagePaths.home)} aria-label="Af-consulting" className="inline-flex">
+            <Link href={localizedHref(locale, pagePaths.home)} aria-label="BANTU-TEK" className="inline-flex">
               <Logo variant="mono-light" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">{t('about')}</p>
@@ -90,8 +90,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <a className="transition-colors hover:text-white" href="mailto:contact@af-consulting.com">
-                  contact@af-consulting.com
+                <a className="transition-colors hover:text-white" href="mailto:contact@bantu-tek.com">
+                  contact@bantu-tek.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

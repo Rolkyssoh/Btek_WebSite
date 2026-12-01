@@ -7,7 +7,7 @@ import type { Locale } from '@/content/schema';
  * Open Graph, images de partage, JSON-LD selon le contenu réel.
  */
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.af-consulting.com').replace(
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.bantu-tek.com').replace(
   /\/$/,
   '',
 );
@@ -131,7 +131,7 @@ export function articleJsonLd(input: {
     datePublished: input.date,
     dateModified: input.date,
     author: { '@type': 'Organization', name: input.author },
-    publisher: { '@type': 'Organization', name: 'Af-consulting' },
+    publisher: { '@type': 'Organization', name: 'BANTU-TEK' },
     mainEntityOfPage: `${SITE_URL}/${input.locale}${input.path}`,
     ...(input.image ? { image: `${SITE_URL}${input.image}` } : {}),
     inLanguage: input.locale === 'fr' ? 'fr-FR' : 'en-US',

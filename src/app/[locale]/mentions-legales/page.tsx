@@ -21,12 +21,12 @@ const LEGAL_COPY: Record<Locale, { title: string; description: string }> = {
   fr: {
     title: 'Mentions légales',
     description:
-      'Éditeur, hébergement, propriété intellectuelle et droit applicable : les mentions légales du site Af-consulting, à compléter avant publication.',
+      'Éditeur, hébergement, propriété intellectuelle et droit applicable : les mentions légales du site BANTU-TEK, à compléter avant publication.',
   },
   en: {
     title: 'Legal notice',
     description:
-      'Publisher, hosting, intellectual property and applicable law: the Af-consulting legal notice, to be completed before publication.',
+      'Publisher, hosting, intellectual property and applicable law: the BANTU-TEK legal notice, to be completed before publication.',
   },
 };
 
@@ -48,10 +48,10 @@ function formatUpdatedAt(value: string | undefined, locale: Locale): string | un
   });
 }
 
-/** Le gabarit racine ajoute déjà « | Af-consulting » au titre. */
+/** Le gabarit racine ajoute déjà « | BANTU-TEK » au titre. */
 function metadataTitle(entryTitle: string | undefined, fallback: string): string {
   if (!entryTitle) return fallback;
-  return entryTitle.replace(/\s*\|\s*Af-consulting\s*$/i, '').trim() || fallback;
+  return entryTitle.replace(/\s*\|\s*BANTU-TEK\s*$/i, '').trim() || fallback;
 }
 
 export async function generateMetadata({

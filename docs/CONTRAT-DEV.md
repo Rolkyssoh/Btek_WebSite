@@ -1,4 +1,4 @@
-# Contrat de développement — pages internes Af-consulting
+# Contrat de développement — pages internes BANTU-TEK
 
 Document de référence pour les développeurs des pages internes. Il décrit les
 conventions, les composants partagés et les garde-fous à respecter. Le socle

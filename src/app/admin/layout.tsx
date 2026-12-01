@@ -5,7 +5,7 @@ import { isAdmin } from '@/lib/admin/auth';
 import { logoutAction } from './login/actions';
 
 export const metadata: Metadata = {
-  title: 'Gestion des articles — Af-consulting',
+  title: 'Gestion des articles — BANTU-TEK',
   robots: { index: false, follow: false },
 };
 
@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Link href="/admin/articles" className="font-display text-sm font-semibold text-ink">
-                  Af-consulting · Gestion
+                  BANTU-TEK · Gestion
                 </Link>
                 <nav aria-label="Navigation de gestion" className="flex items-center gap-4 text-sm">
                   <Link href="/admin/articles" className="text-ink-soft hover:text-brand">

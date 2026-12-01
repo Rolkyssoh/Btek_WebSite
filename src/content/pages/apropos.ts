@@ -58,15 +58,15 @@ export type AproposCopy = {
 export const aproposCopy: Record<Locale, AproposCopy> = {
   fr: {
     meta: {
-      title: 'À propos d’Af-consulting : mission et valeurs',
+      title: 'À propos d’BANTU-TEK : mission et valeurs',
       description:
-        'Découvrez la mission, la vision, les valeurs et la trajectoire d’Af-consulting, cabinet de conseil et de réalisation technologique ancré en Afrique.',
+        'Découvrez la mission, la vision, les valeurs et la trajectoire d’BANTU-TEK, cabinet de conseil et de réalisation technologique ancré en Afrique.',
     },
     hero: {
-      eyebrow: 'À propos d’Af-consulting',
+      eyebrow: 'À propos d’BANTU-TEK',
       title: 'Ancrés en Afrique.',
       accent: 'Tournés vers le monde.',
-      lead: "Af-consulting est un cabinet de conseil et de réalisation technologique qui accompagne les organisations africaines et internationales dans leur transformation digitale, en combinant une expertise de haut niveau, une compréhension fine des réalités africaines et une vision résolument tournée vers l’impact global.",
+      lead: "BANTU-TEK est un cabinet de conseil et de réalisation technologique qui accompagne les organisations africaines et internationales dans leur transformation digitale, en combinant une expertise de haut niveau, une compréhension fine des réalités africaines et une vision résolument tournée vers l’impact global.",
       secondary: { label: 'Découvrir nos expertises' },
     },
     axes: [
@@ -113,15 +113,15 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
     },
     history: {
       eyebrow: 'Notre histoire',
-      title: 'L’histoire d’Af-consulting',
+      title: 'L’histoire d’BANTU-TEK',
       paragraphs: [
-        "Af-consulting est née d’une conviction simple : l’Afrique dispose d’un potentiel immense, et la technologie est l’un des leviers les plus puissants pour le libérer.",
+        "BANTU-TEK est née d’une conviction simple : l’Afrique dispose d’un potentiel immense, et la technologie est l’un des leviers les plus puissants pour le libérer.",
         "Fondée par des experts passionnés de conseil et de numérique, l’entreprise a pour ambition de mettre une expertise de niveau international au service des défis et des opportunités du continent, tout en construisant des ponts durables avec le reste du monde.",
       ],
       founderLabel: 'Le fondateur',
-      founderRole: 'Fondateur & Directeur Général, Af-consulting',
+      founderRole: 'Fondateur & Directeur Général, BANTU-TEK',
       imageAlt:
-        'Portrait du fondateur d’Af-consulting dans un cadre professionnel (photo de démonstration)',
+        'Portrait du fondateur d’BANTU-TEK dans un cadre professionnel (photo de démonstration)',
     },
     positioning: {
       eyebrow: 'Notre positionnement',
@@ -140,7 +140,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           period: '2018',
           icon: 'rocket',
           title: 'La fondation',
-          body: "Création d’Af-consulting avec la volonté d’accompagner la transformation digitale en Afrique.",
+          body: "Création d’BANTU-TEK avec la volonté d’accompagner la transformation digitale en Afrique.",
         },
         {
           period: '2020 – 2022',
@@ -165,7 +165,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
     reasons: {
       eyebrow: 'Pourquoi nous faire confiance ?',
       title: 'Les bonnes raisons de choisir',
-      accent: 'Af-consulting',
+      accent: 'BANTU-TEK',
       items: [
         {
           icon: 'shield-check',
@@ -199,15 +199,15 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
   },
   en: {
     meta: {
-      title: 'About Af-consulting: mission and values',
+      title: 'About BANTU-TEK: mission and values',
       description:
-        'Discover the mission, vision, values and journey of Af-consulting, a technology consulting and delivery firm rooted in Africa and built for the world.',
+        'Discover the mission, vision, values and journey of BANTU-TEK, a technology consulting and delivery firm rooted in Africa and built for the world.',
     },
     hero: {
-      eyebrow: 'About Af-consulting',
+      eyebrow: 'About BANTU-TEK',
       title: 'Rooted in Africa.',
       accent: 'Built for the World.',
-      lead: 'Af-consulting is a technology consulting and delivery firm supporting African and international organisations through digital transformation, combining senior expertise, a deep understanding of African realities and a vision firmly focused on global impact.',
+      lead: 'BANTU-TEK is a technology consulting and delivery firm supporting African and international organisations through digital transformation, combining senior expertise, a deep understanding of African realities and a vision firmly focused on global impact.',
       secondary: { label: 'Explore our expertise' },
     },
     axes: [
@@ -254,14 +254,14 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
     },
     history: {
       eyebrow: 'Our story',
-      title: 'The Af-consulting story',
+      title: 'The BANTU-TEK story',
       paragraphs: [
-        'Af-consulting was born from a simple conviction: Africa holds immense potential, and technology is one of the most powerful levers to unlock it.',
+        'BANTU-TEK was born from a simple conviction: Africa holds immense potential, and technology is one of the most powerful levers to unlock it.',
         'Founded by experts passionate about consulting and technology, the firm aims to bring world-class expertise to the continent’s challenges and opportunities while building durable bridges with the rest of the world.',
       ],
       founderLabel: 'The founder',
-      founderRole: 'Founder & Chief Executive Officer, Af-consulting',
-      imageAlt: 'Portrait of the Af-consulting founder in a professional setting (demo photo)',
+      founderRole: 'Founder & Chief Executive Officer, BANTU-TEK',
+      imageAlt: 'Portrait of the BANTU-TEK founder in a professional setting (demo photo)',
     },
     positioning: {
       eyebrow: 'Our positioning',
@@ -279,7 +279,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           period: '2018',
           icon: 'rocket',
           title: 'The foundation',
-          body: 'Af-consulting is created with the ambition to support digital transformation in Africa.',
+          body: 'BANTU-TEK is created with the ambition to support digital transformation in Africa.',
         },
         {
           period: '2020 – 2022',
@@ -304,7 +304,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
     reasons: {
       eyebrow: 'Why trust us?',
       title: 'Good reasons to choose',
-      accent: 'Af-consulting',
+      accent: 'BANTU-TEK',
       items: [
         {
           icon: 'shield-check',

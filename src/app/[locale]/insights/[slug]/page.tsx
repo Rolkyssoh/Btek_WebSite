@@ -30,7 +30,7 @@ export const dynamic = 'force-dynamic';
 
 /** Les titres éditoriaux portent déjà la marque : on évite un doublon au template. */
 function withoutBrand(title: string): string {
-  return title.replace(/\s*\|\s*Af-consulting\s*$/i, '');
+  return title.replace(/\s*\|\s*BANTU-TEK\s*$/i, '');
 }
 
 export async function generateMetadata({

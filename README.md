@@ -1,6 +1,6 @@
-# Af-consulting — site vitrine
+# BANTU-TEK — site vitrine
 
-Site vitrine B2B bilingue français/anglais du cabinet technologique **Af-consulting**
+Site vitrine B2B bilingue français/anglais du cabinet technologique **BANTU-TEK**
 (« We advise. We build. We transform. »), conforme au **cahier des charges v2**
 (`Cahier_des_charges_v2.docx`, décision technique §18 du 24/11/2026) et aux
 **7 maquettes desktop** fournies.
@@ -129,7 +129,7 @@ Prérequis : Node ≥ 20.9, pnpm 11, **PostgreSQL** accessible via `DATABASE_URL
 
 | Variable | Rôle |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | URL publique (canonical, sitemap, OG). Défaut : `https://www.af-consulting.com` |
+| `NEXT_PUBLIC_SITE_URL` | URL publique (canonical, sitemap, OG). Défaut : `https://www.bantu-tek.com` |
 | `RESEND_API_KEY` | Clé Resend. **Absente** : le formulaire fonctionne, la demande est journalisée sans données personnelles et la réponse reste un succès. |
 | `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Destinataire et expéditeur des demandes. |
 | `CONTACT_RATE_LIMIT_MAX` / `CONTACT_RATE_LIMIT_WINDOW_MS` | Limitation de débit (défauts : 5 requêtes / 10 min / IP). |

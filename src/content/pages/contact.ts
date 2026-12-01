@@ -47,7 +47,7 @@ export const contactPageCopy: Record<Locale, ContactPageCopy> = {
     meta: {
       title: 'Contact : parlons de votre projet digital',
       description:
-        'Échangeons sur votre projet de transformation digitale : formulaire, coordonnées, questions fréquentes et rendez-vous avec les experts Af-consulting.',
+        'Échangeons sur votre projet de transformation digitale : formulaire, coordonnées, questions fréquentes et rendez-vous avec les experts BANTU-TEK.',
     },
     hero: {
       eyebrow: 'Contact',
@@ -69,8 +69,8 @@ export const contactPageCopy: Record<Locale, ContactPageCopy> = {
       phoneHref: 'tel:+2252722000000',
       whatsapp: '+225 07 00 00 00 00',
       whatsappHref: 'https://wa.me/2250700000000',
-      email: 'contact@af-consulting.com',
-      emailHref: 'mailto:contact@af-consulting.com',
+      email: 'contact@bantu-tek.com',
+      emailHref: 'mailto:contact@bantu-tek.com',
       addressLine: 'Abidjan, Côte d’Ivoire',
     },
     mode: {
@@ -108,7 +108,7 @@ export const contactPageCopy: Record<Locale, ContactPageCopy> = {
     meta: {
       title: 'Contact: let’s talk about your digital project',
       description:
-        'Discuss your digital transformation project: request form, contact details, frequently asked questions and a conversation with Af-consulting experts.',
+        'Discuss your digital transformation project: request form, contact details, frequently asked questions and a conversation with BANTU-TEK experts.',
     },
     hero: {
       eyebrow: 'Contact',
@@ -129,8 +129,8 @@ export const contactPageCopy: Record<Locale, ContactPageCopy> = {
       phoneHref: 'tel:+2252722000000',
       whatsapp: '+225 07 00 00 00 00',
       whatsappHref: 'https://wa.me/2250700000000',
-      email: 'contact@af-consulting.com',
-      emailHref: 'mailto:contact@af-consulting.com',
+      email: 'contact@bantu-tek.com',
+      emailHref: 'mailto:contact@bantu-tek.com',
       addressLine: 'Abidjan, Côte d’Ivoire',
     },
     mode: {

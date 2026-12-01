@@ -1,9 +1,9 @@
 {
-  "name": "af-consulting-next",
+  "name": "bantu-tek-site",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Site vitrine Af-consulting - Next.js App Router, bilingue FR/EN",
+  "description": "Site vitrine BANTU-TEK - Next.js App Router, bilingue FR/EN",
   "engines": {
     "node": ">=20.9.0"
   },

@@ -67,14 +67,14 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
     meta: {
       title: 'Solutions numériques pour vos opérations',
       description:
-        "Gestion de files d'attente, facturation, restauration et transcription : découvrez les solutions numériques d'Af-consulting et leur statut de maturité.",
+        "Gestion de files d'attente, facturation, restauration et transcription : découvrez les solutions numériques d'BANTU-TEK et leur statut de maturité.",
     },
     breadcrumbHome: 'Accueil',
     hero: {
-      eyebrow: 'Solutions numériques Af-consulting',
+      eyebrow: 'Solutions numériques BANTU-TEK',
       title: 'Nos solutions',
       accent: 'numériques',
-      lead: "Af-consulting conçoit et produit également des solutions numériques prêtes à l'emploi, fiables, évolutives et adaptées aux réalités africaines. Des produits concrets qui digitalisent vos opérations, améliorent l'expérience utilisateur et accélèrent la performance de vos organisations.",
+      lead: "BANTU-TEK conçoit et produit également des solutions numériques prêtes à l'emploi, fiables, évolutives et adaptées aux réalités africaines. Des produits concrets qui digitalisent vos opérations, améliorent l'expérience utilisateur et accélèrent la performance de vos organisations.",
       primary: { label: 'Demander un cadrage', href: '/contact' },
       secondary: { label: 'Voir nos expertises', href: '/expertises' },
     },
@@ -83,7 +83,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       title: 'Des solutions concrètes pour vos',
       accent: 'opérations',
       intro:
-        "Une suite de solutions métiers conçues par Af-consulting pour répondre aux besoins réels des organisations africaines.",
+        "Une suite de solutions métiers conçues par BANTU-TEK pour répondre aux besoins réels des organisations africaines.",
     },
     impact: {
       eyebrow: 'Impact métier',
@@ -101,7 +101,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       eyebrow: 'Développement sur mesure',
       title: 'Développement de logiciels',
       accent: 'sur mesure',
-      body: "Vous avez un besoin spécifique ? Au-delà de nos produits, Af-consulting conçoit, développe et déploie des solutions logicielles sur mesure, parfaitement alignées sur vos processus, vos objectifs et votre environnement métier.",
+      body: "Vous avez un besoin spécifique ? Au-delà de nos produits, BANTU-TEK conçoit, développe et déploie des solutions logicielles sur mesure, parfaitement alignées sur vos processus, vos objectifs et votre environnement métier.",
       items: [
         'Analyse de vos besoins et cadrage',
         'Conception, développement et intégration',
@@ -128,7 +128,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       demoTitle: 'Modalités de démonstration',
       metaStatus: 'Statut',
       relatedTitle: 'Produits associés',
-      relatedIntro: "Les autres solutions développées par Af-consulting.",
+      relatedIntro: "Les autres solutions développées par BANTU-TEK.",
       relatedAll: 'Toutes nos solutions',
       status: {
         disponible: {
@@ -161,14 +161,14 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
     meta: {
       title: 'Digital solutions for your operations',
       description:
-        'Queue management, invoicing, restaurant operations and transcription: explore the Af-consulting digital solutions and their maturity status.',
+        'Queue management, invoicing, restaurant operations and transcription: explore the BANTU-TEK digital solutions and their maturity status.',
     },
     breadcrumbHome: 'Home',
     hero: {
-      eyebrow: 'Af-consulting digital solutions',
+      eyebrow: 'BANTU-TEK digital solutions',
       title: 'Our digital',
       accent: 'solutions',
-      lead: 'Af-consulting also designs and builds ready-to-use digital solutions: reliable, scalable and adapted to African realities. Concrete products that digitise your operations, improve the user experience and accelerate the performance of your organisation.',
+      lead: 'BANTU-TEK also designs and builds ready-to-use digital solutions: reliable, scalable and adapted to African realities. Concrete products that digitise your operations, improve the user experience and accelerate the performance of your organisation.',
       primary: { label: "Request a scoping", href: '/contact' },
       secondary: { label: 'See our expertise', href: '/expertises' },
     },
@@ -177,7 +177,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       title: 'Concrete solutions for your',
       accent: 'operations',
       intro:
-        'A suite of business solutions designed by Af-consulting to answer the real needs of African organisations.',
+        'A suite of business solutions designed by BANTU-TEK to answer the real needs of African organisations.',
     },
     impact: {
       eyebrow: 'Business impact',
@@ -195,7 +195,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       eyebrow: 'Custom development',
       title: 'Software built',
       accent: 'for your needs',
-      body: 'A specific requirement? Beyond our products, Af-consulting designs, builds and ships custom software, closely aligned with your processes, your objectives and your business environment.',
+      body: 'A specific requirement? Beyond our products, BANTU-TEK designs, builds and ships custom software, closely aligned with your processes, your objectives and your business environment.',
       items: [
         'Needs analysis and scoping',
         'Design, development and integration',
@@ -222,7 +222,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
       demoTitle: 'Demo arrangements',
       metaStatus: 'Status',
       relatedTitle: 'Related products',
-      relatedIntro: 'The other solutions built by Af-consulting.',
+      relatedIntro: 'The other solutions built by BANTU-TEK.',
       relatedAll: 'All solutions',
       status: {
         disponible: {

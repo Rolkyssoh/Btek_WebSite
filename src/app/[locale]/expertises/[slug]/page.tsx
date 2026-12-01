@@ -45,7 +45,7 @@ export async function generateMetadata({
 
   const fr = getByTranslationKey('expertises', 'fr', entry.data.translationKey) ?? entry;
   const en = getByTranslationKey('expertises', 'en', entry.data.translationKey) ?? entry;
-  const seoTitle = entry.data.seo?.title?.replace(/\s*[—|]\s*Af-consulting\s*$/, '');
+  const seoTitle = entry.data.seo?.title?.replace(/\s*[—|]\s*BANTU-TEK\s*$/, '');
 
   return buildMetadata({
     locale,

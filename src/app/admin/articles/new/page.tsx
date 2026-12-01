@@ -25,7 +25,7 @@ export default async function NewArticlePage() {
     demo: true,
     date: todayIso(),
     categoryKey: BLOG_CATEGORIES[0]?.key ?? 'transformation-digitale',
-    author: 'Équipe Af-consulting',
+    author: 'Équipe BANTU-TEK',
     readingTime: 5,
     image: '/images/blog/',
     imageAlt: '',

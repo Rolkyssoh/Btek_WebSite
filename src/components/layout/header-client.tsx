@@ -134,7 +134,7 @@ export function HeaderClient({
         <Link
           href={`/${locale}`}
           className="flex shrink-0 items-center rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          aria-label="Af-consulting"
+          aria-label="BANTU-TEK"
         >
           <Logo />
         </Link>

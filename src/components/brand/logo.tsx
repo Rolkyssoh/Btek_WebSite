@@ -1,8 +1,8 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Monogramme « AF » du CDC §07 : silhouette géométrique stylisée, déclinée
- * en version claire et sombre, et en favicon (`app/icon.svg`).
+ * Monogramme « BT » : deux lettres géométriques (B en encre, T en or),
+ * décliné en version claire et sombre, et en favicon (`app/icon.svg`).
  */
 export function LogoMark({
   className,
@@ -13,8 +13,8 @@ export function LogoMark({
   variant?: 'default' | 'mono-light';
   title?: string;
 }) {
-  const goldStart = variant === 'mono-light' ? '#F0C173' : 'url(#af-gold)';
-  const ink = variant === 'mono-light' ? '#FFFFFF' : 'url(#af-ink)';
+  const gold = variant === 'mono-light' ? '#F0C173' : 'url(#bt-gold)';
+  const ink = variant === 'mono-light' ? '#FFFFFF' : 'url(#bt-ink)';
 
   return (
     <svg
@@ -25,33 +25,31 @@ export function LogoMark({
       className={cn('h-9 w-9', className)}
     >
       <defs>
-        <linearGradient id="af-gold" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+        <linearGradient id="bt-gold" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
           <stop stopColor="#E7B563" />
           <stop offset="0.55" stopColor="#D4A853" />
           <stop offset="1" stopColor="#B08D4F" />
         </linearGradient>
-        <linearGradient id="af-ink" x1="8" y1="4" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+        <linearGradient id="bt-ink" x1="8" y1="4" x2="36" y2="40" gradientUnits="userSpaceOnUse">
           <stop stopColor="#2B2EA8" />
           <stop offset="1" stopColor="#17153F" />
         </linearGradient>
       </defs>
-      {/* A stylisé */}
+
+      {/* B : montant + deux bols */}
+      <rect x="4.5" y="8.5" width="6" height="27" rx="3" fill={ink} />
       <path
-        d="M4.6 38.2 17.4 8.4c1.2-2.7 3.6-4.2 6.2-3.6 1.9.4 3.4 1.8 4.3 3.6l12.1 29.8h-8.3l-9.6-24.3c-.2-.5-.9-.5-1.1 0L11.6 38.2z"
+        d="M10.2 8.5h7.1a6.6 6.6 0 0 1 0 13.2h-7.1z"
         fill={ink}
       />
-      {/* F stylisé */}
       <path
-        d="M24.9 21.2h11.6v6.3H24.9z"
-        fill={goldStart}
+        d="M10.2 21.7h8.1a6.9 6.9 0 0 1 0 13.8h-8.1z"
+        fill={ink}
       />
-      <path d="M24.9 31.9h8.4v6.3h-8.4z" fill={goldStart} opacity="0.85" />
-      {/* Trait diagonal d'accent */}
-      <path
-        d="M6.2 38.2h7.6L22 22.4h-7.6z"
-        fill={goldStart}
-        opacity="0.18"
-      />
+
+      {/* T : barre horizontale + montant */}
+      <rect x="22.5" y="8.5" width="17" height="6" rx="3" fill={gold} />
+      <rect x="28.2" y="8.5" width="6" height="27" rx="3" fill={gold} />
     </svg>
   );
 }
@@ -72,11 +70,11 @@ export function Logo({
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              'font-display text-[1.35rem] font-semibold tracking-tight',
+              'font-display text-[1.2rem] font-semibold tracking-tight',
               variant === 'mono-light' ? 'text-white' : 'text-ink',
             )}
           >
-            Af-consulting
+            BANTU-TEK
           </span>
         </span>
       ) : null}

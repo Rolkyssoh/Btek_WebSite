@@ -1,4 +1,4 @@
-"""Shared helpers for the Af-consulting mockup asset extraction pipeline.
+"""Shared helpers for the BANTU-TEK mockup asset extraction pipeline.
 
 All source mockups live in  D:\\DeepSeek_Harness\\afc_review\\v2\\mockups  (1122x1402 px).
 High-resolution hero art lives in D:\\DeepSeek_Harness\\afc_review\\v2\\media\\image1.png (1672x941).

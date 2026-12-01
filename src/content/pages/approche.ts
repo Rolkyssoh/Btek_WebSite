@@ -75,7 +75,7 @@ export const approcheCopy: Record<Locale, ApprocheCopy> = {
     meta: {
       title: 'Notre approche : un modèle d’engagement de bout en bout',
       description:
-        'De l’identification du problème à la mise en production : phases, livrables, modes de collaboration, engagements contractuels et gouvernance d’Af-consulting.',
+        'De l’identification du problème à la mise en production : phases, livrables, modes de collaboration, engagements contractuels et gouvernance d’BANTU-TEK.',
     },
     hero: {
       eyebrow: 'Notre approche',
@@ -315,7 +315,7 @@ export const approcheCopy: Record<Locale, ApprocheCopy> = {
     meta: {
       title: 'How we engage: an end-to-end engagement model',
       description:
-        'From problem identification to production: phases, deliverables, ways of working, contractual commitments and governance at Af-consulting.',
+        'From problem identification to production: phases, deliverables, ways of working, contractual commitments and governance at BANTU-TEK.',
     },
     hero: {
       eyebrow: 'How we engage',

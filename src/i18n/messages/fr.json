@@ -1,12 +1,12 @@
 {
   "brand": {
-    "name": "Af-consulting",
+    "name": "BANTU-TEK",
     "tagline": "Technology. Strategy. Impact.",
     "description": "Cabinet de conseil et de réalisation technologique : stratégie digitale, ingénierie logicielle, automatisation et produits numériques."
   },
   "meta": {
-    "siteName": "Af-consulting",
-    "defaultDescription": "Af-consulting accompagne les organisations africaines dans leur transformation digitale : conseil stratégique, ingénierie logicielle, automatisation et produits numériques. Ancrés en Afrique, tournés vers le monde."
+    "siteName": "BANTU-TEK",
+    "defaultDescription": "BANTU-TEK accompagne les organisations africaines dans leur transformation digitale : conseil stratégique, ingénierie logicielle, automatisation et produits numériques. Ancrés en Afrique, tournés vers le monde."
   },
   "nav": {
     "label": "Navigation principale",
@@ -86,7 +86,7 @@
       "privacy": "Confidentialité",
       "cookies": "Cookies"
     },
-    "copyright": "© {year} Af-consulting. Tous droits réservés.",
+    "copyright": "© {year} BANTU-TEK. Tous droits réservés.",
     "demoNotice": "Site de démonstration : contenus, chiffres et coordonnées sont provisoires et à remplacer avant publication.",
     "newsletter": {
       "title": "Restez informé",
@@ -124,7 +124,7 @@
       "messagePlaceholder": "Décrivez votre besoin, vos objectifs, le contexte et toute information utile…",
       "privacy": "J'ai lu la politique de confidentialité et j'accepte que mes données soient utilisées pour traiter ma demande.",
       "privacyLink": "Politique de confidentialité",
-      "marketing": "Je souhaite recevoir des informations sur les actualités d'Af-consulting (facultatif)."
+      "marketing": "Je souhaite recevoir des informations sur les actualités d'BANTU-TEK (facultatif)."
     },
     "options": {
       "serviceConseil": "Conseil et stratégie",

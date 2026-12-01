@@ -1,4 +1,4 @@
-# Recette — site vitrine Af-consulting
+# Recette — site vitrine BANTU-TEK
 
 Document de recette du site conforme au cahier des charges v2 (§15 « Recette et
 critères d'acceptation »). Il consigne la méthode, les résultats mesurés, la

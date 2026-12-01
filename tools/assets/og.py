@@ -75,7 +75,7 @@ def main() -> int:
     left = 74
     d.text((left, 168), "AFRIQUE CONNECTÉE  ·  TRANSFORMATION DIGITALE",
            font=eyebrow, fill=GOLD)
-    d.text((left, 208), "Af-consulting", font=bold, fill=WHITE)
+    d.text((left, 208), "BANTU-TEK", font=bold, fill=WHITE)
     d.rectangle([left + 3, 300, left + 118, 305], fill=GOLD)
     d.text((left, 332), "Conseil, technologie et", font=tag, fill=SOFT)
     d.text((left, 376), "transformation digitale", font=tag, fill=SOFT)
