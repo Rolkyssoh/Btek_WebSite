@@ -96,14 +96,14 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <a className="transition-colors hover:text-white" href="tel:+2252722000000">
-                  +225 27 22 00 00 00
+                <a className="transition-colors hover:text-white" href="tel:+212774163585">
+                  +212774163585
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                 <span>
-                  Abidjan, Côte d&apos;Ivoire
+                  Imm 7, Rue Moulay Rachid, Hassan, Rabat, Maroc
                   <span className="mt-0.5 block text-xs text-white/70">
                     {t('verifiedNote')}
                   </span>

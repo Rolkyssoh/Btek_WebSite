@@ -84,6 +84,12 @@ export function organizationJsonLd(name: string, description: string): JsonLd {
     description,
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Imm 7, Rue Moulay Rachid, Hassan',
+      addressLocality: 'Rabat',
+      addressCountry: 'MA',
+    },
     areaServed: ['MA', 'CI', 'SN', 'CM', 'FR'],
   };
 }

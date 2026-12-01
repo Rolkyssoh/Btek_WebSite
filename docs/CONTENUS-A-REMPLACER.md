@@ -143,13 +143,13 @@ Aucun chiffre n'est codé en dur dans ces textes (pas de compteur « projets ré
 | Donnée | Valeur actuelle | Emplacement | Action |
 |---|---|---|---|
 | E-mail de contact | `contact@bantu-tek.com` | `src/components/layout/site-footer.tsx` (bloc contact) ; `.env.example` → `CONTACT_TO_EMAIL` ; `CONTACT_FROM_EMAIL=site@bantu-tek.com` | Remplacer par l'adresse réelle et authentifier le domaine d'envoi |
-| Téléphone | `+225 27 22 00 00 00` (`tel:+2252722000000`) | `src/components/layout/site-footer.tsx` | Remplacer par le numéro réel |
-| Adresse / siège | `Abidjan, Côte d'Ivoire` | `src/components/layout/site-footer.tsx` ; messages : `contact.address` (« Siège (Afrique de l'Ouest) »), `contact.addressLine`, `contact.addressNote` | Confirmer l'adresse du siège (et le pays) |
+| Téléphone | `+212774163585` (`tel:+2252722000000`) | `src/components/layout/site-footer.tsx` | Remplacer par le numéro réel |
+| Adresse / siège | `Imm 7, Rue Moulay Rachid, Hassan, Rabat, Maroc` | `src/components/layout/site-footer.tsx` ; messages : `contact.address`, `contact.addressLine`, `contact.addressNote` | Adresse fournie ; vérifier la présentation postale |
 | Réseaux sociaux | `https://www.linkedin.com`, `https://www.youtube.com`, `https://x.com` (racines de plateformes) | `src/components/layout/site-footer.tsx` (bloc « SocialLink ») | Remplacer par les profils réels ou retirer les icônes |
 | Mention « WhatsApp » | Libellé `contact.whatsapp` sans numéro associé | `src/i18n/messages/{fr,en}.json` | Ajouter le numéro ou retirer le libellé |
 | Téléphone d'exemple (formulaire) | `+212 6 12 34 56 78` | messages : `contact.fields.phonePlaceholder`, `formErrors.phoneInvalid` | Remplacer par un format d'exemple neutre ou réel |
 | Fourchettes de budget | FR en MAD (ex. « Moins de 50 000 MAD ») / EN en euros (« Under €5,000 ») | messages : `contact.options.budget1` à `budget4` | **Incohérence à trancher** : une seule devise et des montants cohérents dans les deux langues |
-| Positionnement géographique | Footer : Abidjan ; FAQ : « Nous intervenons en priorité au Maroc et en Afrique francophone » | `site-footer.tsx` ; messages : `contact.faq.q2` / `a2` ; `brand.description` | Harmoniser avec la cible réelle (CDC §02 : Maroc et Afrique francophone en priorité) |
+| Positionnement géographique | Footer : Rabat ; FAQ : « Nous intervenons en priorité au Maroc et en Afrique francophone » | `site-footer.tsx` ; messages : `contact.faq.q2` / `a2` ; `brand.description` | Harmoniser avec la cible réelle (CDC §02 : Maroc et Afrique francophone en priorité) |
 | URL publique du site | `NEXT_PUBLIC_SITE_URL=https://www.bantu-tek.com` | `.env.example` ; utilisée par `src/lib/seo.tsx` (canonical, hreflang, sitemap, Open Graph) | Remplacer par le domaine définitif ; aucun fichier `.env.local` n'existe aujourd'hui |
 | Notes affichées | `footer.verifiedNote`, `footer.demoNotice`, `contact.demoFields`, `legal.placeholderNotice` | messages | Ces mentions disparaissent avec `NEXT_PUBLIC_DEMO_CONTENT=0` (sauf `legal.placeholderNotice`, liée aux pages légales) |
 
@@ -202,7 +202,7 @@ Le logo (`src/components/brand/logo.tsx`, monogramme « AF » exploratoire) et l
 | Signature | `Technology. Strategy. Impact.` | `src/i18n/messages/*` → `brand.tagline` ; titre de site dans `src/app/[locale]/layout.tsx` | Valider la signature |
 | Signature longue FR / EN | « Nous conseillons. Nous construisons. Nous transformons. » / « We advise. We build. We transform. » | `src/content/pages/home.ts` (hero) | Valider ou remplacer dans les deux langues |
 | Texte de présentation | `brand.description`, `meta.defaultDescription`, `footer.about` | messages FR/EN | Valider le positionnement (cabinet technologique à ancrage africain) |
-| Périmètre géographique | CDC : Maroc et Afrique francophone en priorité ; footer : Abidjan, Côte d'Ivoire | CDC §02, footer, FAQ | Trancher avant publication |
+| Périmètre géographique | CDC : Maroc et Afrique francophone en priorité ; footer : Rabat, Maroc | CDC §02, footer, FAQ | Trancher avant publication |
 
 ---
 
