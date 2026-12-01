@@ -35,7 +35,7 @@
     "motion": "^14.14.0",
     "next": "15.5.29",
     "next-intl": "4.16.1",
-    "next-mdx-remote": "^5.0.0",
+    "next-mdx-remote": "^6.0.0",
     "postcss": "^8.4.31",
     "react": "19.3.1",
     "react-dom": "19.3.1",
