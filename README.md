@@ -316,16 +316,48 @@ mobile) sont dans le même dossier. La recette détaillée (AC-01 → AC-12) est
 
 ## Déploiement
 
-Cible recommandée : **Vercel** (runtime Next.js, ISR possible).
+Cible recommandée : **Vercel** (runtime Next.js) + **PostgreSQL managé**
+(Neon, Supabase, Vercel Postgres, RDS…). Le build interroge la base (blog,
+insights, sitemap) : la base doit donc être créée, migrée et seedée **avant**
+le premier déploiement.
 
-1. Importer le dépôt dans Vercel, framework détecté : Next.js.
-2. Variables d'environnement : celles du tableau ci-dessus (`RESEND_API_KEY`
-   requise pour l'envoi réel, `NEXT_PUBLIC_SITE_URL` avec le domaine définitif).
-3. Authentifier le domaine d'envoi chez Resend (SPF/DKIM) avant la mise en ligne.
-4. Les en-têtes de sécurité (`X-Content-Type-Options`, `Referrer-Policy`,
-   `X-Frame-Options`, `Permissions-Policy`) sont posés par `next.config.ts`.
-   Ajouter HSTS et la CSP après validation du domaine (CDC §13).
-5. Rollback : redéploiement d'une version précédente depuis Vercel.
+1. **Créer la base** et récupérer son URL PostgreSQL. Pour un pooler type Neon
+   (recommandé en serverless) : `DATABASE_URL` = URL *pooled*, et ajouter dans
+   `prisma/schema.prisma` `directUrl = env("DIRECT_URL")` avec l'URL *directe*
+   pour les migrations.
+2. **Migrer et seeder** depuis un poste (avec les URLs de production) :
+
+   ```bash
+   DATABASE_URL="postgresql://…" pnpm exec prisma migrate deploy
+   DATABASE_URL="postgresql://…" pnpm db:seed   # une seule fois (contenus de démo)
+   ```
+
+3. **Importer le dépôt** dans Vercel : framework Next.js, build `pnpm build`
+   (qui lance `prisma generate`), install `pnpm install`, Node 22, région proche
+   de la base.
+4. **Variables d'environnement** (Production et Preview) : `DATABASE_URL`,
+   `DIRECT_URL` si utilisée, `NEXT_PUBLIC_SITE_URL` (domaine final),
+   `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `ADMIN_COOKIE_SECURE=1`,
+   `RESEND_API_KEY` + `CONTACT_TO_EMAIL`/`CONTACT_FROM_EMAIL` pour l'envoi réel,
+   `NEXT_PUBLIC_DEMO_CONTENT=1` tant que les contenus ne sont pas validés.
+   Pour les *previews*, utiliser une base séparée (branche Neon) ou ne pas y
+   définir `ADMIN_PASSWORD`, afin de ne pas éditer la production.
+5. **Déployer**, puis **ajouter le domaine** (DNS chez le registrar, TLS
+   automatique) et redéployer pour que `NEXT_PUBLIC_SITE_URL` soit pris en
+   compte dans canonical/sitemap.
+6. **Resend** : authentifier le domaine (SPF/DKIM), puis tester le formulaire.
+7. **Vérifier** : `/fr`, `/en`, `/fr/blog`, une fiche article, `/sitemap.xml`,
+   `/robots.txt`, 404 localisée, formulaire de contact, connexion `/admin`,
+   création d'un brouillon invisible puis publication.
+8. **Sécurité** : HSTS et CSP à ajouter après validation du domaine
+   (`next.config.ts`) ; limitation de débit en mémoire (par instance) à
+   remplacer par un store partagé (Upstash/Redis) en cas de trafic réel.
+9. **Mises à jour** : `prisma migrate deploy` avant le déploiement si le schéma
+   change ; rollback Vercel possible sur un déploiement précédent, mais les
+   migrations de base ne sont pas annulées automatiquement (sauvegarde/branche).
+
+Les en-têtes `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` et
+`Permissions-Policy` sont déjà posés par `next.config.ts`.
 
 ## Limites connues
 
