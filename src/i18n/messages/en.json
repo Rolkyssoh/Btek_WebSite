@@ -82,7 +82,7 @@
       "contact": "Contact us",
       "realisations": "Case studies",
       "insights": "Insights",
-    "blog": "Blog",
+      "blog": "Blog",
       "legalNotice": "Legal notice",
       "privacy": "Privacy",
       "cookies": "Cookies"
@@ -95,8 +95,7 @@
       "placeholder": "Your email address",
       "submit": "Subscribe",
       "note": "Subscription is not active in this demo version."
-    },
-    "verifiedNote": "Contact details and legal identity to be confirmed before going live."
+    }
   },
   "contact": {
     "eyebrow": "Contact",
@@ -160,7 +159,7 @@
     "whatsapp": "WhatsApp",
     "email": "Email",
     "address": "Registered office",
-    "addressLine": "Imm 7, Rue Moulay Rachid, Hassan, Rabat, Morocco",
+    "addressLine": "Imm7 Rue Moulay Rachid App 10 4 eme Etage, Hassan, Rabat, Morocco",
     "addressNote": "We work across Africa.",
     "modeTitle": "Choose how to talk",
     "modeIntro": "Let's talk in the way that suits you best.",

@@ -90,8 +90,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             <ul className="mt-4 space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <a className="transition-colors hover:text-white" href="mailto:contact@bantu-tek.com">
-                  contact@bantu-tek.com
+                <a className="transition-colors hover:text-white" href="mailto:bantutekk@gmail.com">
+                  bantutekk@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
@@ -102,12 +102,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <span>
-                  Imm 7, Rue Moulay Rachid, Hassan, Rabat, Maroc
-                  <span className="mt-0.5 block text-xs text-white/70">
-                    {t('verifiedNote')}
-                  </span>
-                </span>
+                <span>Imm7 Rue Moulay Rachid App 10 4 eme Etage, Hassan, Rabat, Maroc</span>
               </li>
             </ul>
             <Link
@@ -132,9 +127,6 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               </Link>
               <span className="text-white/70">{t('links.cookies')}</span>
             </div>
-            <p className="max-w-xl text-xs leading-relaxed text-white/70">
-              {t('verifiedNote')}
-            </p>
           </div>
           <DemoNotice className="mt-3 max-w-3xl" />
         </div>

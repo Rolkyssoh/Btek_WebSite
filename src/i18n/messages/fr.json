@@ -94,8 +94,7 @@
       "placeholder": "Votre adresse e-mail",
       "submit": "S'inscrire",
       "note": "Inscription non active dans cette version de démonstration."
-    },
-    "verifiedNote": "Coordonnées et identité légale à confirmer avant mise en ligne."
+    }
   },
   "contact": {
     "eyebrow": "Contact",
@@ -159,7 +158,7 @@
     "whatsapp": "WhatsApp",
     "email": "E-mail",
     "address": "Siège social",
-    "addressLine": "Imm 7, Rue Moulay Rachid, Hassan, Rabat, Maroc",
+    "addressLine": "Imm7 Rue Moulay Rachid App 10 4 eme Etage, Hassan, Rabat, Maroc",
     "addressNote": "Nous intervenons dans toute l'Afrique.",
     "modeTitle": "Choisissez votre mode d'échange",
     "modeIntro": "Échangeons de la manière qui vous convient le mieux.",

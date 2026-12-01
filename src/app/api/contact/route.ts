@@ -244,7 +244,7 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
       return jsonResponse({ ok: true, delivered: false }, httpStatusForContactOutcome('success'));
     }
 
-    const to = process.env.CONTACT_TO_EMAIL?.trim() || 'contact@bantu-tek.com';
+    const to = process.env.CONTACT_TO_EMAIL?.trim() || 'bantutekk@gmail.com';
     const from = process.env.CONTACT_FROM_EMAIL?.trim() || 'site@bantu-tek.com';
 
     try {

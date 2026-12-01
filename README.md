@@ -366,7 +366,7 @@ Les en-têtes `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` et
 - **Espace de gestion** : authentification mono-utilisateur, pas de téléversement
   de médias ni d'aperçu public des brouillons ; la base doit être accessible au
   build et à l'exécution (voir section `/admin`).
-- **Identité légale de démonstration** : John Doe, Imm 7, Rue Moulay Rachid, Hassan, Rabat, Maroc, `john@email.com`,
+- **Identité légale de démonstration** : John Doe, Imm7 Rue Moulay Rachid App 10 4 eme Etage, Hassan, Rabat, Maroc, `john@email.com`,
   `+212774163585`, hébergeur Vercel ; à remplacer par l'identité réelle (forme
   juridique, RC/ICE/IF, directeur de publication, juridiction) avant publication.
 - **Visuels** : extraits des maquettes de démonstration, non libres de droits ;
