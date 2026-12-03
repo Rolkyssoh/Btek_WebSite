@@ -254,6 +254,7 @@ Le logo (`src/components/brand/logo.tsx`, monogramme « AF » exploratoire) et l
 - [ ] Visuels : remplacer les découpes des maquettes par des images sous licence (`docs/assets.md`) ; produit `og-default.png` déjà généré en démonstration.
 - [ ] Statuts des produits (disponible / bêta / en développement) confirmés.
 - [ ] Coordonnées de démonstration remplacées (e-mail, téléphone, adresse, réseaux) et devise des budgets harmonisée.
+- [ ] Équipe : remplacer les 4 profils de démonstration de la page À propos (noms, rôles, biographies, initiales/portraits).
 - [ ] Nom définitif, domaine, logo et signature validés.
 - [ ] `NEXT_PUBLIC_DEMO_CONTENT=0` en production et `pnpm run check:content` sans erreur.
 

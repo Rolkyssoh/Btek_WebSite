@@ -205,6 +205,42 @@ export default async function AproposPage({
         </Container>
       </Section>
 
+      <Section id="equipe">
+        <Container>
+          <SectionHeading
+            eyebrow={copy.team.eyebrow}
+            title={copy.team.title}
+            accent={copy.team.accent}
+            intro={copy.team.intro}
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {copy.team.members.map((member) => (
+              <article key={member.name} className="card-surface flex h-full flex-col p-6">
+                <div className="flex items-center gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-night font-display text-base font-semibold text-gold"
+                  >
+                    {member.initials}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-ink">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-brand">{member.role}</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-muted">{member.focus}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 flex flex-wrap items-center gap-2 text-xs leading-relaxed text-muted">
+            <DemoBadge />
+            {copy.team.note}
+          </p>
+        </Container>
+      </Section>
+
       <CtaBand
         title={copy.cta.title}
         accent={copy.cta.accent}

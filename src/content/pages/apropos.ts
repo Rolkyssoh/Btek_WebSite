@@ -46,6 +46,14 @@ export type AproposCopy = {
     accent: string;
     items: { icon: string; title: string; body: string }[];
   };
+  team: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    intro: string;
+    members: { initials: string; name: string; role: string; focus: string }[];
+    note: string;
+  };
   cta: {
     title: string;
     accent: string;
@@ -58,12 +66,12 @@ export type AproposCopy = {
 export const aproposCopy: Record<Locale, AproposCopy> = {
   fr: {
     meta: {
-      title: 'À propos d’BANTU-TEK : mission et valeurs',
+      title: 'À propos de BANTU-TEK : mission et valeurs',
       description:
-        'Découvrez la mission, la vision, les valeurs et la trajectoire d’BANTU-TEK, cabinet de conseil et de réalisation technologique ancré en Afrique.',
+        'Découvrez la mission, la vision, les valeurs et la trajectoire de BANTU-TEK, cabinet de conseil et de réalisation technologique ancré en Afrique.',
     },
     hero: {
-      eyebrow: 'À propos d’BANTU-TEK',
+      eyebrow: 'À propos de BANTU-TEK',
       title: 'Ancrés en Afrique.',
       accent: 'Tournés vers le monde.',
       lead: "BANTU-TEK est un cabinet de conseil et de réalisation technologique qui accompagne les organisations africaines et internationales dans leur transformation digitale, en combinant une expertise de haut niveau, une compréhension fine des réalités africaines et une vision résolument tournée vers l’impact global.",
@@ -113,7 +121,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
     },
     history: {
       eyebrow: 'Notre histoire',
-      title: 'L’histoire d’BANTU-TEK',
+      title: 'L’histoire de BANTU-TEK',
       paragraphs: [
         "BANTU-TEK est née d’une conviction simple : l’Afrique dispose d’un potentiel immense, et la technologie est l’un des leviers les plus puissants pour le libérer.",
         "Fondée par des experts passionnés de conseil et de numérique, l’entreprise a pour ambition de mettre une expertise de niveau international au service des défis et des opportunités du continent, tout en construisant des ponts durables avec le reste du monde.",
@@ -121,7 +129,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       founderLabel: 'Le fondateur',
       founderRole: 'Fondateur & Directeur Général, BANTU-TEK',
       imageAlt:
-        'Portrait du fondateur d’BANTU-TEK dans un cadre professionnel (photo de démonstration)',
+        'Portrait du fondateur de BANTU-TEK dans un cadre professionnel (photo de démonstration)',
     },
     positioning: {
       eyebrow: 'Notre positionnement',
@@ -140,7 +148,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           period: '2018',
           icon: 'rocket',
           title: 'La fondation',
-          body: "Création d’BANTU-TEK avec la volonté d’accompagner la transformation digitale en Afrique.",
+          body: "Création de BANTU-TEK avec la volonté d’accompagner la transformation digitale en Afrique.",
         },
         {
           period: '2020 – 2022',
@@ -188,6 +196,41 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           body: 'Un engagement aux côtés de nos clients, de la stratégie à l’exécution, et au-delà.',
         },
       ],
+    },
+    team: {
+      eyebrow: 'Notre équipe',
+      title: 'Des profils seniors,',
+      accent: 'impliqués sur le terrain.',
+      intro:
+        'Une équipe resserrée de consultants et d’ingénieurs qui intervient directement sur les missions, de la décision à la mise en production.',
+      members: [
+        {
+          initials: 'JD',
+          name: 'John Doe',
+          role: 'Fondateur & Directeur général',
+          focus: 'Stratégie, gouvernance et relation avec les dirigeants.',
+        },
+        {
+          initials: 'AD',
+          name: 'Aminata Diallo',
+          role: 'Directrice conseil',
+          focus: 'Cadrage, priorisation des chantiers et conduite du changement.',
+        },
+        {
+          initials: 'YB',
+          name: 'Youssef Benali',
+          role: 'Directeur ingénierie',
+          focus: 'Architecture, qualité logicielle et delivery des projets.',
+        },
+        {
+          initials: 'SM',
+          name: 'Sarah Mensah',
+          role: 'Lead Data & IA',
+          focus: 'Socles de données, cas d’usage d’IA et industrialisation.',
+        },
+      ],
+      note:
+        'Profils de démonstration : noms, rôles et biographies à remplacer par l’équipe réelle avant publication.',
     },
     cta: {
       title: 'Construisons ensemble',
@@ -327,6 +370,41 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           body: 'Committed alongside our clients, from strategy to execution and beyond.',
         },
       ],
+    },
+    team: {
+      eyebrow: 'Our team',
+      title: 'Senior practitioners,',
+      accent: 'involved on the ground.',
+      intro:
+        'A focused team of consultants and engineers who work directly on engagements, from decision to production.',
+      members: [
+        {
+          initials: 'JD',
+          name: 'John Doe',
+          role: 'Founder & Chief Executive Officer',
+          focus: 'Strategy, governance and relationships with leadership teams.',
+        },
+        {
+          initials: 'AD',
+          name: 'Aminata Diallo',
+          role: 'Consulting Director',
+          focus: 'Scoping, prioritisation and change management.',
+        },
+        {
+          initials: 'YB',
+          name: 'Youssef Benali',
+          role: 'Engineering Director',
+          focus: 'Architecture, software quality and project delivery.',
+        },
+        {
+          initials: 'SM',
+          name: 'Sarah Mensah',
+          role: 'Data & AI Lead',
+          focus: 'Data foundations, AI use cases and industrialisation.',
+        },
+      ],
+      note:
+        'Demo profiles: names, roles and bios to be replaced with the real team before publication.',
     },
     cta: {
       title: 'Let’s build together',

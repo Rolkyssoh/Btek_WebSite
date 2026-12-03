@@ -67,7 +67,7 @@ export const solutionsCopy: Record<Locale, SolutionsCopy> = {
     meta: {
       title: 'Solutions numériques pour vos opérations',
       description:
-        "Gestion de files d'attente, facturation, restauration et transcription : découvrez les solutions numériques d'BANTU-TEK et leur statut de maturité.",
+        "Gestion de files d'attente, facturation, restauration et transcription : découvrez les solutions numériques de BANTU-TEK et leur statut de maturité.",
     },
     breadcrumbHome: 'Accueil',
     hero: {

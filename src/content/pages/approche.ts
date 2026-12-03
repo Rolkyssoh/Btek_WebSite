@@ -75,7 +75,7 @@ export const approcheCopy: Record<Locale, ApprocheCopy> = {
     meta: {
       title: 'Notre approche : un modèle d’engagement de bout en bout',
       description:
-        'De l’identification du problème à la mise en production : phases, livrables, modes de collaboration, engagements contractuels et gouvernance d’BANTU-TEK.',
+        'De l’identification du problème à la mise en production : phases, livrables, modes de collaboration, engagements contractuels et gouvernance de BANTU-TEK.',
     },
     hero: {
       eyebrow: 'Notre approche',
