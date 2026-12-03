@@ -151,7 +151,7 @@ powershell -File scripts/admin-test.ps1  # parcours de gestion : connexion, cré
 ```
 
 Résultats actuels : `check:all` **0 erreur**, `test:contact` **17/17**, contenus
-**36 entrées de contenu fichier** validées (les articles sont en base), **1 avertissement attendu** (identité légale de démonstration), audit axe-core **0 violation sur 20 pages**, LCP médian **136 ms**, **CLS 0**, parcours de gestion **11/11**.
+**36 entrées de contenu fichier** validées (les articles sont en base), **0 avertissement**, audit axe-core **0 violation sur 20 pages**, LCP médian **136 ms**, **CLS 0**, parcours de gestion **11/11**.
 
 > Le contrôle TypeScript et la validation des contenus sont exécutés hors du
 > build (`typescript.ignoreBuildErrors`). C'est volontaire : l'environnement
@@ -227,10 +227,9 @@ Chaque fiche est un fichier MDX avec frontmatter validé par Zod
   références croisées (`relatedSecteurs`, `relatedExpertises`) et la
   présence des images.
 - **Brouillons** : `draft: true` exclut l'entrée du site. Les pages légales sont
-  publiées avec l'identité de démonstration fournie (John Doe, Rabat, Vercel) :
-  elles restent marquées `demo: true` et portent une note de version de
-  démonstration jusqu'à la fourniture de l'identité juridique réelle et la
-  validation par un juriste (voir `docs/CONTENUS-A-REMPLACER.md` §3.4 et §7.2).
+  finalisées (version française validée, version anglaise alignée), publiées
+  sans badge ni mention de démonstration ; le pied de page masque aussi la
+  mention générale de démonstration sur ces pages.
 - **Démonstration** : `demo: true` affiche le badge « démo » (chiffres, cas,
   coordonnées). Voir la procédure de bascule dans `docs/CONTENUS-A-REMPLACER.md`.
 - **Secteurs retirés du site** : la section Secteurs (pages, navigation, pied de
@@ -366,9 +365,7 @@ Les en-têtes `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` et
 - **Espace de gestion** : authentification mono-utilisateur, pas de téléversement
   de médias ni d'aperçu public des brouillons ; la base doit être accessible au
   build et à l'exécution (voir section `/admin`).
-- **Identité légale de démonstration** : John Doe, Imm7 Rue Moulay Rachid App 10 4 eme Etage, Hassan, Rabat, Maroc, `john@email.com`,
-  `+212774163585`, hébergeur Vercel ; à remplacer par l'identité réelle (forme
-  juridique, RC/ICE/IF, directeur de publication, juridiction) avant publication.
+- **Identité légale** : BANTU-TEK, Imm7 Rue Moulay Rachid App 10 4 eme Etage, Hassan, Rabat, Maroc, `bantutekk@gmail.com`, ICE `003915889000027`, hébergeur Vercel ; pages légales finalisées.
 - **Visuels** : extraits des maquettes de démonstration, non libres de droits ;
   les vignettes Insights sont des agrandissements (source faible résolution).
   Voir `docs/assets.md`.

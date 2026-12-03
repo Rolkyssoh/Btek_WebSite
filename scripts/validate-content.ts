@@ -36,9 +36,11 @@ for (const collection of COLLECTIONS) {
 
 errors.push(...assertContentIntegrity());
 
-// Août 2026 : les pages légales sont en brouillon tant que l'identité légale
-// n'est pas fournie (CDC §13, AC-12).
-const publishedLegal = getCollection('legal', 'fr');
+// Les pages légales sont finalisées ; on n'alerte que si une page encore
+// marquée « démonstration » est publiée (identité à valider, CDC §13 / AC-12).
+const publishedLegal = getCollection('legal', 'fr').filter(
+  (entry) => (entry.data as { demo?: boolean }).demo,
+);
 if (publishedLegal.length > 0) {
   warnings.push(
     `${publishedLegal.length} page(s) légale(s) publiée(s) : vérifier que l'identité légale et les coordonnées sont définitives (AC-12).`,

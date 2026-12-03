@@ -36,7 +36,7 @@ de ce poste de travail.
 | Liens internes vérifiés | **76 URLs** parcourues : **76 × 200**, **0 lien cassé**, **0 redirection** parasite |
 | JavaScript | 125 kB (First Load JS page courante), 103 kB partagé, middleware 46,6 kB |
 | Polices | auto-hébergées (Space Grotesk + Inter, sous-ensembles latins) |
-| Contenus validés | **36 entrées** MDX (hors articles en base), 0 erreur, 1 avertissement attendu (identité légale de démonstration) |
+| Contenus validés | **36 entrées** MDX (hors articles en base), 0 erreur, 0 avertissement |
 | Tests du formulaire | **17 / 17** |
 | Contrôles clavier/ARIA | **13 / 13** |
 | Audit axe-core (WCAG 2.0/2.1/2.2 A+AA) | **20 pages, 0 violation** (0 critique, 0 sérieuse) |
@@ -147,7 +147,7 @@ de téléversement de médias ni d'aperçu public des brouillons.
 | AC-09 | Spam simulé : rejet ou limitation sans fuite de secrets | ✅ | Honeypot → 200 factice sans envoi ; limitation 429 + `Retry-After` ; aucune donnée sensible journalisée |
 | AC-10 | Sitemap, metadata, canonical et hreflang vérifiés | ✅ | §2 SEO : canonical, hreflang réciproque, sitemap, robots, JSON-LD |
 | AC-11 | Références et visuels approuvés ; aucun contenu fictif présenté comme réel | ✅ / ⚠️ | Badges « démo » sur chiffres, cas, coordonnées, statuts ; inventaire `CONTENUS-A-REMPLACER.md` ; **publication subordonnée au remplacement** |
-| AC-12 | HTTPS, pages légales, suivi et procédure de retour arrière validés | ✅ / ⚠️ | Pages légales **publiées FR/EN** avec l'identité de démonstration fournie (John Doe, Rabat, Vercel, juridiction Rabat), sans `noindex`, badge « Démo » conservé ; restent à substituer l'identité réelle (RC/ICE/IF, forme juridique), l'adresse d'hébergeur confirmée et à faire valider les durées/transferts. HTTPS, domaine et rollback dépendent du déploiement Vercel (procédure documentée) |
+| AC-12 | HTTPS, pages légales, suivi et procédure de retour arrière validés | ✅ / ⚠️ | Pages légales **finalisées et publiées FR/EN** (version FR validée, version EN alignée) : BANTU-TEK, ICE `003915889000027`, adresse à Rabat, sans badge ni mention de démonstration ; HTTPS et domaine Vercel actifs, rollback disponible. Restent à confirmer la forme juridique/RC et les durées de conservation avec le conseil juridique |
 
 Légende : ✅ validé en recette · ⚠️ validé partiellement, dépend d'un élément hors périmètre (clé email, identité légale, hébergement).
 

@@ -5,7 +5,7 @@
 >
 > Dernière revue : **24 novembre 2026** · Périmètre : `af-consulting-next/` · Chemins relatifs à la racine du projet.
 >
-> État au **30 novembre 2026** : `pnpm run check:content` → **36 entrées fichier validées, 0 erreur, 1 avertissement** (identité légale de démonstration publiée). Les **articles sont en base PostgreSQL** (18 lignes) et se gèrent via `/admin` ; leurs fixtures de démonstration restent dans `prisma/seed/articles/`.
+> État au **3 décembre 2026** : `pnpm run check:content` → **36 entrées fichier validées, 0 erreur, 0 avertissement**. Les pages légales sont finalisées et ne portent plus de mention de démonstration. Les **articles sont en base PostgreSQL** (18 lignes) et se gèrent via `/admin` ; leurs fixtures de démonstration restent dans `prisma/seed/articles/`.
 >
 > Depuis la revue du 24 novembre : la section **Secteurs** a été retirée du site (contenu conservé en interne, non indexé), la page **Réalisations et son contenu** ont été supprimés, la **cybersécurité** a été ajoutée aux expertises, l'offre **renfort d'ingénierie** a été ajoutée, les **pages légales sont publiées** avec une identité de démonstration (**John Doe**, Rabat), une **page blog** groupée par thématique a été ajoutée avec 6 nouveaux articles de démonstration (9 articles au total), et un **espace de gestion `/admin`** permet de créer, modifier, publier et supprimer les articles (brouillons compris). Les passages ci-dessous qui concernent les secteurs ou les réalisations sont conservés pour mémoire mais ne s'appliquent plus.
 
@@ -84,36 +84,17 @@ Les textes ne citent **aucune statistique attribuée à une source réelle** : c
 
 **Six articles supplémentaires** ont été ajoutés pour le blog (2 par thématique), avec `categoryKey` et couvertures générées : `cartographier-processus-avant-automatiser`, `pilotage-valeur-trois-indicateurs`, `sauvegardes-test-restauration`, `identites-acces-base-securite`, `ia-generative-cas-usage-roi`, `data-qualite-socle-ia`. Auteur, dates et catégories restent à confirmer ; les visuels de couverture sont des compositions abstraites de démonstration (`public/images/blog/`).
 
-### 3.4 Pages légales — publiées avec une identité de démonstration
+### 3.4 Pages légales — finalisées
 
-Les deux pages sont désormais **publiées** (`draft: false`) avec l'identité de
-démonstration fournie : **John Doe**, siège à **Rabat**, e-mail
-**john@email.com**, téléphone **0000000000**, directeur de la publication
-**John Doe**, hébergeur **Vercel**, juridiction **Rabat**. Elles restent marquées
-`demo: true` (badge « Démo ») et contiennent une note de version de
-démonstration.
+Les versions française et anglaise sont **finalisées et alignées** :
+mentions légales et politique de confidentialité publiées, sans badge ni mention
+de démonstration. La version française fait foi ; la version anglaise est sa
+traduction fidèle.
 
-À remplacer avant mise en ligne :
-
-**Mentions légales** — `content/legal/fr/mentions-legales.mdx`, `content/legal/en/legal-notice.mdx` :
-
-- forme juridique définitive et références d'immatriculation (registre de commerce, ICE, identifiant fiscal) ;
-- identité réelle de l'éditeur et du directeur de la publication ;
-- adresse e-mail et téléphone définitifs (aujourd'hui `john@email.com` / `0000000000`) ;
-- adresse d'enregistrement exacte de l'hébergeur à confirmer ;
-- juridiction à confirmer avec le conseil juridique.
-
-**Politique de confidentialité** — `content/legal/fr/confidentialite.mdx`, `content/legal/en/privacy.mdx` :
-
-- identité et coordonnées réelles du responsable du traitement ; délégué à la protection des données s'il est désigné ;
-- confirmation des bases légales retenues et du sort des communications marketing ;
-- validation des durées de conservation proposées (12 mois, 3 ans, 90 jours, 10 ans) ;
-- documentation des garanties de transfert hors du Maroc (clauses contractuelles types) ;
-- confirmation des sous-traitants réellement activés (Vercel, Resend, base PostgreSQL éventuelle) ;
-- si une mesure d'audience est ajoutée : consentement préalable et mise à jour de la page.
-
-Les pages mentionnent la loi marocaine n° 09-08 et le RGPD « le cas échéant » :
-ces formulations et les durées proposées doivent être confirmées par un juriste.
+Identité affichée : **BANTU-TEK**, Imm7 Rue Moulay Rachid App 10 4 eme Etage,
+Hassan, Rabat, Maroc — `bantutekk@gmail.com` — ICE `003915889000027`.
+Restent à confirmer hors site, si nécessaire : forme juridique, RC, durées de
+conservation et garanties de transfert.
 
 ### 3.5 Expertises et secteurs (`content/expertises/{fr,en}/`, `content/secteurs/{fr,en}/`)
 
