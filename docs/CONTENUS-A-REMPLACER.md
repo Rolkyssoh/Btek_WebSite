@@ -178,6 +178,7 @@ Tous les visuels livrés proviennent de la découpe des maquettes (`public/image
 | `public/images/blog/` | 6 couvertures abstraites générées (démo) | Remplacer par des photos sous licence, ou valider la direction artistique |
 | `public/images/secteurs/` | 5 visuels de secteurs | Remplacer par des photos sous licence, non générées |
 | `public/images/apropos/founder.jpg` | Portrait du fondateur **(personne non réelle)** | Remplacer par la photo d'une personne réelle avec autorisation, ou retirer |
+| `public/images/team/` | 3 portraits de démonstration (randomuser.me) pour la section équipe | Remplacer par les photos réelles des membres de l'équipe, avec leur accord |
 | `public/images/hero/africa-illustration.png` | Illustration du hero | Valider la licence / la création |
 | `public/images/og-default.png` | Image de partage générée en démonstration | Remplacer par le visuel définitif avant lancement |
 

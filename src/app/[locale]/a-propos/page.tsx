@@ -217,12 +217,24 @@ export default async function AproposPage({
             {copy.team.members.map((member) => (
               <article key={member.name} className="card-surface flex h-full flex-col p-6">
                 <div className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-night font-display text-base font-semibold text-gold"
-                  >
-                    {member.initials}
-                  </span>
+                  {member.photo ? (
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-full border border-line bg-bg-alt">
+                      <Image
+                        src={member.photo}
+                        alt={copy.team.photoAlt.replace('{name}', member.name)}
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-night font-display text-base font-semibold text-gold"
+                    >
+                      {member.initials}
+                    </span>
+                  )}
                   <div>
                     <h3 className="font-display text-base font-semibold text-ink">
                       {member.name}

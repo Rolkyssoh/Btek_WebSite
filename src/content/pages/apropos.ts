@@ -51,7 +51,8 @@ export type AproposCopy = {
     title: string;
     accent: string;
     intro: string;
-    members: { initials: string; name: string; role: string; focus: string }[];
+    photoAlt: string;
+    members: { initials: string; name: string; role: string; focus: string; photo?: string }[];
     note: string;
   };
   cta: {
@@ -203,30 +204,35 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       accent: 'impliqués sur le terrain.',
       intro:
         'Une équipe resserrée de consultants et d’ingénieurs qui intervient directement sur les missions, de la décision à la mise en production.',
+      photoAlt: 'Portrait de {name}',
       members: [
         {
           initials: 'JD',
           name: 'John Doe',
           role: 'Fondateur & Directeur général',
           focus: 'Stratégie, gouvernance et relation avec les dirigeants.',
+          photo: '/images/apropos/founder.jpg',
         },
         {
           initials: 'AD',
           name: 'Aminata Diallo',
           role: 'Directrice conseil',
           focus: 'Cadrage, priorisation des chantiers et conduite du changement.',
+          photo: '/images/team/aminata-diallo-2.jpg',
         },
         {
           initials: 'YB',
           name: 'Youssef Benali',
           role: 'Directeur ingénierie',
           focus: 'Architecture, qualité logicielle et delivery des projets.',
+          photo: '/images/team/youssef-benali-2.jpg',
         },
         {
           initials: 'SM',
           name: 'Sarah Mensah',
           role: 'Lead Data & IA',
           focus: 'Socles de données, cas d’usage d’IA et industrialisation.',
+          photo: '/images/team/sarah-mensah-2.jpg',
         },
       ],
       note:
@@ -377,30 +383,35 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       accent: 'involved on the ground.',
       intro:
         'A focused team of consultants and engineers who work directly on engagements, from decision to production.',
+      photoAlt: 'Portrait of {name}',
       members: [
         {
           initials: 'JD',
           name: 'John Doe',
           role: 'Founder & Chief Executive Officer',
           focus: 'Strategy, governance and relationships with leadership teams.',
+          photo: '/images/apropos/founder.jpg',
         },
         {
           initials: 'AD',
           name: 'Aminata Diallo',
           role: 'Consulting Director',
           focus: 'Scoping, prioritisation and change management.',
+          photo: '/images/team/aminata-diallo-2.jpg',
         },
         {
           initials: 'YB',
           name: 'Youssef Benali',
           role: 'Engineering Director',
           focus: 'Architecture, software quality and project delivery.',
+          photo: '/images/team/youssef-benali-2.jpg',
         },
         {
           initials: 'SM',
           name: 'Sarah Mensah',
           role: 'Data & AI Lead',
           focus: 'Data foundations, AI use cases and industrialisation.',
+          photo: '/images/team/sarah-mensah-2.jpg',
         },
       ],
       note:
