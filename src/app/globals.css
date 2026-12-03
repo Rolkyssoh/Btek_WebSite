@@ -376,6 +376,61 @@
       linear-gradient(180deg, #fbfafd 0%, #f6f4fb 100%);
   }
 
+  /* Fond de hero : image fournie par le client, déclinée clair / sombre. */
+  .hero-bg {
+    background-color: var(--color-bg);
+    background-image: url('/images/bg-light-20261203.webp');
+    background-position: center right;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  [data-theme='dark'] .hero-bg {
+    background-image: url('/images/bg-dark.webp');
+  }
+
+  .hero-bg-veil {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg) 0%,
+      color-mix(in srgb, var(--color-bg) 82%, transparent) 44%,
+      transparent 74%
+    );
+  }
+
+  [data-theme='dark'] .hero-bg-veil {
+    background: linear-gradient(
+      90deg,
+      rgb(8 10 28 / 0.94) 0%,
+      rgb(8 10 28 / 0.72) 44%,
+      transparent 74%
+    );
+  }
+
+  @media (max-width: 1023px) {
+    .hero-bg {
+      background-position: center;
+    }
+
+    .hero-bg-veil {
+      background: linear-gradient(
+        180deg,
+        var(--color-bg) 0%,
+        color-mix(in srgb, var(--color-bg) 78%, transparent) 58%,
+        transparent 100%
+      );
+    }
+
+    [data-theme='dark'] .hero-bg-veil {
+      background: linear-gradient(
+        180deg,
+        rgb(8 10 28 / 0.94) 0%,
+        rgb(8 10 28 / 0.7) 58%,
+        transparent 100%
+      );
+    }
+  }
+
   [data-theme='dark'] .hero-glow {
     background:
       radial-gradient(60% 55% at 78% 18%, rgb(212 168 83 / 0.16) 0%, transparent 60%),

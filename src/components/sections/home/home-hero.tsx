@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import type { Locale } from '@/content/schema';
@@ -7,12 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Icon, hasIcon } from '@/components/ui/icon';
 import { HeroCredentials } from './cabinet-bands';
 
-/** Hero de l'accueil — reprise fidèle de la maquette 01. */
+/** Hero de l'accueil — fond clair/sombre fourni par le client (maquette 01). */
 export function HomeHero({ locale, copy }: { locale: Locale; copy: HomeCopy }) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="hero-glow absolute inset-0" aria-hidden="true" />
-      <div className="container-page relative grid items-center gap-10 pb-14 pt-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-4 lg:pb-20 lg:pt-12">
+    <section className="hero-bg relative overflow-hidden">
+      <div className="hero-bg-veil absolute inset-0" aria-hidden="true" />
+      <div className="container-page relative pb-16 pt-10 lg:min-h-[680px] lg:pb-24 lg:pt-16">
         <div className="relative z-10 max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted backdrop-blur">
             <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -42,22 +41,6 @@ export function HomeHero({ locale, copy }: { locale: Locale; copy: HomeCopy }) {
             </Button>
           </div>
           <HeroCredentials items={copy.hero.credentials} />
-        </div>
-
-        <div className="relative z-0 mx-auto w-full max-w-[620px] lg:max-w-none">
-          <div
-            className="pointer-events-none absolute -inset-8 rounded-[40px] bg-brand/[0.06] blur-3xl"
-            aria-hidden="true"
-          />
-          <Image
-            src="/images/hero/africa-illustration.png"
-            alt=""
-            width={960}
-            height={862}
-            priority
-            sizes="(min-width: 1024px) 47vw, 92vw"
-            className="relative h-auto w-full select-none object-contain"
-          />
         </div>
       </div>
     </section>
