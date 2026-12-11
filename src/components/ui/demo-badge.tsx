@@ -28,12 +28,3 @@ export function DemoBadge({ className, label }: { className?: string; label?: st
 export function demoContentEnabled(): boolean {
   return demoEnabled;
 }
-
-/** Mention discrète de bas de page (footer) tant que les contenus sont fictifs. */
-export function DemoNotice({ className }: { className?: string }) {
-  const t = useTranslations('footer');
-  if (!demoEnabled) return null;
-  return (
-    <p className={cn('text-xs leading-relaxed text-white/70', className)}>{t('demoNotice')}</p>
-  );
-}

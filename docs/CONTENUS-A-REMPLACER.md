@@ -19,7 +19,7 @@
 | Interrupteur global | `.env.example` → `NEXT_PUBLIC_DEMO_CONTENT=1` | Masque le badge, la mention de pied de page et les notices | Passer la variable à `0` en production |
 | `draft: true` sur une page légale | `content/legal/{fr,en}/*.mdx` | La page est exclue des collections publiées (`getCollection`) : elle n'existe pas en production | Compléter, faire valider, puis passer `draft: false` |
 | Bandeau CTA par défaut | `src/components/sections/cta-band.tsx` (`demo = true` par défaut) | Badge « Démo » sur les bandeaux d'appel à l'action | Couvert par `NEXT_PUBLIC_DEMO_CONTENT=0` |
-| Notice de pied de page | `src/components/ui/demo-badge.tsx` (`DemoNotice`) + clé `footer.demoNotice` | Rappelle que contenus, chiffres et coordonnées sont provisoires | Idem |
+| Notice de pied de page | `src/components/ui/demo-badge.tsx` (`DemoNotice`) + clé `footer.demoNotice` | **Retirée** — demande du maître d'ouvrage (ne plus afficher) | Idem |
 
 Le marquage par fiche (`demo: true`) reste la source de vérité : couper l'interrupteur global sans vérifier les fiches revient à publier des contenus fictifs sans avertissement.
 
@@ -132,7 +132,7 @@ Aucun chiffre n'est codé en dur dans ces textes (pas de compteur « projets ré
 | Fourchettes de budget | FR en MAD (ex. « Moins de 50 000 MAD ») / EN en euros (« Under €5,000 ») | messages : `contact.options.budget1` à `budget4` | **Incohérence à trancher** : une seule devise et des montants cohérents dans les deux langues |
 | Positionnement géographique | Footer : Rabat ; FAQ : « Nous intervenons en priorité au Maroc et en Afrique francophone » | `site-footer.tsx` ; messages : `contact.faq.q2` / `a2` ; `brand.description` | Harmoniser avec la cible réelle (CDC §02 : Maroc et Afrique francophone en priorité) |
 | URL publique du site | `NEXT_PUBLIC_SITE_URL=https://www.bantu-tek.com` | `.env.example` ; utilisée par `src/lib/seo.tsx` (canonical, hreflang, sitemap, Open Graph) | Remplacer par le domaine définitif ; aucun fichier `.env.local` n'existe aujourd'hui |
-| Notes affichées | `footer.demoNotice`, `contact.demoFields`, `legal.placeholderNotice` | messages | Ces mentions disparaissent avec `NEXT_PUBLIC_DEMO_CONTENT=0` (sauf `legal.placeholderNotice`, liée aux pages légales) |
+| Notes affichées | `contact.demoFields`, `legal.placeholderNotice` | messages | Ces mentions disparaissent avec `NEXT_PUBLIC_DEMO_CONTENT=0` (sauf `legal.placeholderNotice`, liée aux pages légales) |
 
 ---
 

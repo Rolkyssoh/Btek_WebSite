@@ -114,7 +114,7 @@ inclut un JSON-LD `BreadcrumbList` (`JsonLdScript` + `breadcrumbJsonLd`).
 | `Section`, `Container`, `SectionHeading`, `Eyebrow` | `@/components/ui/section` | rythme vertical, en-têtes de section (surtitre or + titre + mot accentué) |
 | `Button` | `@/components/ui/button` | variantes `primary`, `secondary`, `ghost`, `night`, `outlineNight`, `link` ; tailles `sm/md/lg` ; `asChild` pour un lien |
 | `Badge`, `StatusBadge` | `@/components/ui/badge` | pastilles et statut produit |
-| `DemoBadge`, `DemoNotice` | `@/components/ui/demo-badge` | marquage des contenus de démonstration |
+| `DemoBadge` | `@/components/ui/demo-badge` | marquage des contenus de démonstration (la mention de pied de page a été retirée) |
 | `Icon` + `hasIcon` | `@/components/ui/icon` | registre d'icônes Lucide (`compass`, `code-2`, `workflow`, `cloud`, `plug`, `sparkles`, `heart-pulse`, `shopping-bag`, `utensils`, `building-2`, `rocket`, …) |
 | `Breadcrumb` | `@/components/ui/breadcrumb` | fil d'Ariane accessible |
 | `PageHero` | `@/components/sections/page-hero` | hero des pages internes (surtitre, titre + accent, chapô à filet, CTA, illustration) |

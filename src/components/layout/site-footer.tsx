@@ -5,7 +5,6 @@ import { LinkedInIcon, YouTubeIcon, XSocialIcon } from '@/components/ui/social-i
 import { getCollection } from '@/content';
 import type { Locale } from '@/content/schema';
 import { Logo } from '@/components/brand/logo';
-import { FooterDemoNotice } from './footer-demo-notice';
 import { collectionPath, entryPath } from '@/lib/paths';
 import { href as localizedHref, pagePaths } from '@/lib/page-paths';
 
@@ -128,7 +127,6 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <span className="text-white/70">{t('links.cookies')}</span>
             </div>
           </div>
-          <FooterDemoNotice className="mt-3 max-w-3xl" />
         </div>
       </div>
       <div
