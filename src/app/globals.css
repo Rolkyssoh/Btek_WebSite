@@ -496,6 +496,79 @@
     font-weight: 600;
   }
 
+  /* Tableaux Markdown — mise en forme reprise du document Word de l'article :
+     en-tête vert, lignes alternées, première colonne en gras, sans bordures. */
+  .prose-content table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-block: 1.75rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .prose-content thead th {
+    background-color: #245b55;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .prose-content tbody td {
+    padding: 0.55rem 0.75rem;
+    vertical-align: top;
+    color: var(--color-ink-soft);
+  }
+
+  .prose-content tbody tr:nth-child(odd) td {
+    background-color: #eff5f3;
+  }
+
+  .prose-content tbody tr:nth-child(even) td {
+    background-color: #f8faf9;
+  }
+
+  .prose-content th:first-child,
+  .prose-content td:first-child {
+    width: 30.3%;
+    font-weight: 700;
+  }
+
+  .prose-content tbody td:first-child {
+    color: var(--color-ink);
+  }
+
+  [data-theme='dark'] .prose-content thead th {
+    background-color: #245b55;
+    color: #ffffff;
+  }
+
+  [data-theme='dark'] .prose-content tbody tr:nth-child(odd) td {
+    background-color: #16241f;
+  }
+
+  [data-theme='dark'] .prose-content tbody tr:nth-child(even) td {
+    background-color: #121c19;
+  }
+
+  [data-theme='dark'] .prose-content tbody td {
+    color: #e7e3f4;
+  }
+
+  @media (max-width: 640px) {
+    .prose-content table {
+      font-size: 0.8125rem;
+    }
+
+    .prose-content thead th,
+    .prose-content tbody td {
+      padding: 0.5rem;
+    }
+  }
+
   .prose-content a {
     color: var(--color-brand);
     text-decoration: underline;
