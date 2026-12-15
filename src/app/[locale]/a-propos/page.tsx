@@ -15,6 +15,13 @@ import { Badge } from '@/components/ui/badge';
 import { DemoBadge } from '@/components/ui/demo-badge';
 import { Icon, hasIcon, type IconName } from '@/components/ui/icon';
 
+/**
+ * Section « Notre équipe » masquée temporairement (demande du maître d'ouvrage) :
+ * les profils affichés sont des exemples, avec des noms fictifs. Repasser à
+ * `true` pour la réafficher, une fois l'équipe réelle et les autorisations obtenues.
+ */
+const SHOW_TEAM_SECTION = false;
+
 export async function generateMetadata({
   params,
 }: {
@@ -205,6 +212,7 @@ export default async function AproposPage({
         </Container>
       </Section>
 
+      {SHOW_TEAM_SECTION && (
       <Section id="equipe">
         <Container>
           <SectionHeading
@@ -252,6 +260,7 @@ export default async function AproposPage({
           </p>
         </Container>
       </Section>
+      )}
 
       <CtaBand
         title={copy.cta.title}
