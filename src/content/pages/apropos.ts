@@ -28,8 +28,8 @@ export type AproposCopy = {
     eyebrow: string;
     title: string;
     paragraphs: string[];
-    founderLabel: string;
-    founderRole: string;
+    // founderLabel: string;
+    // founderRole: string;
     imageAlt: string;
   };
   positioning: { eyebrow: string; title: string; accent: string; body: string };
@@ -75,7 +75,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       eyebrow: 'À propos de BANTU-TEK',
       title: 'Ancrés en Afrique.',
       accent: 'Tournés vers le monde.',
-      lead: "BANTU-TEK est un cabinet de conseil et de réalisation technologique qui accompagne les organisations africaines et internationales dans leur transformation digitale, en combinant une expertise de haut niveau, une compréhension fine des réalités africaines et une vision résolument tournée vers l’impact global.",
+      lead: "BANTU-TEK est un cabinet de conseil et de réalisation technologique qui accompagne les populations et les organisations africaines et internationales dans leur transformation digitale, en combinant une expertise de haut niveau, une compréhension fine des réalités africaines et une vision résolument tournée vers l’impact global.",
       secondary: { label: 'Découvrir nos expertises' },
     },
     axes: [
@@ -125,18 +125,18 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       title: 'L’histoire de BANTU-TEK',
       paragraphs: [
         "BANTU-TEK est née d’une conviction simple : l’Afrique dispose d’un potentiel immense, et la technologie est l’un des leviers les plus puissants pour le libérer.",
-        "Fondée par des experts passionnés de conseil et de numérique, l’entreprise a pour ambition de mettre une expertise de niveau international au service des défis et des opportunités du continent, tout en construisant des ponts durables avec le reste du monde.",
+        "Fondée par des experts passionnés de technologies avancées et d’innovations, l’entreprise a pour ambition de mettre une expertise de niveau international mais adaptée aux réalités locales, au service des défis et des opportunités du continent, tout en construisant des ponts durables avec le reste du monde.",
       ],
-      founderLabel: 'Le fondateur',
-      founderRole: 'Fondateur & Directeur Général, BANTU-TEK',
+      // founderLabel: 'Le fondateur',
+      // founderRole: 'Fondateur & Directeur Général, BANTU-TEK',
       imageAlt:
-        'Portrait du fondateur de BANTU-TEK dans un cadre professionnel (photo de démonstration)',
+        'Le fondateur de BANTU-TEK devant une carte du monde connectée, en échange avec son équipe.',
     },
     positioning: {
       eyebrow: 'Notre positionnement',
       title: 'Ancrage africain,',
       accent: 'vision internationale',
-      body: "Un cabinet né en Afrique, profondément ancré dans ses réalités, ses talents et ses dynamiques de croissance, et résolument ouvert sur le monde pour apporter des standards, des partenariats et des opportunités globales à nos clients et à nos écosystèmes.",
+      body: "Un cabinet né en Afrique, profondément ancré dans ses réalités, ses défis, ses talents et ses dynamiques de croissance, et résolument ouvert sur le monde pour apporter des standards, des partenariats et des opportunités globales à nos clients et à nos écosystèmes.",
     },
     trajectory: {
       eyebrow: 'Notre trajectoire',
@@ -149,25 +149,25 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           period: '2018',
           icon: 'rocket',
           title: 'La fondation',
-          body: "Création de BANTU-TEK avec la volonté d’accompagner la transformation digitale en Afrique.",
+          body: "Acquisition de nouvelles compétences, formations et mise en pratique avec la volonté première d’accompagner la transformation digitale en Afrique.",
         },
         {
           period: '2020 – 2022',
           icon: 'layers',
           title: 'La consolidation',
-          body: 'Renforcement de nos expertises, élargissement de notre portefeuille clients et réalisation de projets structurants.',
+          body: 'Renforcement de nos expertises, veille technologique et réalisation de multiples projets structurants aux standards internationaux.',
         },
         {
           period: '2023 – 2024',
           icon: 'trending-up',
           title: 'L’accélération',
-          body: 'Montée en puissance, expansion régionale et partenariats stratégiques pour un impact plus large.',
+          body: 'Montée en puissance, mise en application des acquis sur de multiples projets locaux et internationaux, en remote et en présentiel pour un impact plus large et diversifié.',
         },
         {
           period: '2025 et +',
           icon: 'target',
           title: 'Nos ambitions',
-          body: 'Devenir un leader africain de référence, étendre notre impact à l’international et contribuer à un numérique africain souverain, compétitif et durable.',
+          body: 'Création de BANTU-TEK avec pour objectif de devenir un leader Africain de référence, étendre notre impact à l’international et contribuer à un numérique Africain souverain, compétitif et durable.',
         },
       ],
     },
@@ -256,7 +256,7 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       eyebrow: 'About BANTU-TEK',
       title: 'Rooted in Africa.',
       accent: 'Built for the World.',
-      lead: 'BANTU-TEK is a technology consulting and delivery firm supporting African and international organisations through digital transformation, combining senior expertise, a deep understanding of African realities and a vision firmly focused on global impact.',
+      lead: 'BANTU-TEK is a technology consulting and delivery firm supporting African and international communities and organisations through digital transformation, combining senior expertise, a deep understanding of African realities and a vision firmly focused on global impact.',
       secondary: { label: 'Explore our expertise' },
     },
     axes: [
@@ -306,17 +306,17 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
       title: 'The BANTU-TEK story',
       paragraphs: [
         'BANTU-TEK was born from a simple conviction: Africa holds immense potential, and technology is one of the most powerful levers to unlock it.',
-        'Founded by experts passionate about consulting and technology, the firm aims to bring world-class expertise to the continent’s challenges and opportunities while building durable bridges with the rest of the world.',
+        'Founded by experts passionate about advanced technologies and innovation, the company aims to apply world-class expertise—tailored to local realities—to address the continent’s challenges and seize its opportunities, while building lasting bridges with the rest of the world.',
       ],
-      founderLabel: 'The founder',
-      founderRole: 'Founder & Chief Executive Officer, BANTU-TEK',
-      imageAlt: 'Portrait of the BANTU-TEK founder in a professional setting (demo photo)',
+      // founderLabel: 'The founder',
+      // founderRole: 'Founder & Chief Executive Officer, BANTU-TEK',
+      imageAlt: 'The BANTU-TEK founder in front of a connected world map, discussing with his team.',
     },
     positioning: {
       eyebrow: 'Our positioning',
       title: 'African roots,',
       accent: 'global vision',
-      body: 'A firm born in Africa, deeply rooted in its realities, talent and growth dynamics, and firmly open to the world in order to bring global standards, partnerships and opportunities to our clients and ecosystems.',
+      body: 'A firm born in Africa, deeply rooted in its realities, its challenges, its talents and its growth dynamics, and firmly open to the world in order to bring global standards, partnerships and opportunities to our clients and ecosystems.',
     },
     trajectory: {
       eyebrow: 'Our journey',
@@ -328,25 +328,25 @@ export const aproposCopy: Record<Locale, AproposCopy> = {
           period: '2018',
           icon: 'rocket',
           title: 'The foundation',
-          body: 'BANTU-TEK is created with the ambition to support digital transformation in Africa.',
+          body: 'Acquiring new skills, training, and putting them into practice, with the primary goal of supporting digital transformation in Africa.',
         },
         {
           period: '2020 – 2022',
           icon: 'layers',
           title: 'Consolidation',
-          body: 'Expertise strengthened, client portfolio broadened and structuring projects delivered.',
+          body: 'Strengthening our expertise, monitoring technological developments, and executing numerous foundational projects in line with international standards.',
         },
         {
           period: '2023 – 2024',
           icon: 'trending-up',
           title: 'Acceleration',
-          body: 'Scale-up, regional expansion and strategic partnerships for wider impact.',
+          body: 'Scaling up, applying acquired knowledge to multiple local and international projects, both remotely and in person, for a broader and more diverse impact.',
         },
         {
           period: '2025 and beyond',
           icon: 'target',
           title: 'Our ambitions',
-          body: 'Become a leading African reference, extend our impact internationally and contribute to a sovereign, competitive and sustainable African digital economy.',
+          body: 'BANTU-TEK is created with the goal of becoming a leading African company, expanding our global impact, and contributing to a sovereign, competitive, and sustainable digital sector in Africa.',
         },
       ],
     },

@@ -116,22 +116,16 @@ export default async function AproposPage({
         <Container>
           <div className="grid items-start gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-16">
             <figure className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-card)]">
+              <div className="overflow-hidden rounded-2xl border border-line bg-bg-alt shadow-[var(--shadow-card)]">
                 <Image
-                  src="/images/apropos/founder.jpg"
+                  src="/images/apropos/founder.png"
                   alt={copy.history.imageAlt}
-                  fill
+                  width={1536}
+                  height={1024}
                   sizes="(min-width: 1024px) 38vw, 92vw"
-                  className="object-cover"
+                  className="h-auto w-full"
                 />
               </div>
-              <figcaption className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="font-display text-sm font-semibold text-ink">
-                  {copy.history.founderLabel}
-                </span>
-                <span className="text-sm text-muted">{copy.history.founderRole}</span>
-                <DemoBadge />
-              </figcaption>
             </figure>
 
             <div className="space-y-10">
