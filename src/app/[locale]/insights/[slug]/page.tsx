@@ -98,6 +98,7 @@ export default async function ArticlePage({
         lead={entry.data.summary}
         image={entry.data.image}
         imageAlt={entry.data.imageAlt}
+        gallery={entry.data.gallery}
         demo={entry.data.demo}
         meta={[
           { label: copy.detail.bylineAuthor, value: entry.data.author },

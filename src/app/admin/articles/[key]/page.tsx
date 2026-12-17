@@ -6,8 +6,9 @@ import {
   articleFields,
   entryMeta,
   findArticlePair,
+  galleryRowsFromPair,
 } from '@/lib/admin/articles';
-import { blogImages } from '@/lib/admin/images';
+import { articleImages } from '@/lib/admin/images';
 import { ArticleForm, type ArticleFormValues } from '@/components/admin/article-form';
 import { DeleteArticleButton } from '@/components/admin/delete-article-button';
 
@@ -43,7 +44,7 @@ export default async function EditArticlePage({
     author: meta.author,
     readingTime: meta.readingTime,
     image: meta.image,
-    imageAlt: meta.imageAlt,
+    gallery: galleryRowsFromPair(pair.fr, pair.en),
     fr: { ...fr, slug: pair.fr?.slug ?? '' },
     en: { ...en, slug: pair.en?.slug ?? '' },
   };
@@ -53,7 +54,7 @@ export default async function EditArticlePage({
       <ArticleForm
         initial={initial}
         categories={BLOG_CATEGORIES.map((category) => ({ key: category.key, label: category.fr }))}
-        images={blogImages()}
+        images={articleImages()}
         saved={saved === '1'}
       />
 

@@ -8,6 +8,7 @@ import {
   findArticlePair,
   saveArticle,
   type ArticleInput,
+  type GalleryRowInput,
 } from '@/lib/admin/articles';
 
 export type SubmittedValues = {
@@ -20,11 +21,12 @@ export type SubmittedValues = {
   author: string;
   readingTime: number;
   image: string;
-  imageAlt: string;
+  gallery: GalleryRowInput[];
   fr: {
     title: string;
     slug: string;
     summary: string;
+    imageAlt: string;
     seoTitle: string;
     seoDescription: string;
     body: string;
@@ -33,6 +35,7 @@ export type SubmittedValues = {
     title: string;
     slug: string;
     summary: string;
+    imageAlt: string;
     seoTitle: string;
     seoDescription: string;
     body: string;
@@ -53,6 +56,22 @@ function checked(formData: FormData, name: string): boolean {
   return value === 'on' || value === '1';
 }
 
+function parseGallery(formData: FormData): GalleryRowInput[] {
+  const srcs = formData.getAll('gallery_src').map((value) => (typeof value === 'string' ? value.trim() : ''));
+  const altFrs = formData.getAll('gallery_altFr').map((value) => (typeof value === 'string' ? value.trim() : ''));
+  const altEns = formData.getAll('gallery_altEn').map((value) => (typeof value === 'string' ? value.trim() : ''));
+
+  const rows: GalleryRowInput[] = [];
+  for (let index = 0; index < srcs.length; index += 1) {
+    const src = srcs[index] ?? '';
+    const altFr = altFrs[index] ?? '';
+    const altEn = altEns[index] ?? '';
+    if (!src && !altFr && !altEn) continue;
+    rows.push({ src, altFr, altEn });
+  }
+  return rows;
+}
+
 function parseInput(formData: FormData): ArticleInput {
   const mode = text(formData, 'mode') === 'update' ? 'update' : 'create';
   const key = text(formData, 'key') || text(formData, 'fr_slug');
@@ -69,10 +88,11 @@ function parseInput(formData: FormData): ArticleInput {
     author: text(formData, 'author'),
     readingTime: Number.parseInt(text(formData, 'readingTime'), 10),
     image: text(formData, 'image'),
-    imageAlt: text(formData, 'imageAlt'),
+    gallery: parseGallery(formData),
     fr: {
       title: text(formData, 'fr_title'),
       summary: text(formData, 'fr_summary'),
+      imageAlt: text(formData, 'fr_imageAlt'),
       seoTitle: text(formData, 'fr_seoTitle'),
       seoDescription: text(formData, 'fr_seoDescription'),
       body: text(formData, 'fr_body'),
@@ -80,6 +100,7 @@ function parseInput(formData: FormData): ArticleInput {
     en: {
       title: text(formData, 'en_title'),
       summary: text(formData, 'en_summary'),
+      imageAlt: text(formData, 'en_imageAlt'),
       seoTitle: text(formData, 'en_seoTitle'),
       seoDescription: text(formData, 'en_seoDescription'),
       body: text(formData, 'en_body'),
@@ -98,7 +119,7 @@ function submittedValues(input: ArticleInput): SubmittedValues {
     author: input.author,
     readingTime: input.readingTime,
     image: input.image,
-    imageAlt: input.imageAlt,
+    gallery: input.gallery,
     fr: { ...input.fr, slug: input.frSlug },
     en: { ...input.en, slug: input.enSlug },
   };

@@ -25,6 +25,8 @@ model Article {
   readingTime    Int
   image          String
   imageAlt       String
+  /// Galerie d'images de mise en avant : [{ src, alt, width, height }].
+  gallery        Json?
   seoTitle       String
   seoDescription String
   demo           Boolean  @default(true)

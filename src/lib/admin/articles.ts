@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import sharp from 'sharp';
 import { z } from 'zod';
 import { BLOG_CATEGORIES } from '@/content/categories';
 import type { Locale } from '@/content/schema';
 import { prisma } from '@/lib/prisma';
 import { rebrandLegacyText } from '@/lib/brand';
+import { parseGallery, type ArticleGalleryImage } from '@/lib/articles';
 
 /**
  * Accès base de données aux articles pour l'espace de gestion.
@@ -30,6 +32,7 @@ export type AdminArticleEntry = {
     readingTime: number;
     image: string;
     imageAlt: string;
+    gallery: ArticleGalleryImage[];
     draft: boolean;
     demo: boolean;
     translationKey: string;
@@ -46,9 +49,17 @@ export type ArticlePair = {
 export type LocaleFields = {
   title: string;
   summary: string;
+  imageAlt: string;
   seoTitle: string;
   seoDescription: string;
   body: string;
+};
+
+/** Ligne de galerie saisie dans l'admin : une image, deux textes alternatifs. */
+export type GalleryRowInput = {
+  src: string;
+  altFr: string;
+  altEn: string;
 };
 
 export type ArticleInput = {
@@ -63,7 +74,7 @@ export type ArticleInput = {
   author: string;
   readingTime: number;
   image: string;
-  imageAlt: string;
+  gallery: GalleryRowInput[];
   fr: LocaleFields;
   en: LocaleFields;
 };
@@ -90,6 +101,14 @@ const articleSchema = z.object({
   readingTime: z.number().int().min(1).max(60),
   image: z.string().startsWith('/images/'),
   imageAlt: z.string().min(5),
+  gallery: z.array(
+    z.object({
+      src: z.string().startsWith('/images/'),
+      alt: z.string().min(5),
+      width: z.number().int().positive().optional(),
+      height: z.number().int().positive().optional(),
+    }),
+  ),
   summary: z.string().min(20).max(220),
   seo: z.object({ title: z.string().min(10).max(70), description: z.string().min(50).max(170) }),
   demo: z.boolean(),
@@ -110,6 +129,7 @@ function toEntry(row: {
   readingTime: number;
   image: string;
   imageAlt: string;
+  gallery?: unknown;
   draft: boolean;
   demo: boolean;
   translationKey: string;
@@ -130,6 +150,7 @@ function toEntry(row: {
       readingTime: row.readingTime,
       image: row.image,
       imageAlt: row.imageAlt,
+      gallery: parseGallery(row.gallery),
       draft: row.draft,
       demo: row.demo,
       translationKey: row.translationKey,
@@ -181,6 +202,7 @@ function buildValues(
   slug: string,
   fields: LocaleFields,
   seo: { title: string; description: string },
+  gallery: ArticleGalleryImage[],
 ) {
   return {
     translationKey: input.key,
@@ -194,12 +216,70 @@ function buildValues(
     author: input.author.trim(),
     readingTime: input.readingTime,
     image: input.image.trim(),
-    imageAlt: input.imageAlt.trim(),
+    imageAlt: fields.imageAlt.trim(),
+    gallery,
     seoTitle: seo.title,
     seoDescription: seo.description,
     demo: input.demo,
     draft: input.draft,
   };
+}
+
+/**
+ * Valide les lignes de galerie et prépare le JSON stocké par langue.
+ * Les dimensions sont relues dans le fichier (sharp) pour que la mosaïque
+ * conserve le ratio naturel de chaque image côté public.
+ */
+async function collectGallery(
+  rows: GalleryRowInput[],
+  errors: string[],
+): Promise<{ fr: ArticleGalleryImage[]; en: ArticleGalleryImage[] }> {
+  const fr: ArticleGalleryImage[] = [];
+  const en: ArticleGalleryImage[] = [];
+  const dimensions = new Map<string, { width: number; height: number } | null>();
+
+  for (const row of rows) {
+    const src = row.src.trim();
+    const altFr = row.altFr.trim();
+    const altEn = row.altEn.trim();
+    if (!src && !altFr && !altEn) continue;
+
+    if (!src.startsWith('/images/')) {
+      errors.push('Galerie : chaque image doit être un chemin commençant par /images/.');
+      continue;
+    }
+    const filePath = path.join(PUBLIC_ROOT, src.replace(/^\//, ''));
+    if (!fs.existsSync(filePath)) {
+      errors.push(`Galerie : image introuvable dans public : ${src}`);
+      continue;
+    }
+    if (altFr.length < 5) {
+      errors.push(`Galerie FR · ${src} : texte alternatif requis (5 caractères minimum).`);
+    }
+    if (altEn.length < 5) {
+      errors.push(`Galerie EN · ${src} : texte alternatif requis (5 caractères minimum).`);
+    }
+
+    let dims = dimensions.get(src);
+    if (dims === undefined) {
+      try {
+        const meta = await sharp(filePath).metadata();
+        dims = meta.width && meta.height ? { width: meta.width, height: meta.height } : null;
+      } catch {
+        dims = null;
+      }
+      dimensions.set(src, dims);
+    }
+    if (!dims) {
+      errors.push(`Galerie : dimensions illisibles pour ${src}.`);
+      continue;
+    }
+
+    fr.push({ src, alt: altFr, width: dims.width, height: dims.height });
+    en.push({ src, alt: altEn, width: dims.width, height: dims.height });
+  }
+
+  return { fr, en };
 }
 
 export async function saveArticle(input: ArticleInput): Promise<SaveResult> {
@@ -234,6 +314,8 @@ export async function saveArticle(input: ArticleInput): Promise<SaveResult> {
     errors.push('Article introuvable : il a peut-être été supprimé.');
   }
 
+  const galleries = await collectGallery(input.gallery ?? [], errors);
+
   const payloads = LOCALES.map((locale) => {
     const fields = input[locale];
     const slug = existing?.[locale]?.slug ?? (locale === 'fr' ? input.frSlug : input.enSlug).trim();
@@ -254,10 +336,14 @@ export async function saveArticle(input: ArticleInput): Promise<SaveResult> {
       errors.push(`${locale.toUpperCase()} · Description SEO : au moins 50 caractères.`);
     }
 
-    const values = buildValues(input, locale, slug, { ...fields, title, summary, body }, {
-      title: seoTitle,
-      description: seoDescription,
-    });
+    const values = buildValues(
+      input,
+      locale,
+      slug,
+      { ...fields, title, summary, body },
+      { title: seoTitle, description: seoDescription },
+      galleries[locale],
+    );
     const parsed = articleSchema.safeParse({
       ...values,
       // `values.date` est converti en Date pour Prisma : on valide la chaîne.
@@ -314,10 +400,42 @@ export function articleFields(entry: AdminArticleEntry | undefined): LocaleField
   return {
     title: entry?.data.title ?? '',
     summary: entry?.data.summary ?? '',
+    imageAlt: entry?.data.imageAlt ?? '',
     seoTitle: entry?.data.seo?.title ?? '',
     seoDescription: entry?.data.seo?.description ?? '',
     body: entry?.body ?? '',
   };
+}
+
+/** Fusionne les galeries FR/EN en lignes d'édition (mêmes images, alt par langue). */
+export function galleryRowsFromPair(
+  fr: AdminArticleEntry | undefined,
+  en: AdminArticleEntry | undefined,
+): GalleryRowInput[] {
+  const frGallery = fr?.data.gallery ?? [];
+  const enGallery = en?.data.gallery ?? [];
+  const matched = new Set<number>();
+  const rows: GalleryRowInput[] = [];
+
+  for (const item of frGallery) {
+    const index = enGallery.findIndex(
+      (candidate, candidateIndex) => !matched.has(candidateIndex) && candidate.src === item.src,
+    );
+    if (index >= 0) matched.add(index);
+    const enMatch = index >= 0 ? enGallery[index] : undefined;
+    rows.push({
+      src: item.src,
+      altFr: item.alt,
+      altEn: enMatch?.alt ?? '',
+    });
+  }
+  enGallery.forEach((item, index) => {
+    if (!matched.has(index)) {
+      rows.push({ src: item.src, altFr: '', altEn: item.alt });
+    }
+  });
+
+  return rows;
 }
 
 export function entryMeta(entry: AdminArticleEntry | undefined) {
@@ -327,7 +445,6 @@ export function entryMeta(entry: AdminArticleEntry | undefined) {
     author: entry?.data.author || 'Équipe BANTU-TEK',
     readingTime: entry?.data.readingTime ?? 5,
     image: entry?.data.image ?? '',
-    imageAlt: entry?.data.imageAlt ?? '',
     categoryKey: entry?.data.categoryKey ?? '',
     draft: entry?.data.draft === true,
     demo: entry?.data.demo !== false,

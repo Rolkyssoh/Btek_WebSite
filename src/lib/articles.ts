@@ -12,6 +12,13 @@ import { prisma } from './prisma';
  * L'admin utilise des fonctions dédiées dans `src/lib/admin/articles.ts`.
  */
 
+export type ArticleGalleryImage = {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+};
+
 export type ArticleData = {
   title: string;
   slug: string;
@@ -24,6 +31,7 @@ export type ArticleData = {
   readingTime: number;
   image: string;
   imageAlt: string;
+  gallery: ArticleGalleryImage[];
   summary: string;
   seo: { title: string; description: string };
   demo: boolean;
@@ -39,6 +47,25 @@ export type ArticleView = {
   body: string;
   data: ArticleData;
 };
+
+/** Normalise la galerie JSON stockée en base (tolère les entrées incomplètes). */
+export function parseGallery(value: unknown): ArticleGalleryImage[] {
+  if (!Array.isArray(value)) return [];
+  const gallery: ArticleGalleryImage[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') continue;
+    const candidate = item as Record<string, unknown>;
+    const src = typeof candidate.src === 'string' ? candidate.src : '';
+    if (!src.startsWith('/images/')) continue;
+    const alt = typeof candidate.alt === 'string' ? candidate.alt : '';
+    const width =
+      typeof candidate.width === 'number' && candidate.width > 0 ? candidate.width : undefined;
+    const height =
+      typeof candidate.height === 'number' && candidate.height > 0 ? candidate.height : undefined;
+    gallery.push({ src, alt, width, height });
+  }
+  return gallery;
+}
 
 export function toArticleView(row: PrismaArticle): ArticleView {
   const locale = row.locale as Locale;
@@ -59,6 +86,7 @@ export function toArticleView(row: PrismaArticle): ArticleView {
       readingTime: row.readingTime,
       image: row.image,
       imageAlt: row.imageAlt,
+      gallery: parseGallery(row.gallery),
       summary: rebrandLegacyText(row.summary),
       seo: {
         title: rebrandLegacyText(row.seoTitle),

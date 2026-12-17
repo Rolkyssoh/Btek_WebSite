@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import { saveArticleAction, type ActionState } from '@/app/admin/articles/actions';
 import { SubmitButton } from '@/components/admin/submit-button';
 
@@ -9,9 +9,16 @@ export type LocaleFieldValues = {
   title: string;
   slug: string;
   summary: string;
+  imageAlt: string;
   seoTitle: string;
   seoDescription: string;
   body: string;
+};
+
+export type GalleryRowValues = {
+  src: string;
+  altFr: string;
+  altEn: string;
 };
 
 export type ArticleFormValues = {
@@ -24,7 +31,7 @@ export type ArticleFormValues = {
   author: string;
   readingTime: number;
   image: string;
-  imageAlt: string;
+  gallery: GalleryRowValues[];
   fr: LocaleFieldValues;
   en: LocaleFieldValues;
 };
@@ -164,6 +171,13 @@ function LocaleFieldset({
             hint="50 à 170 caractères. Laisser vide pour reprendre le résumé."
           />
         </div>
+        <Field
+          label="Texte alternatif de l’image principale"
+          name={`${prefix}_imageAlt`}
+          defaultValue={values.imageAlt}
+          required
+          hint="Décrit l’image principale pour l’accessibilité et les cartes."
+        />
         <TextArea
           label="Corps (Markdown)"
           name={`${prefix}_body`}
@@ -174,6 +188,141 @@ function LocaleFieldset({
         />
       </div>
     </fieldset>
+  );
+}
+
+function GalleryEditor({
+  initialRows,
+  images,
+}: {
+  initialRows: GalleryRowValues[];
+  images: string[];
+}) {
+  const [rows, setRows] = useState<GalleryRowValues[]>(initialRows);
+
+  const update = (index: number, key: keyof GalleryRowValues, value: string) => {
+    setRows((current) =>
+      current.map((row, rowIndex) => (rowIndex === index ? { ...row, [key]: value } : row)),
+    );
+  };
+  const add = () => setRows((current) => [...current, { src: '', altFr: '', altEn: '' }]);
+  const remove = (index: number) =>
+    setRows((current) => current.filter((_, rowIndex) => rowIndex !== index));
+  const move = (index: number, direction: -1 | 1) => {
+    setRows((current) => {
+      const target = index + direction;
+      if (target < 0 || target >= current.length) return current;
+      const next = [...current];
+      const currentRow = next[index];
+      const targetRow = next[target];
+      if (!currentRow || !targetRow) return current;
+      next[index] = targetRow;
+      next[target] = currentRow;
+      return next;
+    });
+  };
+
+  const buttonClass =
+    'rounded-full border border-line px-2 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-brand hover:text-brand disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink-soft';
+
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-ink">Galerie de mise en avant</h2>
+          <p className={hintClass}>
+            Optionnelle. S’affiche en mosaïque dans l’en-tête de l’article : la première image en
+            grand, les suivantes côte à côte. Sans galerie, l’image principale est utilisée. Les
+            dimensions sont détectées automatiquement.
+          </p>
+        </div>
+        <button type="button" onClick={add} className={buttonClass}>
+          + Ajouter une image
+        </button>
+      </div>
+
+      {rows.length === 0 ? (
+        <p className="mt-3 text-xs text-muted">Aucune image dans la galerie.</p>
+      ) : (
+        <ol className="mt-4 space-y-3">
+          {rows.map((row, index) => (
+            <li key={index} className="rounded-xl border border-line bg-white p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                  Image {index + 1}
+                </span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => move(index, -1)}
+                    disabled={index === 0}
+                    className={buttonClass}
+                    aria-label={`Monter l’image ${index + 1}`}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => move(index, 1)}
+                    disabled={index === rows.length - 1}
+                    className={buttonClass}
+                    aria-label={`Descendre l’image ${index + 1}`}
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => remove(index)}
+                    className={`${buttonClass} hover:border-red-300 hover:text-red-700`}
+                  >
+                    Retirer
+                  </button>
+                </div>
+              </div>
+              <div className="mt-3 space-y-3">
+                <label className={labelClass}>
+                  Chemin de l’image
+                  <input
+                    name="gallery_src"
+                    list="admin-gallery-images"
+                    value={row.src}
+                    onChange={(event) => update(index, 'src', event.target.value)}
+                    placeholder="/images/insights/…"
+                    className={inputClass}
+                  />
+                </label>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className={labelClass}>
+                    Texte alternatif (FR)
+                    <input
+                      name="gallery_altFr"
+                      value={row.altFr}
+                      onChange={(event) => update(index, 'altFr', event.target.value)}
+                      className={inputClass}
+                    />
+                  </label>
+                  <label className={labelClass}>
+                    Texte alternatif (EN)
+                    <input
+                      name="gallery_altEn"
+                      value={row.altEn}
+                      onChange={(event) => update(index, 'altEn', event.target.value)}
+                      className={inputClass}
+                    />
+                  </label>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <datalist id="admin-gallery-images">
+        {images.map((image) => (
+          <option key={image} value={image} />
+        ))}
+      </datalist>
+    </div>
   );
 }
 
@@ -237,6 +386,7 @@ export function ArticleForm({
         <div className="space-y-6">
           <LocaleFieldset locale="fr" values={effective.fr} mode={effective.mode} />
           <LocaleFieldset locale="en" values={effective.en} mode={effective.mode} />
+          <GalleryEditor initialRows={effective.gallery} images={images} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24">
@@ -304,19 +454,13 @@ export function ArticleForm({
                 defaultValue={effective.image}
                 list="admin-blog-images"
                 required
-                hint="Image présente dans public/images/blog/."
+                hint="Image présente dans public/images/blog/ ou public/images/insights/."
               />
               <datalist id="admin-blog-images">
                 {images.map((image) => (
                   <option key={image} value={image} />
                 ))}
               </datalist>
-              <Field
-                label="Texte alternatif"
-                name="imageAlt"
-                defaultValue={effective.imageAlt}
-                required
-              />
             </div>
           </div>
 
