@@ -230,26 +230,28 @@ export function BlogSidebar({
         </div>
       </section>
 
-      <section aria-labelledby="blog-closeup">
-        <h2
-          id="blog-closeup"
-          className="text-xs font-semibold uppercase tracking-[0.16em] text-muted"
-        >
-          {copy.sidebar.closeUp}
-        </h2>
-        <ul className="mt-4 border-t border-line">
-          {latest.map((entry) => (
-            <li key={entry.data.slug} className="border-b border-line">
-              <Link
-                href={`/${locale}/insights/${entry.data.slug}`}
-                className="block py-3 text-sm leading-snug text-ink-soft line-clamp-2 transition-colors hover:text-brand"
-              >
-                {entry.data.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {latest.length > 0 ? (
+        <section aria-labelledby="blog-closeup">
+          <h2
+            id="blog-closeup"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-muted"
+          >
+            {copy.sidebar.closeUp}
+          </h2>
+          <ul className="mt-4 border-t border-line">
+            {latest.map((entry) => (
+              <li key={entry.data.slug} className="border-b border-line">
+                <Link
+                  href={`/${locale}/insights/${entry.data.slug}`}
+                  className="block py-3 text-sm leading-snug text-ink-soft line-clamp-2 transition-colors hover:text-brand"
+                >
+                  {entry.data.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </aside>
   );
 }

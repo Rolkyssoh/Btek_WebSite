@@ -44,10 +44,13 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
   const articles = await listPublishedArticles(l);
   const featured = articles[0];
+  // L'article à la une ne doit pas être répété dans les blocs de thématiques
+  // ni dans la barre latérale : chaque article n'apparaît qu'une fois.
+  const rest = articles.slice(1);
   const groups = BLOG_CATEGORIES.map((category) => ({
     key: category.key,
     label: category[l],
-    entries: articles.filter((entry) => entry.data.categoryKey === category.key),
+    entries: rest.filter((entry) => entry.data.categoryKey === category.key),
   })).filter((group) => group.entries.length > 0);
 
   const categoryHref = (key: string) => `/${l}/blog/categorie/${key}`;
@@ -77,7 +80,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                 key: category.key,
                 label: category[l],
               }))}
-              latest={articles.slice(0, 4)}
+              latest={rest.slice(0, 4)}
               locale={l}
               copy={copy}
               contactHref={`/${l}/contact?service=autre`}
