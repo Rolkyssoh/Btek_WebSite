@@ -39,3 +39,20 @@ model Article {
   @@index([locale, draft, date])
   @@map("articles")
 }
+
+/// Image téléversée depuis l'admin (galerie d'articles). Les octets sont
+/// stockés en base pour être persistants sur un déploiement sans disque
+/// inscriptible (Vercel) ; le fichier est servi par `/api/media/[id]`.
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  width     Int
+  height    Int
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("media_assets")
+}

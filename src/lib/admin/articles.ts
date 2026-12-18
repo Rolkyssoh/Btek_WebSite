@@ -6,7 +6,7 @@ import { BLOG_CATEGORIES } from '@/content/categories';
 import type { Locale } from '@/content/schema';
 import { prisma } from '@/lib/prisma';
 import { rebrandLegacyText } from '@/lib/brand';
-import { parseGallery, type ArticleGalleryImage } from '@/lib/articles';
+import { isGallerySrc, parseGallery, type ArticleGalleryImage } from '@/lib/articles';
 
 /**
  * Accès base de données aux articles pour l'espace de gestion.
@@ -103,7 +103,7 @@ const articleSchema = z.object({
   imageAlt: z.string().min(5),
   gallery: z.array(
     z.object({
-      src: z.string().startsWith('/images/'),
+      src: z.string().refine(isGallerySrc, 'chemin d’image invalide'),
       alt: z.string().min(5),
       width: z.number().int().positive().optional(),
       height: z.number().int().positive().optional(),
@@ -244,13 +244,8 @@ async function collectGallery(
     const altEn = row.altEn.trim();
     if (!src && !altFr && !altEn) continue;
 
-    if (!src.startsWith('/images/')) {
-      errors.push('Galerie : chaque image doit être un chemin commençant par /images/.');
-      continue;
-    }
-    const filePath = path.join(PUBLIC_ROOT, src.replace(/^\//, ''));
-    if (!fs.existsSync(filePath)) {
-      errors.push(`Galerie : image introuvable dans public : ${src}`);
+    if (!isGallerySrc(src)) {
+      errors.push('Galerie : chemin /images/… ou média téléversé /api/media/… attendu.');
       continue;
     }
     if (altFr.length < 5) {
@@ -260,15 +255,34 @@ async function collectGallery(
       errors.push(`Galerie EN · ${src} : texte alternatif requis (5 caractères minimum).`);
     }
 
-    let dims = dimensions.get(src);
-    if (dims === undefined) {
-      try {
-        const meta = await sharp(filePath).metadata();
-        dims = meta.width && meta.height ? { width: meta.width, height: meta.height } : null;
-      } catch {
-        dims = null;
+    let dims: { width: number; height: number } | null = null;
+    if (src.startsWith('/api/media/')) {
+      const asset = await prisma.mediaAsset.findUnique({
+        where: { id: src.slice('/api/media/'.length) },
+        select: { width: true, height: true },
+      });
+      if (!asset) {
+        errors.push(`Galerie : média téléversé introuvable : ${src}`);
+        continue;
       }
-      dimensions.set(src, dims);
+      dims = { width: asset.width, height: asset.height };
+    } else {
+      const filePath = path.join(PUBLIC_ROOT, src.replace(/^\//, ''));
+      if (!fs.existsSync(filePath)) {
+        errors.push(`Galerie : image introuvable dans public : ${src}`);
+        continue;
+      }
+      let cached = dimensions.get(src);
+      if (cached === undefined) {
+        try {
+          const meta = await sharp(filePath).metadata();
+          cached = meta.width && meta.height ? { width: meta.width, height: meta.height } : null;
+        } catch {
+          cached = null;
+        }
+        dimensions.set(src, cached);
+      }
+      dims = cached;
     }
     if (!dims) {
       errors.push(`Galerie : dimensions illisibles pour ${src}.`);

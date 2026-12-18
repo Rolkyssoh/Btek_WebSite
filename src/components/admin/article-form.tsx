@@ -191,6 +191,41 @@ function LocaleFieldset({
   );
 }
 
+/**
+ * Prépare une photo choisie sur l'ordinateur ou le mobile : redimensionnement
+ * à 1920 px maximum (sans agrandir) et compression WebP qualité 90 avant envoi.
+ * Cela évite les photos de téléphone trop lourdes et respecte la limite de
+ * corps de requête des fonctions Vercel.
+ */
+async function prepareImageForUpload(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas indisponible');
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(bitmap, 0, 0, width, height);
+
+    const webp = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/webp', 0.9),
+    );
+    if (webp) return webp;
+    const jpeg = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/jpeg', 0.92),
+    );
+    if (!jpeg) throw new Error('Conversion impossible');
+    return jpeg;
+  } finally {
+    bitmap.close();
+  }
+}
+
 function GalleryEditor({
   initialRows,
   images,
@@ -199,6 +234,46 @@ function GalleryEditor({
   images: string[];
 }) {
   const [rows, setRows] = useState<GalleryRowValues[]>(initialRows);
+  const [uploading, setUploading] = useState<Record<number, boolean>>({});
+  const [uploadErrors, setUploadErrors] = useState<Record<number, string>>({});
+
+  const upload = async (index: number, file: File) => {
+    setUploadErrors((current) => {
+      const next = { ...current };
+      delete next[index];
+      return next;
+    });
+    if (!file.type.startsWith('image/')) {
+      setUploadErrors((current) => ({ ...current, [index]: 'Fichier image attendu.' }));
+      return;
+    }
+    setUploading((current) => ({ ...current, [index]: true }));
+    try {
+      const prepared = await prepareImageForUpload(file);
+      const formData = new FormData();
+      const baseName = file.name.replace(/\.[^.]+$/, '') || 'image';
+      formData.append('file', prepared, `${baseName}.webp`);
+      const response = await fetch('/api/admin/upload', { method: 'POST', body: formData });
+      const payload = (await response.json().catch(() => null)) as
+        | { src?: string; error?: string }
+        | null;
+      if (!response.ok || !payload?.src) {
+        throw new Error(payload?.error ?? 'Téléversement impossible.');
+      }
+      update(index, 'src', payload.src);
+    } catch (error) {
+      setUploadErrors((current) => ({
+        ...current,
+        [index]: error instanceof Error ? error.message : 'Téléversement impossible.',
+      }));
+    } finally {
+      setUploading((current) => {
+        const next = { ...current };
+        delete next[index];
+        return next;
+      });
+    }
+  };
 
   const update = (index: number, key: keyof GalleryRowValues, value: string) => {
     setRows((current) =>
@@ -280,6 +355,46 @@ function GalleryEditor({
                 </div>
               </div>
               <div className="mt-3 space-y-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {row.src ? (
+                    <img
+                      src={row.src}
+                      alt=""
+                      className="h-20 w-28 rounded-lg border border-line object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-20 w-28 items-center justify-center rounded-lg border border-dashed border-line text-[0.6875rem] text-muted">
+                      Aperçu
+                    </span>
+                  )}
+                  <div>
+                    <label
+                      className={`${buttonClass} inline-flex cursor-pointer items-center focus-within:ring-2 focus-within:ring-brand/30`}
+                    >
+                      {uploading[index] ? 'Téléversement…' : 'Choisir une image'}
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/avif"
+                        className="sr-only"
+                        disabled={uploading[index]}
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          if (file) void upload(index, file);
+                          event.target.value = '';
+                        }}
+                      />
+                    </label>
+                    <p className={hintClass}>
+                      Depuis l’ordinateur ou le mobile. Redimensionnée à 1920 px maximum, qualité
+                      WebP.
+                    </p>
+                    {uploadErrors[index] ? (
+                      <p role="alert" className="mt-1 text-xs text-red-700">
+                        {uploadErrors[index]}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
                 <label className={labelClass}>
                   Chemin de l’image
                   <input

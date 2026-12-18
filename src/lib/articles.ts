@@ -48,6 +48,11 @@ export type ArticleView = {
   data: ArticleData;
 };
 
+/** Sources autorisées pour une image de galerie : fichier public ou média téléversé. */
+export function isGallerySrc(src: string): boolean {
+  return src.startsWith('/images/') || /^\/api\/media\/[A-Za-z0-9_-]+$/.test(src);
+}
+
 /** Normalise la galerie JSON stockée en base (tolère les entrées incomplètes). */
 export function parseGallery(value: unknown): ArticleGalleryImage[] {
   if (!Array.isArray(value)) return [];
@@ -56,7 +61,7 @@ export function parseGallery(value: unknown): ArticleGalleryImage[] {
     if (!item || typeof item !== 'object') continue;
     const candidate = item as Record<string, unknown>;
     const src = typeof candidate.src === 'string' ? candidate.src : '';
-    if (!src.startsWith('/images/')) continue;
+    if (!isGallerySrc(src)) continue;
     const alt = typeof candidate.alt === 'string' ? candidate.alt : '';
     const width =
       typeof candidate.width === 'number' && candidate.width > 0 ? candidate.width : undefined;
